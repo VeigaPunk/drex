@@ -1,0 +1,87 @@
+{
+  "bank": "Mercado Pago",
+  "slug": "mercado-pago",
+  "ispb": ["10573521"],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "hmac",
+    "received_list": "yes",
+    "payload_deviations": [
+      "No BCB API Pix: the official 136-endpoint OpenAPI has no /cob, /cobv, /pix or PUT /webhook/{chave}; Pix is a payment method of Orders/Payments. The webhook and list fields below describe Mercado Pago's proprietary Orders/Payments product, not the BCB standard.",
+      "No GET /pix; the closest poller is GET /v1/orders?begin_date=&end_date= (merchant orders, limit 100), not an account-level Pix list.",
+      "Received Pix e2e is at transactions.payments[].payment_method.e2e_id (snake_case), not pix[].endToEndId.",
+      "Order webhook envelope is {action, api_version, application_id, data:{order...}, date_created, live_mode, type:'order', user_id}; payment webhook is {id, live_mode, type:'payment', date_created, user_id, api_version, action, data:{id}}; no {'pix':[...]}.",
+      "x-signature is HMAC-SHA256 (ts=<ms>,v1=<hex>) over 'id:<data.id>;request-id:<x-request-id>;ts:<ts>;'; secret per application; no mTLS or IP allowlist documented.",
+      "OpenAPI example e2e_id is PIXE18236120202509281610s04cf5a1234 (35 chars, PIX prefix), while real receipts show E10573521... (32 chars); normalize by stripping PIX.",
+      "No devolucoes[] array; refunds are separate resources/receipts; refund receipt uses 'ID de devolução Pix' (D...) and 'ID de transação PIX' (E...)."
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://www.mercadopago.com.br/developers/pt/docs/checkout-api-orders/payment-integration/websites/pix"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "no",
+    "can_list_history": "no",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://www.mercadopago.com.br/developers/pt/docs/payouts/integration-configuration/money-transfers"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://www.mercadopago.com.br/developers/pt/docs/checkout-api-orders/resources/reports/account-money/report-fields"
+  },
+  "receipt": {
+    "share_formats": ["pdf_text", "image"],
+    "e2e_label": "ID de transação PIX (also ID de transação Pix / ID da transação Pix; 2025 layout uses Número da transação do Mercado Pago)",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Belvo", "Klavi"]
+  },
+  "best_path": {
+    "personal": "No public personal-account Pix API. Share receipts from the app (PDF/JPEG) to the Android app for text extraction and POST /v1/ingest/receipt; Open Finance (Pluggy/Belvo/Klavi) can discover transactions but rows have no e2e, so they remain unconfirmed until a receipt supplies the id.",
+    "company": "Orders API for incoming merchant Pix (e2e_id in transactions.payments[].payment_method.e2e_id) with HMAC webhook; Payouts API for outgoing Pix (no e2e); Account money report (max 60 days) for reconciliation; Open Finance via Pluggy/Belvo/Klavi for statement-like history without e2e."
+  },
+  "drex_work": [
+    "receipt.ts: extend receiptAmount to accept bare integer-reais amounts (R$ 350, R$ 340) used by 2026 Mercado Pago layouts; the current currency regex requires ,\\d{2}.",
+    "receipt.ts: add label variants 'id de transacao pix', 'id de transacao' and 'id de devolucao pix'; keep shape-based id selection; never treat 'Número da transação do Mercado Pago' as an e2e label.",
+    "receipt fixtures: add 2025 (Número da transação do Mercado Pago = E...), 2026 Comprovante de Pix (13/julho/2026, R$ 350, 12-digit trap) and 2026 refund (ID de transação PIX + ID de devolução Pix) samples.",
+    "receipt.ts: split institution from CPF/CNPJ when the text layer glues 'CPF: ***...**Mercado Pago' or 'Banco Bradesco S.A.' on one line.",
+    "Orders connector: GET /v1/orders?begin_date=&end_date=&limit=100 then GET /v1/orders/{id}; map transactions.payments[].payment_method.e2e_id to POST /v1/ingest/pix (direction in; amount string to cents).",
+    "Orders webhook: verify x-signature HMAC-SHA256 over 'id:<data.id>;request-id:<x-request-id>;ts:<ts>;', return 200/201 within 22 s; fall back to GET /v1/orders/{id} when e2e_id is absent.",
+    "e2e normalization: strip optional PIX prefix, then validate ^[ED][0-9A-Z]{8}[0-9]{12}[A-Za-z0-9]{11}$; reject 35-char values without normalization.",
+    "Payouts: poll GET /v1/payouts/{payout_id}/transactions/{transaction_id}; documented response/webhook have no e2e, so do not create a confirmed entry from Payouts alone.",
+    "Open Finance: use Pluggy/Belvo/Klavi; ingest rows as unconfirmed unless transactionId/providerId/referenceNumber matches the 32-char e2e pattern; link receipts.",
+    "Reports: parse Account money CSV in <=60-day windows (SOURCE_ID, EXTERNAL_REFERENCE, TRANSACTION_TYPE, TRANSACTION_AMOUNT, TRANSACTION_DATE, OPERATION_TAGS); reconciliation only, no e2e/counterparty."
+  ],
+  "cost_notes": "Pix receiving fee 0.49% on the current product page; an official blog says 0% for most sellers and 0.49% for new CNPJ sellers above R$15k/month. No monthly API fee or minimum contract published. Orders production activation is self-service; Payouts requires a funded seller account and manual exchange of an Ed25519 public key with Mercado Pago's Integrations team. No mTLS/ICP-Brasil client certificate.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether real Orders API responses always carry the PIX prefix on e2e_id; the OpenAPI example is 35 chars, real receipts are 32 chars.",
+    "Whether a Pix Order webhook always includes e2e_id; the documented Order example is credit card, so GET /v1/orders/{id} remains mandatory.",
+    "Exact occurred_at for a Pix order: order last_updated_date vs payment date_approved/date_created.",
+    "Maximum search window and retention of Orders/Payments; only the Account money report's 60-day window and the receipt help page's 12-month statement are documented.",
+    "Whether Mercado Pago automatically e-mails receipts; only manual share by WhatsApp/e-mail/PDF is documented.",
+    "Whether Payouts returns an undocumented e2e field; the documented response/list/webhook have none.",
+    "Whether a personal (non-seller) account can use Payouts; docs say seller account but do not explicitly require a CNPJ.",
+    "Whether Mercado Pago's Open Finance transactionId/providerId/referenceNumber contains the e2e; the OF Accounts schema has no endToEndId.",
+    "Whether the 2024 layout 'ID da transação Pix' is still in use; it comes from existing repo research and was not re-sampled.",
+    "Whether the native 'Baixar comprovante' PDF has a text layer; a Chrome print of the receipt page does, the native download was not tested.",
+    "Whether Celcoin or Openi list Mercado Pago as a supported institution; their public docs do not publish an institution list.",
+    "Payouts production public-key exchange time and approval SLA.",
+    "Total report retention beyond the 60-day generation window.",
+    "Developer monthly fee or minimum contract; only transaction fees were found.",
+    "Response schema and availability of /v1/transaction-intents/process; it exists in OpenAPI but has no product docs or response schema."
+  ]
+}

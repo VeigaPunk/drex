@@ -1,0 +1,49 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "c6-flat.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E31872495202612071812abcdEfGh1Jk",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E31872495202612071812abcdEfGh1Jk",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 10000,
+        "occurred_at": "2026-12-07T19:43:48.944Z",
+        "txid": "34f565d2-d76c-4b28-a459-f5ee137bb38c",
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "The Pix API's own webhook examples are a flat Pix object, contradicting the envelope. Both must be accepted. Field names/order of the flat example kept; ids/txid are the documented values."
+}

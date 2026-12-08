@@ -1,0 +1,12 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E00000000202612070915bb0000001xx",
+      "txid": "BB202612070915abcdefghij12",
+      "valor": "640.00",
+      "horario": "2026-12-07T09:15:44.271Z",
+      "chave": "teste12@exemplo.com.br",
+      "infoPagador": "Pix recebido"
+    }
+  ]
+}

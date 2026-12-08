@@ -1,0 +1,102 @@
+{
+  "bank": "PagBank (PagSeguro Internet Instituição de Pagamento S.A.)",
+  "slug": "pagbank",
+  "ispb": [
+    "08561701"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "Callback root is a bare JSON array, not an object with a \"pix\" array",
+      "Callback field is txId (capital I), not txid",
+      "Callback valor is a string with inconsistent scale across examples ('1.10' vs '1200'/'1500')",
+      "Callback horario examples have no timezone offset",
+      "Callback examples omit chave and infoPagador",
+      "Pix paths are prefixed /instant-payments (/instant-payments/cob, /instant-payments/pix, /instant-payments/webhook) and OAuth is /pix/oauth2, not BCB root paths"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://documenter.getpostman.com/view/10863174/TVetc6HV"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "no",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://developer.pagbank.com.br/docs/transferencias"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://developer.pagbank.com.br/docs/api-do-extrato-edi"
+  },
+  "receipt": {
+    "share_formats": [
+      "image"
+    ],
+    "e2e_label": "Código da transação Pix",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Klavi",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Receipt import (app/web comprovante, client-side OCR) plus Open Finance consent (Pluggy/Klavi/Openi); no public PagBank API for personal account statements or sent Pix.",
+    "company": "API Pix (BCB-style) with mTLS + per-chave webhook for received Pix, GET /instant-payments/cob/{txid} pix[] for E2E + payer; EDI D+1 for merchant settlement; Open Finance accounts for the digital account; Transfers API for Pix sent by DREX."
+  },
+  "drex_work": [
+    "Add a pagbank_pix connector: OAuth2 client_credentials at /pix/oauth2 with PagBank-issued mTLS client certificate; cache the 1-year token; request pix.read, cob.read, webhook.read/write scopes.",
+    "Implement a per-chave webhook receiver: PUT /instant-payments/webhook/{chave}, validate PagBank's client certificate at TLS, parse the bare-array callback, normalize it into the contract's {\"pix\":[...]} envelope (or add a PagBank-specific ingest path, since POST /v1/hooks/{ingest_token}/pix expects the object envelope), and map endToEndId, txId, valor, horario and devolucoes.",
+    "Add a Pix backfill puller against GET /instant-payments/pix?inicio=&fim= with paginacao.paginaAtual/paginacao.itensPorPagina (100-1000), dedupe by endToEndId, and record the returned parametros.",
+    "Add cobranca reconciliation: GET /instant-payments/cob/{txid}?revisao=0 and read pix[] for endToEndId plus pagador.cpf/cnpj/nome and pagador.infoPagador, the only documented received-Pix object carrying payer data.",
+    "Add an EDI puller for GET https://edi.api.pagbank.com.br/movement/v3.00/{transactional|financial}/{YYYY-MM-DD} with USER=estabelecimento and the EDI token; skip rows while the VALIDADO header is FALSE; map tx_id to source_ref only (never e2e_id, and not txid until it is proven to be the Pix txid); map meio_pagamento=11, arranjo_ur=PIX, valor_liquido_transacao and data_movimentacao.",
+    "Map EDI Pix rows via meio_pagamento=11, arranjo_ur=PIX, instituicao_financeira=BACEN, valor_liquido_transacao and data_movimentacao; do not expect counterparty name/document.",
+    "Optionally add the Transfers API sender: POST /transfers with instrument.type=PIX and notification_urls, poll GET /transfers/{id}, and use GET /transfers?start_date=&end_date= for the 4-month window; store TRAN_id/reference_id because no E2E is returned.",
+    "Extend the receipt parser to accept Código da transação Pix and Código de transação Pix, reject the UUID under Código da transação Pagbank/Código de transação Pagbank, and parse DD/MM/YYYY às HH:MM:SS plus Valor da transferência and De/Para blocks.",
+    "Treat PagBank receipt shares as image (screenshot or image-only PDF): OCR on the client and push text/plain; the server-side parser should reject image-only input as unparseable.",
+    "Add an Open Finance connector for PagBank accounts/transactions-current; map transactionId to external_id/source_ref (only treat it as e2e_id when it matches the E2E pattern), map partieCnpjCpf to counterparty.document and codeISPB to counterparty.ispb (never partieCompeCode), and never invent an e2e_id.",
+    "Split the canonical model into e2e_id (E/D + 32 chars), txid (charge id), source_ref (EDI TX_ID, OF transactionId, TRAN_id) so PagBank sources cannot overwrite the E2E key.",
+    "Build credential lifecycle automation: Pix token renewal before 1 year, mTLS certificate renewal with overlap limits, EDI token separate from account token, and alerts for 404/401 after rotation.",
+    "Write the onboarding runbook: Pix API via Pipefy form z7Uas1lI (SLA up to 2 business days), Transfers API via commercial executive, EDI via Pipefy Novas Ativações - EDI plus a seller account, production via mandatory homologation (SLA up to 4 business days).",
+    "Do not market account connectivity to personal PagBank users: personal coverage is receipts plus Open Finance only; Pix API and EDI are merchant products."
+  ],
+  "cost_notes": "No per-call API fee and no minimum contract/volume are published. Merchant MDR/plan applies; the personal Conta Digital is free but charges R$ 75/month after 360 days of inactivity. Pix API credentials come from the Pipefy form z7Uas1lI (SLA up to 2 business days) with a PagBank-issued mTLS certificate; the OAuth token lasts 1 year. Homologation is mandatory, SLA up to 4 business days. The Transfers API requires release by a commercial executive and limits PIX requests per minute. EDI needs a seller account plus a Pipefy-issued EDI token, has no sandbox, is D+1 and accepts one date per call.",
+  "confidence": "high",
+  "unverified": [
+    "Whether the Pix API is available to PF/CPF sellers, MEI, or only CNPJ companies",
+    "Maximum date window for GET /instant-payments/pix and GET /instant-payments/cob",
+    "Retention period for Pix API history",
+    "Webhook retry count, interval, timeout and replay behavior",
+    "Fixed scale of the callback valor field (decimal string vs cents)",
+    "Timezone of the callback horario field",
+    "Validity and rotation policy of the PagBank-issued Pix mTLS certificate",
+    "Whether EDI TX_ID equals the BCB endToEndId in production",
+    "Whether EDI includes non-sale Pix received into the digital account",
+    "Whether the Transfers list includes Pix initiated in the app or internet banking rather than only via the API",
+    "Payload schema of the Transfers API notification callback",
+    "Existence of any personal-account statement API",
+    "Whether PagBank automatically emails Pix receipts",
+    "Whether any PagBank receipt path produces a PDF with a real text layer",
+    "Belvo support for PagBank",
+    "Celcoin support for PagBank",
+    "Whether PagBank's Open Finance transactionId equals the E2E in practice",
+    "Full BCB 2.1.0 compatibility of PagBank's Pix API beyond the documented paths and payloads",
+    "Real format of endToEndId in the Pix API list response: the collection example is 32 hex without an E prefix, while the single-get example is a standard E... id"
+  ]
+}

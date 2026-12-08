@@ -1,0 +1,26 @@
+Comprovante de transferência
+Terça-feira, 2 de dezembro de 2025, às 14:46:51.
+R$ 0,01
+De
+UFOZML WV GZO
+CPF: ***.851.709-**
+BANCO PAN S.A.
+Número da conta: 509212545
+Para
+XRXOZML WV GZO
+CPF: ***.907.158-**
+Mercado Pago
+Agência: 3338
+Número da conta: 96446700727
+Número da transação do Mercado Pago
+810008285520
+ID de transação PIX
+E59285411202512021746HyHU0PptiMT
+Histórico de devoluções
+Detalhe da transferência original
+Data: Terça-feira, 2 de Dezembro de 2025
+Valor original: R$ 0,01
+Estado: Devolução aprovada
+Número da transação do Mercado Pago: 52413141
+ID de devolução Pix:
+D10573521202512021812sKyQ117uWms

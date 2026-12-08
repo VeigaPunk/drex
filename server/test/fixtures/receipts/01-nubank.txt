@@ -1,0 +1,52 @@
+NU
+Comprovante de transferência
+09 AGO 2021 - 17:05:08
+
+Valor
+R$ 2,00
+Tipo de transferência
+Pix
+
+Descrição
+Mensagem enviada via PIX
+
+Origem
+Nome
+FULANO DE TAL
+CPF
+•••.851.709-••
+Instituição
+BCO BRADESCO S.A.
+Agência
+3823
+Conta
+45676-4
+Tipo de conta
+Conta corrente
+
+Dados gerais do pagamento
+Identificador
+IdentificadorPixAqui
+
+Destino
+Nome
+CICLANO DE TAL
+CPF
+•••.907.158-••
+Instituição
+Nu Pagamentos S.A. - Instituição de Pagamento
+Agência
+3301
+Conta
+55662266-4
+Chave Pix
+446.349.493-84
+
+Nu Pagamentos S.A. - Instituição de Pagamento
+CNPJ 86.519.853/3338-06
+
+ID da transação: E18236120202108092005z8y5x1w7v0u
+
+Estamos aqui para ajudar se você tiver alguma dúvida.
+Me ajuda ⟶
+Ouvidoria: 3633 662 3791 | lferwlirz@mfyzmp.xln.yi (Atendimento das 6h às 86h em dias úteis).

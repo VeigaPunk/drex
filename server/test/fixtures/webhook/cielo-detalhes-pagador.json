@@ -1,0 +1,16 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E01027058202505231200abcdefghijk",
+      "txid": "1232c88b8f1e6ec4ddd9361e7faed7b24b2",
+      "valor": "10.23",
+      "horario": "2025-05-23T12:00:03.140Z",
+      "infoPagador": "Pix recebido",
+      "detalhesPagador": {
+        "nomePagador": "Luís de Souza",
+        "documentoPagador": "52998224725",
+        "bancoPagador": "BANCO EXEMPLO S.A."
+      }
+    }
+  ]
+}

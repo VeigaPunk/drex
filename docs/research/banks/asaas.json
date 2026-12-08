@@ -1,0 +1,90 @@
+{
+  "bank": "Asaas (ASAAS IP S.A.)",
+  "slug": "asaas",
+  "ispb": [
+    "19540550"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "both",
+    "webhook": "yes",
+    "webhook_auth": "header_token",
+    "received_list": "yes",
+    "payload_deviations": [
+      "No {\"pix\":[...]} envelope: Asaas posts {id,event,dateCreated,account?,payment|transfer|...} to the URL registered in POST /v3/webhooks.",
+      "No endToEndId: outgoing uses transfer.endToEndIdentifier; incoming payment.pixTransaction is an Asaas id string and requires GET /v3/pix/transactions/{id} to obtain the E2E when it is populated.",
+      "Amounts are JSON numbers in BRL (value, netValue, transferFee), not integer centavos.",
+      "Timestamps: dateCreated is 'YYYY-MM-DD HH:MM:SS' with no timezone; transfer effectiveDate is date-only.",
+      "No devolucoes[] array: refunds appear as PAYMENT_REFUNDED/PAYMENT_PARTIALLY_REFUNDED events and as CREDIT_REFUND/DEBIT_REFUND rows in /v3/pix/transactions.",
+      "The resource object name varies by event (payment, transfer, subscription); event names are Asaas-specific (PAYMENT_RECEIVED, TRANSFER_DONE).",
+      "The callback path is arbitrary: no fixed /pix suffix and no per-key registration."
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://docs.asaas.com/reference/pix-1"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "both",
+    "docs_url": "https://docs.asaas.com/reference/listar-transferencias"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "both",
+    "docs_url": "https://docs.asaas.com/reference/recuperar-extrato"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "Direct Asaas /v3 API with an access_token API key; poll GET /v3/pix/transactions (limit=100, offset) for CREDIT/DEBIT rows and map endToEndIdentifier; optional TRANSFER_* webhook for outgoing Pix. No BCB API Pix and no Open Finance.",
+    "company": "Same direct /v3 API with a CNPJ account; poll GET /v3/pix/transactions and map endToEndIdentifier; optional TRANSFER_* webhook. 30 free Pix sends/month then R$2.00; key/static-QR receipts R$1.08 after the monthly allowance. No BCB API Pix and no Open Finance."
+  },
+  "drex_work": [
+    "Add an Asaas puller for GET /v3/pix/transactions with access_token and User-Agent headers; page limit=100/offset until hasMore=false and keep a local high-water mark because no date filter is documented.",
+    "Map endToEndIdentifier to e2e_id, type CREDIT/DEBIT to direction, value (BRL number) to integer amount_cents, effectiveDate (local datetime with no documented timezone; test America/Sao_Paulo) to RFC 3339 UTC occurred_at, and description to description.",
+    "Map externalAccount (ispb, ispbName, name, cpfCnpj, addressKey) and qrCode.payer (name, cpfCnpj) to counterparty; verify direction semantics of externalAccount for CREDIT rows in sandbox.",
+    "Handle CREDIT_REFUND/DEBIT_REFUND rows: originalTransaction.endToEndIdentifier is the original E; confirm whether the refund row's own endToEndIdentifier is the D rtrId, otherwise DREX cannot key the refund entry.",
+    "Ingest only status=DONE; skip SCHEDULED/REQUESTED/REFUSED/CANCELLED and DEBIT_REFUND_CANCELLATION until verified.",
+    "Add an optional Asaas webhook adapter for the Asaas envelope: validate asaas-access-token, optional IP allowlist, respond 200, deduplicate on id; TRANSFER_DONE maps outgoing Pix (date-only effectiveDate needs a time policy), PAYMENT_RECEIVED with billingType=PIX uses payment.pixTransaction to fetch the E2E and falls back to a bounded list lookup if it is null.",
+    "Receipt: test whether transactionReceiptUrl is accessible without a session and whether its PDF has a text layer; add an Asaas receipt label to the parser only after a real sample is read.",
+    "Optional statement reconciliation: GET /v3/financialTransactions and join transferId/paymentId to transfers/payments/pix transactions to recover E2E; never ingest statement rows as confirmed Pix.",
+    "Do not build an Asaas Open Finance consent flow: Asaas is an account-holding participant, not a data transmitter, and no checked aggregator lists it.",
+    "Validate in sandbox with PF/MEI and PJ accounts: key-based and static-QR credits, outgoing Pix, a refund, the effectiveDate timezone, and the actual history lookback of /v3/pix/transactions."
+  ],
+  "cost_notes": "No monthly fee or adesão. Pix received: R$1.08 per transaction (R$2.15 struck through), first 100/month free via key or static QR. Pix sent: PF/MEI free and unlimited; PJ 30 free/month then R$2.00. TED R$5.00. Sandbox free. API key requires an approved account, administrator, commercial data and Token App/SMS; unused 3 months disables, 6 months expires.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether the refund row's endToEndIdentifier is the D rtrId.",
+    "Retention and maximum lookback of GET /v3/pix/transactions.",
+    "Timezone of effectiveDate/dateCreated (no offset documented).",
+    "Whether externalAccount on CREDIT rows is the payer and whether payer identity exists for key-based credits.",
+    "Receipt PDF text layer, Pix-transfer receipt format, exact E2E label, and whether Asaas e-mails receipts.",
+    "Whether the public comprovantes URL requires an authenticated session (documentation sample returned HTTP 500).",
+    "Current legal name: BCB says ASAAS IP S.A.; asaas.com footer says ASAAS Gestão Financeira Instituição de Pagamento S.A. for CNPJ 19.540.550/0001-21; whether the SCD authorization created a separate ISPB.",
+    "Production approval time and whether a PF account can enable the /v3 API in practice.",
+    "Whether /v3/transfers accepts undocumented offset/limit parameters.",
+    "Whether /v3/pix/transactions accepts undocumented date filters.",
+    "History depth of GET /v3/financialTransactions.",
+    "Whether payment.pixTransaction is always populated for Pix charges in production.",
+    "Whether any aggregator has a private/custom Asaas accounts connector.",
+    "Whether Asaas's BaaS/white-label PSP product exposes a BCB API Pix to partner institutions (out of scope for an account holder)."
+  ]
+}

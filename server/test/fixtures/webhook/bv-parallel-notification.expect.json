@@ -1,0 +1,22 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "bv-parallel-notification.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 400,
+        "error": "invalid_request"
+      }
+    ],
+    "items": []
+  },
+  "notes": "Not the BCB callback: no pix[] envelope, no endToEndId at the top level. The hook must refuse it with 400, never store a bogus entry and never answer 200."
+}

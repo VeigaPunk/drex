@@ -1,0 +1,85 @@
+{
+  "bank": "BRB - Banco de Brasília S.A.",
+  "slug": "brb",
+  "ispb": [
+    "00000208"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [],
+    "sandbox": "no",
+    "docs_url": "unknown"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "no",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "unknown"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "no",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "unknown"
+  },
+  "receipt": {
+    "share_formats": [
+      "pdf_text"
+    ],
+    "e2e_label": "ID",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Open Finance via Pluggy connector 817 (Banco BRB) or Openi PF: pull accounts/transactions for the last 12 months, ingest as unconfirmed entries, and confirm each Pix e2e with the PDF receipt (label \"ID\"). No BRB API Pix exists publicly.",
+    "company": "Open Finance via Pluggy connector 818 (Banco BRB Empresas) or Openi PJ: same accounts/transactions path; BRB EDI/CNAB is available only for boleto/cobrança, with no API Pix or Pix webhook."
+  },
+  "drex_work": [
+    "Do not build a BRB API Pix webhook or GET /pix poller: no public BCB API Pix, no /webhook/{chave}, no /pix.",
+    "Integrate Open Finance through Pluggy connector 817 (personal) or 818 (company), or Openi; complete consent and call GET https://mtls.brb.linaob.com.br/open-banking/accounts/v2/accounts then /accounts/{accountId}/transactions (last 12 months).",
+    "Map accounts transactions: type == PIX -> pix; creditDebitType CREDITO -> in and DEBITO -> out; transactionAmount.amount -> amount_cents; transactionDateTime -> occurred_at; partieCnpjCpf -> counterparty.document; partieCompeCode/codeISPB -> counterparty bank; keep transactionId in raw and never use it as e2e.",
+    "Ingest Open Finance rows as unconfirmed entries because they carry no endToEndId; confirm them with the receipt ID value (amount/date/document matching).",
+    "Add the BRB receipt layout to the parser: title 'Comprovante de Pagamento Pix', literal label 'ID', 'NSU da Transação', 'Autenticação Eletrônica', 'PSP Pagador', 'PSP Recebedor', 'Chave', 'Valor', 'Data do Pagamento', 'Hora do Pagamento'. The label 'ID' is generic, so anchor on the title plus NSU/Autenticação.",
+    "Handle BRB receipt formatting: masked CPF ***.nnn.nnn-**, comma decimal amounts, 32-char e2e (prefix E00000208 when BRB generated it), and the footer phone block as a layout anchor.",
+    "For company accounts using BRB Cobrança, parse EDI/CNAB return files as statement/unconfirmed data; Kobana confirms BRB API is unavailable and EDI is available. These rows have no Pix e2e.",
+    "Route Nação BRB FLA accounts to its second Open Finance authorisation server (api.nacaofla.linaob.com.br) or Pluggy connector 985; it is the same organisation/ISPB but a separate consent/API route.",
+    "Respect Open Finance windows and pagination: /transactions is limited to 12 months back plus 12 months forward; /transactions-current to 7 days back plus 12 months forward; page starts at 1, page-size max 1000; handle 429/423.",
+    "If going direct instead of via an aggregator: mTLS with an ICP-Brasil certificate plus private_key_jwt, scopes openid/accounts/consents; DREX is not an Open Finance participant, so an aggregator or authorised partner is required.",
+    "Do not invent an e2e for BRB: the only e2e source is the receipt (label 'ID'); Open Finance transactionId is institution-defined and not the Pix id."
+  ],
+  "cost_notes": "Pix is free for BRB clients per the official Carta de Serviços and the current Pix page. No public price, contract, sandbox or production-credential timeline exists for an API Pix because none is publicly offered. Open Finance access is regulatory and BRB publishes no fee; aggregator pricing (Pluggy/Openi) is commercial and was not verified here. PJ account opening analysis can take up to 10 business days; MEI can open in the app.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether BRB offers API Pix privately to partners/companies: api.brb.com.br is a partner OAuth gateway with 'BRB - Parceiros' login, but its docs return a WAF 'Request Rejected' page and its OIDC discovery exposes no Pix scopes.",
+    "Webhook registration, callback authentication (mTLS/CA, IP allowlist, header token, HMAC), retries and payload deviations for any private BRB API Pix: no public documentation.",
+    "Whether a private BRB API has GET /pix or another received-Pix list endpoint, and its maximum window/retention.",
+    "Whether the BRB app/Banknet statement shows the endToEndId and with which label (the receipt label is 'ID'; the statement label was not observed).",
+    "Whether BRB e-mails Pix receipts; no evidence of e-mail delivery, and the public samples only show the app-generated PDF.",
+    "Whether the shared BRB receipt can also be an image or plain text; only a PDF with extractable text was confirmed.",
+    "BRB's actual population of Open Finance fields partieCnpjCpf, codeISPB and partieCompeCode for Pix rows; the spec requires/conditions them but transmitter data quality was not tested.",
+    "Whether BRB keeps Open Finance transactions beyond the 12-month regulatory/spec window.",
+    "Whether Nação BRB FLA accounts share ISPB 00000208 in practice and whether DREX should treat them as a separate account set.",
+    "Klavi, Celcoin and Belvo support for BRB: no public institution list naming BRB was found.",
+    "BRB fees, minimum contract and time to production credentials for Open Finance/API access: not published.",
+    "The meaning of BRB's Pix availability index 'C' in the Open Finance directory flags.",
+    "Whether an official BRB-published receipt sample exists; the two samples used are user-uploaded Scribd documents, not BRB help-center or press material."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E87654321202009091221dfghi123456",
+      "txid": "971122d8f37211eaadc10242ac120002",
+      "valor": "110.00",
+      "horario": "2020-09-09T20:15:00.358Z",
+      "infoPagador": "0123456789",
+      "devolucoes": [
+        {
+          "id": "123ABC",
+          "rtrId": "D12345678202009091221abcdf098765",
+          "valor": "10.00",
+          "horario": {
+            "solicitacao": "2020-09-09T20:15:00.358Z",
+            "liquidacao": "2020-09-09T20:16:02.114Z"
+          },
+          "status": "DEVOLVIDO"
+        }
+      ]
+    }
+  ]
+}

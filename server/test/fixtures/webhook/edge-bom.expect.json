@@ -1,0 +1,52 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-bom.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E1823612020261207181200000000020",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E1823612020261207181200000000020",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T18:12:03Z",
+        "txid": null,
+        "refund_of": null,
+        "description": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null,
+          "key": null
+        }
+      }
+    ]
+  },
+  "notes": "A BOM makes the text non-JSON; refusing is safe (a PSP that adds one would lose data, but none is known to). No money risk either way. Expectation corrected: RFC 8259 permits a parser to ignore the UTF-8 BOM, and Bun does; the valid Pix is accepted."
+}

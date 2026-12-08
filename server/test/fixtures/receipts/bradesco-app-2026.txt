@@ -1,0 +1,54 @@
+Comprovante de pagamento Pix
+27/01/2026 - 11:42:37
+
+
+
+                                                     Valor: R$ 55,05
+
+
+Dados de quem recebeu
+
+Nome: UFMWL NFMRXRKZO WL NVRL ZNYRVMGV-UNZ
+
+CPF/CNPJ: 10.536.947/3338-18
+
+Instituição: CAIXA ECONOMICA FEDERAL
+
+
+
+Dados do pagamento
+
+Tipo: Pix
+
+Valor: R$ 55,05
+
+Identificador: 69
+
+Data do débito: 27/01/2026 - 11:42:35
+
+Número de controle: E60746948202601271442Z3700ULyGR7
+
+
+
+Dados de quem pagou
+
+Nome: PZIRMZ NVMVAVH WV ZIZFQL
+
+CPF: ***.466.561-**
+
+
+
+Esta transação foi feita via App Bradesco
+
+
+
+                                                        Autenticação
+   BXCgqnrd bJksWG54 rkqmB?C* @Gh7Dzc1 KnuoQ?gg XsZt7Rwt cEjVycVo h0yNOSO@ #vlzDAU2 w94tIgIi IUl7hNhG LzZxc5E7
+   mTdhSRyb Jo1?iGqi CybZwMz@ C0HxrdCw zHZwW9n5 rQnSPxdW JDUxQTZ2 Nz*j#g1i pjGQmA4E FK5PHJS7 33110170 38890030
+
+
+
+Telefones de contato                            SAC - Alô Bradesco     Ouvidoria Bradesco
+7335 3355 - Capitais e regiões metropolitanas   3633 237 6161          3633 252 4411
+3633 023 3355 - Demais localidades
+

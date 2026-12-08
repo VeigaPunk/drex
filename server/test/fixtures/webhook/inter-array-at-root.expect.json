@@ -1,0 +1,70 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "inter-array-at-root.json",
+        "suffix": "",
+        "content_type": "application/json",
+        "headers": {
+          "x-conta-corrente": "13525622"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E00416968202612071812a1B2c3D4e5F",
+              "status": "created"
+            },
+            {
+              "e2e_id": "E00416968202612071930b2C3d4E5f6G",
+              "status": "created"
+            }
+          ],
+          "created": 2,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E00416968202612071812a1B2c3D4e5F",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T18:12:00.358Z",
+        "txid": "971122d8f37211eaadc10242ac120002",
+        "refund_of": null,
+        "counterparty": {
+          "name": "LUISA DE SOUZA",
+          "document": "***123456**",
+          "ispb": null,
+          "bank_name": null
+        }
+      },
+      {
+        "e2e_id": "E00416968202612071930b2C3d4E5f6G",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 4250,
+        "occurred_at": "2026-12-07T19:30:00Z",
+        "txid": "b2c4d6e8f0a13579bdf02468ace13579",
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "Same body posted to the registered URL itself (no /pix). The webhook_url DREX hands out ends in /pix, so an Inter integration must register the base or accept this path. Expectation corrected: the Inter pagador block is mapped; its masked document is retained."
+}

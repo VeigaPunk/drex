@@ -1,0 +1,9 @@
+Comprovante de Pix enviado
+CAIXA   Via Internet Banking CAIXA
+...
+Valor: R$ 1.984,88
+Data/Hora: 05/08/2022 - 09:45:33
+Descrição: NOTA FISCAL 58938 - ...
+ID transação: E003603052022080512457z6vz08v347
+Código da operação: 661102553
+...

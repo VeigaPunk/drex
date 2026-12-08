@@ -1,0 +1,22 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-1001-batch.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 400,
+        "error": "invalid_request"
+      }
+    ],
+    "items": []
+  },
+  "notes": "Trap: over 1000 items is an unusable envelope -> 400."
+}

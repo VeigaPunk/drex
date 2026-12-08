@@ -1,0 +1,23 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E1823612020261207181200000000014",
+      "valor": "150.00",
+      "horario": "2026-12-07T18:12:03Z",
+      "chave": "12345678909",
+      "txid": "abc123",
+      "infoPagador": "mensagem",
+      "pagador": {
+        "nome": "LUISA DE SOUZA",
+        "cpfCnpj": "***.987.654-**"
+      },
+      "x-psp-extra": {
+        "nested": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

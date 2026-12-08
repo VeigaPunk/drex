@@ -1,0 +1,90 @@
+{
+  "bank": "Banrisul (Banco do Estado do Rio Grande do Sul S.A.)",
+  "slug": "banrisul",
+  "ispb": [
+    "92702067",
+    "92934215"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [],
+    "sandbox": "yes",
+    "docs_url": "https://developers.banrisul.com.br/pages/docs/clientes-banrisul/api-pix-v2.10.0.html"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "unknown",
+    "can_list_history": "unknown",
+    "webhook": "unknown",
+    "who": "unknown",
+    "docs_url": "https://developers.banrisul.com.br/BPI/link/catalogo-apis.html"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "https://developers.banrisul.com.br/BPI/link/catalogo-apis.html"
+  },
+  "receipt": {
+    "share_formats": [
+      "pdf_text"
+    ],
+    "e2e_label": "ID Transação:",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Belvo",
+      "Klavi",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Compartilhar o comprovante do Pix (label `ID Transação:`; PDF text layer observado no canal corporativo, formato do app PF não confirmado) e complementar com Open Finance via Pluggy/Belvo/Klavi/Openi; não há API Pix documentada para PF.",
+    "company": "API Pix (OAuth2 client_credentials + mTLS com certificado emitido pelo Banrisul): webhook `PUT /webhook/{chave}` + poller `GET /pix` para recebimentos; comprovantes para Pix enviados; Open Finance para extrato."
+  },
+  "drex_work": [
+    "Parser de comprovante Banrisul: label `ID Transação:`, `Valor`/`Valor Final`, `Data:`+`Hora:`, `CPF:`/`CNPJ:`/`CNP.):`, `Informações do Pagador/Destinatário`, `Instituição:`; filtrar `Comprovante de Transação Bancária` de outros bancos no mesmo PDF.",
+    "Conector API Pix: token `POST https://mtls-api.banrisul.com.br/auth/oauth/v2/token` (Basic, client_credentials, scopes pix.read/webhook.read/webhook.write), mTLS com .pfx emitido pelo Banrisul (CN=CNPJ, RSA>=2048).",
+    "Receptor de webhook: exigir mTLS, validar CN `mtls-api.banrisul.com.br`/`mtls-api-h.banrisul.com.br` (CA pública), parsear `{\"pix\":[...]}` e upsert idempotente por `endToEndId`.",
+    "Registrar webhook por chave: `PUT /pix/api-mtls/webhook/{chave}` body `{\"webhookUrl\":...}`; GET/DELETE/GET list; não usar o exemplo POST do manual.",
+    "Poller `GET /pix` com inicio/fim, txid, txIdPresente, devolucaoPresente, cpf/cnpj, paginaAtual/itensPorPagina; converter valor string para centavos e horario RFC3339; dedupe por endToEndId.",
+    "Poller obrigatório porque o webhook só cobre Pix associados a txid.",
+    "Adaptador Open Finance Banrisul Accounts v2.5.1: mapear transactionId/type/creditDebitType/transactionDateTime/transactionAmount/partieCnpjCpf/codeISPB; sem E2E nem nome; criar entradas não confirmadas.",
+    "Corrigir dados de identidade no repositório: short_name `Banrisul` está em 92934215 (IP); o banco é 92702067; manter ambos, com `Banrisul Pagamentos` para a IP.",
+    "Regra de E2E: prefixo é do PSP pagador; não inferir banco da conta pelo prefixo.",
+    "Fallback OCR para comprovante de app se vier imagem; PDF text layer primeiro."
+  ],
+  "cost_notes": "Sem mensalidade de API publicada. PJ 2026-09: PIX para outras instituições 0,99% (máx R$10); Banrisul→Banrisul isento; Recebíveis Pix 0,99% (máx R$140); Pix Saque/Troco R$2,50. PF/MEI/EI isentos de tarifa Pix (Pix Empresa). Onboarding via agência ou api@banrisul.com.br, com certificado mTLS emitido pelo Banrisul; sem SLA público.",
+  "confidence": "medium",
+  "unverified": [
+    "PF/CPF conseguir credenciais de API Pix (produto é PJ; manual admite CN=CPF)",
+    "Se o contrato/certificado da API Pix é do banco 92702067 ou da IP 92934215 (exemplo de CN usa 92934215000106)",
+    "Janela máxima e retenção do GET /pix; manual só exemplifica 30 dias",
+    "Retry/backoff do webhook; BCB deixa o SLA para o PSP",
+    "CA exata do certificado de callback do Banrisul",
+    "Formato/rótulo do comprovante no app PF; só PDFs corporativos observados",
+    "Envio automático de comprovante por e-mail",
+    "Existência de API de extrato proprietária/privada; catálogo público não lista",
+    "Suporte da Celcoin ao Banrisul",
+    "Tarifa da API Pix (0,99% Recebíveis é inferência)",
+    "Prazo de onboarding/produção e mínimo contratual",
+    "MEI na API Pix (tem CNPJ, mas não é citado explicitamente)",
+    "API/webhook privado de Pix enviado (o catálogo público não lista; App/Office Banking mostram histórico, mas não é API)",
+    "Ausência de API de extrato própria é conclusão negativa do catálogo público; uma API privada/contratual pode existir",
+    "Open Finance não expõe E2E nem nome do portador; por isso carries_e2e/carries_counterparty ficam unknown para a API própria inexistente",
+    "Campos de sent_pix (carries_e2e, can_list_history, webhook, who) ficam unknown porque não há API documentada de Pix enviado; a conclusão 'api: no' vem do catálogo público e da especificação API Pix"
+  ]
+}

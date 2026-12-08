@@ -1,0 +1,89 @@
+{
+  "bank": "99Pay",
+  "slug": "99pay",
+  "ispb": [
+    "24313102"
+  ],
+  "segments": {
+    "personal": true,
+    "company": false
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [
+      "No BCB API Pix at all: no /cob, /cobv, /pix, /pix/{e2eid} or /webhook/{chave}; Pix is available only inside the 99/99Pay app",
+      "No webhook callback exists, so there is no {\"pix\":[{endToEndId,valor,horario,txid,chave,infoPagador,devolucoes}]} envelope and no callback authentication (mTLS, IP allowlist, header token or HMAC)",
+      "No OAuth scopes, client credentials, mTLS certificate programme or sandbox are published for a Pix API",
+      "The only 99 developer platform is the 99 Para Empresas ride API (POST /rides, GET /receipts/{rideId}), which has no Pix endpoint"
+    ],
+    "sandbox": "no",
+    "docs_url": "https://99app.com/legal/termos/termos-e-condicoes-de-uso-de-conta-de-pagamento-pre-paga-99pay/"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "no",
+    "can_list_history": "yes",
+    "webhook": "no",
+    "who": "personal",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "personal",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Klavi",
+      "Tecnospeed PlugBank",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Open Finance Accounts through an aggregator (Pluggy, Klavi or Tecnospeed) to list 12 months of transactions, plus the in-app receipt share to recover the endToEndId when available; rows without e2e become unconfirmed entries keyed by transactionId",
+    "company": "unsupported: 99Pay opens accounts only for pessoa fisica with CPF, so there is no company path"
+  },
+  "drex_work": [
+    "Do not build an api or bcb_pix_webhook connector for 99Pay: there is no BCB API Pix, webhook, OAuth scope, mTLS certificate or sandbox",
+    "Register 99Pay in the Open Finance connector catalogue as personal-only with scopes ACCOUNTS_READ, ACCOUNTS_TRANSACTIONS_READ and RESOURCES_READ, consent held by the aggregator",
+    "Write a puller against GET /open-banking/accounts/v2/accounts then /{accountId}/transactions (12-month backfill) and /transactions-current (daily 7-day window) on openfinance-direct-mtls.api99pay.com",
+    "Map type=PIX, creditDebitType CREDITO/DEBITO, transactionAmount.amount string (2-4 decimals) to centavos, transactionDateTime, partieCnpjCpf, codeISPB and transactionName; keep txid and refund_of null",
+    "Create unconfirmed entries keyed by transactionId and retain the full Open Finance row in raw, because the API has no endToEndId",
+    "Add a promotion rule that replaces an unconfirmed row when a receipt supplies the E... endToEndId for the same amount, time, direction and counterparty",
+    "Obtain one real 99Pay receipt from a test account to learn the share format and the e2e label before writing a receipt parser; do not guess the label",
+    "Label 99Pay as Open Finance only, personal only and e2e-unavailable in the UI; show an unconfirmed state instead of inventing an id",
+    "Do not implement GET /pix polling, webhook registration or mTLS callback verification for 99Pay",
+    "Handle consent expiry/revocation (401/403 -> reconnect), aggregator rate limits and the 12-month retention horizon",
+    "Return unsupported in the connector picker for company accounts: no 99Pay PJ account exists"
+  ],
+  "cost_notes": "Account opening and maintenance are free and Pix/boleto with the account balance are free; Pix/boleto on credit card cost 4.99% once plus up to 4.99% per month for up to 21 instalments. Opening is app-only (CPF, RG/RNM/CNH, facial recognition, 4-digit password), with no published approval SLA. There is no API contract, minimum, manual approval, sandbox or production credential timeline because no Pix/statement API is sold. Open Finance access is priced by the aggregator: Pluggy Dados from R$2,500/month for up to 500 active connections (15-day trial; free Meu Pluggy personal tier up to 5 connections); Openi from R$279.90/month (Inicial, 5 consents), R$629.90 (Profissional, 50), R$839.90 (Premium, 250), from R$1,679.80 (Enterprise), 7-day trial; Klavi and Tecnospeed publish no price and sell by commercial contract.",
+  "confidence": "medium",
+  "unverified": [
+    "Receipt share formats (PDF with text layer, image or plain text) and the exact endToEndId label on the 99Pay receipt: no official sample or help-center article found",
+    "Whether 99Pay ever e-mails a receipt: terms mention only the in-app receipt",
+    "COMPE code 769: third-party directories only, not confirmed on a BCB page in this pass",
+    "99Pay SCFI CNPJ 59.379.565/0001-74 and any separate ISPB: not confirmed officially; the BCB active Pix list has no second 99Pay row",
+    "Openi lists 99Pay on its marketing page but not in its developer connector list; actual API connectivity unconfirmed",
+    "Whether 99Pay adds a non-standard endToEndId field or puts the e2e in transactionId despite the certified Open Finance 2.5.1 schema: not tested against production",
+    "Exact CA bundle / ICP-Brasil certificate profile accepted by openfinance-direct-mtls.api99pay.com: not published",
+    "BCB API Pix absence is absence of evidence (no portal, docs, endpoint or contract found), not a formal 99Pay statement",
+    "Real account approval time, extra-document queue and refusal rate: only the marketing claim 'poucos minutos'",
+    "Pluggy connector id, Klavi commercial terms and Tecnospeed contract terms for 99Pay were not obtained"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E87654321202009091221dfghi123456",
+      "txid": "971122d8f37211eaadc10242ac120002",
+      "valor": "110.00",
+      "horario": "2020-09-09T20:15:00.358Z",
+      "infoPagador": "0123456789",
+      "devolucoes": [
+        {
+          "id": "502",
+          "rtrId": "D12345678202011111000fghij789012",
+          "valor": "20.00",
+          "horario": {
+            "solicitacao": "2020-09-11T15:25:59.411Z"
+          },
+          "status": "NAO_REALIZADO",
+          "motivo": "Negado por timeout"
+        }
+      ]
+    }
+  ]
+}

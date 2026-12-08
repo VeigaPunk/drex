@@ -1,0 +1,67 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "pagbank-devolucao.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E08561701202612071422aB3cD4eF5gH",
+              "status": "created"
+            },
+            {
+              "e2e_id": "D08561701202612071445zY8xW7vU6tS",
+              "status": "created"
+            }
+          ],
+          "created": 2,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E08561701202612071422aB3cD4eF5gH",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T17:22:00.690Z",
+        "txid": "123456789012345678901234567890003",
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      },
+      {
+        "e2e_id": "D08561701202612071445zY8xW7vU6tS",
+        "direction": "out",
+        "kind": "refund",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T17:45:59.231Z",
+        "txid": "123456789012345678901234567890003",
+        "refund_of": "E08561701202612071422aB3cD4eF5gH",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "Refund block as published (id/rtrId/valor/horario.solicitacao/../status); offsets added as in pagbank-devolucao's reconstruction note. Direction of a devolucao on a received Pix is out."
+}

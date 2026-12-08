@@ -1,0 +1,39 @@
+CAIXA
+
+Comprovante de Pix
+
+Pix enviado
+
+05/12/2026
+
+Valor
+R$ 18,99
+
+Recebedor
+Nome
+XRXOZML WV GZO
+CPF
+•••.•••.•••-••
+Instituição
+STONE PAGAMENTOS S.A.
+
+Pagador
+Nome
+UFOZML WV GZO
+CPF
+•••.•••.•••-••
+Instituição
+CAIXA ECONÔMICA FEDERAL
+
+Dados da transação
+Situação
+Efetivado
+ID transação
+E003603052026120515418u95w4x2w80
+Chave de segurança
+SMC6FBKGT0HBTJ729G
+Chave Pix
+(20) 44668-5210
+
+Em caso de dúvidas, entre em contato através dos nossos canais de atendimento e informe o ID da transação presente neste comprovante.
+Alô CAIXA: 7337 3837 ...

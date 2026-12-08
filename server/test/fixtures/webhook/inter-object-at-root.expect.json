@@ -1,0 +1,50 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "inter-object-at-root.json",
+        "suffix": "",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E00416968202612071812a1B2c3D4e5F",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E00416968202612071812a1B2c3D4e5F",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T18:12:00.358Z",
+        "txid": "971122d8f37211eaadc10242ac120002",
+        "refund_of": null,
+        "counterparty": {
+          "name": "LUISA DE SOUZA",
+          "document": "***123456**",
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Object envelope posted to the registered URL itself. Expectation corrected: the Inter pagador block is mapped; its masked document is retained."
+}

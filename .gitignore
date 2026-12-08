@@ -1,0 +1,11 @@
+.tower/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+dist/
+.gradle/
+build/
+local.properties
+*.keystore
+.idea/

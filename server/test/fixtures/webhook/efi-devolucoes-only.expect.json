@@ -1,0 +1,35 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-devolucoes-only.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "D09089356202612071815r9Xk2LmQ7pZ",
+              "status": "rejected",
+              "reason": "invalid_item"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "No pix[] parent, so the original E id is unknown and refund_of must stay null (CONTRACT allows a null refund_of; it only forbids setting it on a non-refund). Money/time/direction/id are all grounded. Rejecting the whole notification would lose a real refund. Expectation corrected: without the parent Pix the refund direction is unknown, so every root refund item is rejected and nothing is stored."
+}

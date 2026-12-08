@@ -1,0 +1,71 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "bradesco-devolucoes.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E60746948202410021006bradesco3xx",
+              "status": "created"
+            },
+            {
+              "e2e_id": "D60746948202410021007bradesco4xx",
+              "status": "created"
+            }
+          ],
+          "created": 2,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E60746948202410021006bradesco3xx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 10000,
+        "occurred_at": "2024-10-02T10:06:00Z",
+        "txid": "B2C3D4E5F6ad486bb4052867b70d2fc2",
+        "refund_of": null,
+        "description": null,
+        "counterparty": {
+          "name": "Luís José",
+          "document": "11144477735",
+          "ispb": null,
+          "bank_name": null
+        }
+      },
+      {
+        "e2e_id": "D60746948202410021007bradesco4xx",
+        "direction": "out",
+        "kind": "refund",
+        "amount_cents": 10000,
+        "occurred_at": "2024-10-02T10:07:30Z",
+        "txid": "B2C3D4E5F6ad486bb4052867b70d2fc2",
+        "refund_of": "E60746948202410021006bradesco3xx",
+        "description": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "A settled refund is an out entry keyed by rtrId with refund_of = the parent id; the parent is stored once."
+}

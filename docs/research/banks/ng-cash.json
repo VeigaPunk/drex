@@ -1,0 +1,79 @@
+{
+  "bank": "NG.CASH (NG CASH INSTITUIÇÃO DE PAGAMENTO LTDA.)",
+  "slug": "ng-cash",
+  "ispb": [
+    "40710595"
+  ],
+  "segments": {
+    "personal": true,
+    "company": false
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [],
+    "sandbox": "no",
+    "docs_url": "unknown"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "unknown",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "unknown"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "unknown"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "回单/截图 ingest（receipt，缺 e2e 时 OCR 或 unconfirmed）；NG.CASH 无公开 API、无 webhook、不是 Open Finance 参与机构，聚合商也未确认支持。",
+    "company": "不存在公司账户路径：NG.CASH 只开 CPF 个人账户（含未成年人），无 PJ/MEI 产品；公司账户需改用其他机构。"
+  },
+  "drex_work": [
+    "机构映射：NG CASH IP / NG.CASH -> ISPB 40710595；不要把信贷实体 NG CASH SCD（45597546）当作账户 ISPB。",
+    "持有人校验：该账户 holder_document 必须是 CPF（11 位）；owner 为 CNPJ 时禁止选择 NG.CASH，避免 holder_mismatch。",
+    "回单解析器：先取真实回单再定标签（官方无样本）；解析金额、日期/时间、收/付方姓名、文档、银行；e2e 仅在正则 ^[ED][0-9A-Z]{8}[0-9]{12}[A-Za-z0-9]{11}$ 命中时写入。",
+    "OCR 兜底：用户分享图片/截图时走 receipt_ocr，保留 OCR 原文；OCR 误读的 e2e 不静默纠正。",
+    "缺 e2e 的落库：创建 unconfirmed entry（金额、时间、方向、对手方），绝不 mint id。",
+    "不建 API Pix / webhook / Open Finance connector：无端点、无回调、无 OAuth/mTLS/沙箱资料；connector 选择器标为“仅回单/截图”。",
+    "Pix Crédito 特判：收款人显示 QI Tech/QI Sociedade de Crédito Direto，发起由 BTG 基础设施完成；不要据此反推收款人开户行。",
+    "UI 引导：说明 App 内路径（首页 -> Ver extrato；Pix -> 回单），并标注无网银、无 API、无 Open Finance。",
+    "Android 通知捕获仅作待验证的可选增强：未确认通知含 endToEndId 前不得作为主路径。"
+  ],
+  "cost_notes": "月费：Tarifa básica mensal A R$14,99、B R$11,99、anual R$4,99/月；条款另称不订电子书时 R$19,99 或 R$25,90（两套数值并存）。任务可免月费：1000 NG.COINS、当月刷卡 >= R$350、或余额 >= R$500 保持 25 天。NG.CARD R$24,90/34,90；取现 R$15/次；国际刷卡 5% + IOF（帮助页 4,38%，条款 3,5%）；每月第 31 笔 Pix 起商业用途费 R$0,16–26,90/月。BCB 费率页：IP 未申报任何费率；SCD 仅列信贷类 10%。无 API 合同/最低合同额/生产凭据流程可谈。",
+  "confidence": "medium",
+  "unverified": [
+    "是否存在只对合作方开放的私有 API Pix、webhook、沙箱或 OAuth 凭据；公开渠道 0 证据。",
+    "回单格式（PDF 文本层/图片/纯文本）、e2e 的实际标签、是否可分享为文件；APK 取证失败且官方无样本。",
+    "是否通过电子邮件发送回单；帮助页只写 App 通知、extrato 和回单。",
+    "App extrato 行是否显示 endToEndId、对手方姓名/CPF/CNPJ/ISPB，以及历史深度/保留期。",
+    "NG 的 COMPE：BCB 名单最左列在 CSV/PDF 不一致（705/709），不能当 COMPE；其确切语义未确认。",
+    "NG CASH SCD 的 CNPJ（BCB 费率页掩码 00.000.000）及其是否发行任何支付账户。",
+    "NG CASH SERVICOS FINANCEIROS LTDA 的法人角色与 CNPJ（仅见于 App Store seller）。",
+    "是否存在未公开的聚合商直连（screen-scraping）connector 支持 NG.CASH。",
+    "Pix Crédito 的 endToEndId 由谁生成、是否出现在任何用户可见回单/流水中。",
+    "费用冲突：月费 14,99/11,99/4,99 与 19,99/25,90 并存；IOF 3,5%（条款）vs 4,38%（帮助页）。",
+    "NG 作为 Open Finance 接收方的正式角色（目录无记录；Pix Crédito 通过 BTG 基础设施共享数据）。",
+    "生产接入时间/合同：无公开 API 项目，故无时限或最低合同额可写。"
+  ]
+}

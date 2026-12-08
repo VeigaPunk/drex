@@ -1,0 +1,20 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E09089356202612071820a1B2c3D4eF9",
+      "chave": "3d4d8552-ca2f-4982-ad36-7216692f29bf",
+      "tipo": "SOLICITACAO",
+      "status": "NAO_REALIZADO",
+      "valor": "0.01",
+      "horario": null,
+      "infoPagador": "0123456789",
+      "gnExtras": {
+        "erro": {
+          "codigo": "SALDO_INSUFICIENTE",
+          "origem": "PSP",
+          "motivo": "Saldo insuficiente"
+        }
+      }
+    }
+  ]
+}

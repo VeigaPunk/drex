@@ -1,0 +1,31 @@
+SISBB - SISTEMA DE INFORMACOES BANCO DO BRASIL
+16/01/2026 -   AUTOATENDIMENTO      - 81.13.74
+8149C38149                                3338
+              Comprovante Pix
+
+CLIENTE: FULANO DE TAL
+AGENCIA: 8149-X CONTA:         52.409-3
+================================================
+SOBRE A TRANSACAO
+------------------------------------------------
+ID:              E0000000020260116155474665612210
+CNPJ DO PAGADOR:               74.661.097/3338-34
+VALOR:                                  R$4.610,20
+TARIFA:                                    R$10,00
+DATA:                       16/01/2026 - 12:54:48
+DESCRICAO:               Vale Alimentacao Janeiro
+------------------------------------------------
+PAGO PARA: CICLANO DE TAL
+CNPJ: 1.784.435/3338-00
+CHAVE PIX: urmzmxvril@vcvnkol.xln.yi
+INSTITUICAO: 57376483 CC CREDINTER
+AGENCIA: 1855 - CONTA: 33333333333336020551
+TIPO DE CONTA: Conta Corrente
+------------------------------------------------
+Notificacao enviada em: 16/01/2026 - 12:54:49
+================================================
+DOCUMENTO: 388938
+AUTENTICACAO SISBB:         8.BFF.53C.2FC.3CF.2D8
+================================================
+...
+Transação efetuada com sucesso por: QU422673 FULANO DE TAL.

@@ -1,0 +1,32 @@
+Comprovante de envio de Pix
+03/06/2025 às 18:00:24
+
+Valor da transferência
+R$ 27,00
+
+Tipo de transferência
+Pix
+
+Código da transação Pagbank
+1281666y-8561-79yy-z235-uz27v172zxyx
+
+Código da transação Pix
+E08561701202506032100QOZ6HAOJEPZ
+
+De
+FULANO DE TAL
+CPF
+***.928.751-**
+Instituição
+PagBank (PagSeguro Internet Instituição de Pagamento S.A.)
+
+Para
+CICLANO DE TAL
+CPF
+***.853.461-**
+Instituição
+NU PAGAMENTOS S.A. - INSTITUIÇÃO DE PAGAMENTO
+Chave
+(66) 44708-0011
+
+Para dúvidas, ligue 7331-8220 ...

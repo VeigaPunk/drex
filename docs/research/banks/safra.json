@@ -1,0 +1,89 @@
+{
+  "bank": "Banco Safra",
+  "slug": "safra",
+  "ispb": [
+    "58160789"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "unknown",
+    "received_list": "unknown",
+    "payload_deviations": [
+      "unknown"
+    ],
+    "sandbox": "yes",
+    "docs_url": "unknown"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "both",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "both",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Openi",
+      "Klavi"
+    ]
+  },
+  "best_path": {
+    "personal": "Open Finance Accounts v2.5.1 via licensed aggregator (12 months of transactions, transactionId + partieCnpjCpf + codeISPB, no endToEndId and no counterparty name) + OFX export (PIX RECEBIDO plus a second <MEMO> with the payer name) + app receipt; the endToEndId is not obtainable today.",
+    "company": "Safra API Pix receiving: request the Manual_API de Recebimento Pix Safra and credentials from the account manager/Cash team, mTLS with an ICP-Brasil e-CNPJ or Safra-issued client certificate on api.pix.safra.com.br (HML: api-pix-hml.safra.com.br), register the webhook per key, poll GET /pix if the manual confirms it; reconcile with OFX/CNAB200 and Open Finance Accounts v2.5.1."
+  },
+  "drex_work": [
+    "Obtain the official Manual_API de Recebimento Pix Safra (v2.18+, HML/PRD) from the bank and confirm base path (/pix/v1 vs /pix/v2), cob/cobv/webhook/pix endpoints, OAuth2 grant and scopes.",
+    "Implement the mTLS client: client certificate (ICP-Brasil e-CNPJ A1 or Safra-issued) plus custom CA bundle; map invalid_client/mtls_status errors (missing, self signed cert) to diagnostics.",
+    "Implement webhook registration and receiver once the manual defines it: authenticate callbacks, use endToEndId as idempotency key, respect retry behaviour.",
+    "Write a GET /pix puller if confirmed, mapping endToEndId, valor, horario, txid, chave, infoPagador and devolucoes into the canonical ingest item, handling the maximum window and retention.",
+    "Handle the confirmed response deviations on the boleto-Pix side: the API does not return txid or the EMV/BR Code, so generate the QR locally and keep the pix.safra.com.br/qr/c/cobv/{txid} base in mind.",
+    "Add an OFX statement parser that concatenates the two <MEMO> tags for Pix (PIX RECEBIDO + payer name).",
+    "Add a CNAB200 (Produto 600) statement parser for NÚMERO DO DOCUMENTO, IDENT. CNPJ/CPF and IDENT FAVOREC./REMET., flagging that counterparty data is only guaranteed for TED/DOC.",
+    "Add an Open Finance Accounts v2.5.1 connector (transactions 12 months, transactions-current 7 days) mapping transactionId, partieCnpjCpf, codeISPB, creditDebitType and type=PIX; never treat transactionId as the endToEndId.",
+    "Add a receipt parser only after a real Safra sample is obtained; confirm whether it is a text-layer PDF or an image and which label carries the endToEndId.",
+    "Route by segment: personal via Open Finance/OFX/receipt heuristic matching; company via API Pix receiving + webhook + OFX/CNAB reconciliation; do not promise sent-Pix history from API.",
+    "Confirm contractually whether a personal data aggregator can contract Safra API Pix directly (public evidence points to PJ corporate accounts only) and whether Safrapay is needed for merchant flows."
+  ],
+  "cost_notes": "PJ tariff (vigencia 01/12/2026): QR Code Pix receiving 1.3% of the amount, min R$1.50, max R$150.00 per transaction; via SafraPay acquirer 1.99%, min R$0.90; Pix transfer 1.45% min R$1.75 max R$9.90 (another package table: 0.9% min R$1.50 max R$5.90); Pix Automatico R$3.00 per event; QR Pix cash-out R$5.90; statement file R$5.40; monthly account fee R$85.00. PF tariff (Nov/2026) has no Pix line at all. No public API/developer portal: credentials and the Pix manual come only through the account manager/Cash team; Kmee rates onboarding via manager, limited sandbox and high setup cost; production lead time and integration fees are not published.",
+  "confidence": "medium",
+  "unverified": [
+    "Exact Safra Pix API paths (/pix/v1 vs /pix/v2) and which of cob, cobv, webhook and pix are implemented.",
+    "OAuth2 grant type and scope list for the Safra Pix API.",
+    "Webhook registration method, callback authentication (mTLS/IP allowlist/header token/HMAC), retry policy and timeout.",
+    "Whether the webhook callback body matches the BCB envelope or has extra/renamed fields.",
+    "Whether GET /pix exists, its maximum window and retention.",
+    "Whether Safra offers API Pix to individuals and MEI (public evidence only points to PJ).",
+    "Whether Safra has an account-holder API for sending Pix, a sent-Pix webhook or a sent-Pix history endpoint.",
+    "The bank's own statement API endpoints and fields (third-party catalogue claims one exists but is private).",
+    "Receipt share format (PDF text layer/image/text), the endToEndId label, whether Safra emails Pix receipts, and any published sample.",
+    "Safrapay's own ISPB and whether it is a direct Pix participant (absent from the local participants.json).",
+    "Belvo, Pluggy and Celcoin support for Safra (their public lists need login or are not published).",
+    "Whether Safra's Open Finance certification (expired 07/10/2023 in the directory) has been renewed.",
+    "Minimum contract volume, production lead time and API integration fees.",
+    "The current status of pix.safra.com.br (returns {} for every path) and its real production role.",
+    "Whether Safra's Pix receipt shares the same 'Comprovantes' protocol-number flow used for DOC/TED/Transferencia/Boleto."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "bank": "Caixa Econômica Federal",
+  "slug": "caixa",
+  "ispb": [
+    "00360305"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "unknown",
+    "received_list": "yes",
+    "payload_deviations": [],
+    "sandbox": "yes",
+    "docs_url": "https://www.caixa.gov.br/empresa/pagamentos-recebimentos/recebimentos/pix-automatico/Documents/api-pix-automatico-manual-tecnico.pdf"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "both",
+    "docs_url": "https://raw.githubusercontent.com/OpenBanking-Brasil/openapi/main/swagger-apis/payments/4.0.0.yml"
+  },
+  "statement_api": {
+    "offered": "unknown",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "https://www.caixa.gov.br/empresa/extrato-eletronico/Paginas/default.aspx"
+  },
+  "receipt": {
+    "share_formats": [
+      "pdf_text",
+      "image"
+    ],
+    "e2e_label": "ID da transação: / ID transação: / ID transação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Belvo",
+      "Klavi",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Receipts (PDF text layer or OCR) as the E2E source, plus an Open Finance aggregator (Pluggy Meu Pluggy free tier, Belvo, Klavi or Openi) for statement discovery; there is no personal direct API Pix, and OF payments-pix is ITP-only.",
+    "company": "Sign the Convênio Pix com API through the account manager/agency, then poll GET /pix in 24h slices and register PUT /webhook/{chave}; historical outgoing Pix stays on receipts/CNAB 240 and Open Finance unconfirmed entries. New outgoing Pix with an E2E is only possible through a licensed ITP's Open Finance payments-pix API."
+  },
+  "drex_work": [
+    "Add a Caixa API client: OAuth2 client_credentials (cache token 15 min), mandatory apikey header, configurable base URL and optional client certificate.",
+    "Implement GET /pix puller mapping endToEndId, valor, horario, txid, chave, infoPagador and DEVOLVIDO devolucoes (rtrId) into canonical entries.",
+    "Paginate at 1000 items and persist a watermark; use 24h windows because neither BCB nor Caixa documents a maximum query window.",
+    "Register and renew PUT /webhook/{chave} with webhookUrl set to the DREX hook base WITHOUT /pix (BCB appends /pix); handle webhookrec/webhookcobr if the Pix Automático contract includes them.",
+    "Keep the path ingest token as the callback's second factor and support optional mTLS at the proxy; do not expect apikey or HMAC on callbacks.",
+    "Enrich counterparty via GET /cob/{txid} or /cobv/{txid} devedor.nome/cpf/cnpj; otherwise leave counterparty null.",
+    "Add Caixa receipt fixtures for Gerenciador (text PDF), Internet Banking and App (image PDF/OCR); assert ID da transação and isolated E-ids parse, and Código da operação / Chave de segurança / Identificador do not.",
+    "Optionally parse Extrato Eletrônico CNAB 240 for Pix rows (category codes 120/209/223); no E2E, so emit unconfirmed entries with the bank's own id.",
+    "Configure an Open Finance connector for Caixa (Pluggy/Belvo/Klavi/Openi); only promote transactionId to a history entry when it matches the E2E pattern.",
+    "Do not build a direct Caixa outgoing sender: Caixa has no public send API. Historical outgoing uses receipts/Open Finance DEBITO rows as unconfirmed; new outgoing Pix with an E2E requires a licensed ITP partner calling Open Finance payments-pix (POST /pix/payments response endToEndId).",
+    "Document the onboarding reality: no self-service portal, agency/GESAT CO512 flow, ClientID by e-mail, weeks not days."
+  ],
+  "cost_notes": "PJ tariff table (published 2026-12-02): PIX Transferência 0.89% (min R$1.00, max R$8.50); PIX Compra 0.89% (min R$1.00, max R$130.00); PIX Checkout 1.20% (min R$1.00, max R$130.00); Convênio Pix Automático R$5.00 per transaction. MEI, EI and public PJ are exempt from Pix tariffs, but API access still requires a contract. No public API setup/monthly fee; tariff per Convênio table or negotiated. Onboarding goes through the account manager/agency and GESAT CO512; no self-service portal (desenvolvedores.caixa.gov.br returns HTTP 504), so budget weeks.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether Caixa sells a plain API Pix (one-off cob/cobv) separate from the Pix Automático Convênio.",
+    "Exact OAuth scope names: the manual defers to a Swagger that is not publicly reachable.",
+    "Webhook callback authentication: mTLS CA/certificate profile, IP allowlist, header token or HMAC all undocumented.",
+    "Webhook retry policy: attempts, backoff, timeout, ordering, dedupe key, dead-letter behaviour.",
+    "Real production webhook payload: whether it is exactly {\"pix\":[...]} with no extra or renamed fields.",
+    "Caixa-side maximum query window and retention for GET /pix; BCB sets no limit and Caixa does not document any.",
+    "Whether GET /pix is still exposed in the current v3.0 product: it appears in the v1.0.3 technical document and its error catalogue, but not in the v3.0 manual body.",
+    "Existence of a contract-gated REST statement API: the developer portal returns HTTP 504, so a possible REST statement API cannot be inspected.",
+    "Whether Caixa e-mails Pix receipts automatically; no official page confirms it.",
+    "Client certificate requirement: the manual has no mTLS section, Integre says A1 or bank-issued .crt/.key may be requested, CodeSpar's claim is unverified.",
+    "Whether MEI/EI can obtain API Pix access; the tariff table exempts their Pix fees but says nothing about API onboarding.",
+    "Celcoin's Caixa coverage; its support page only points to the official Open Finance directory.",
+    "Minimum contract, minimum volume and time to production credentials.",
+    "Whether apikey is also required on PUT /webhook/{chave} and GET /pix (the manual says every request, but no per-endpoint table exists).",
+    "Whether GET /pix responses carry rtrId inside devolucoes for Caixa.",
+    "Whether Caixa appends /pix to the registered webhookUrl as BCB's OAS specifies (webhookUrl + '/pix').",
+    "Whether a direct account/statement API exists behind the contract-gated portal: Datanomik says Caixa has no direct partner API, while Kobana/Integre describe a contract API for Pix and statements.",
+    "Whether Caixa's 90-day refund window is enforced for API devolucoes (the technical document states it).",
+    "Whether Caixa's Open Finance payments-pix v5 API is available to all licensed ITPs and returns endToEndId in production for PF and PJ accounts."
+  ]
+}

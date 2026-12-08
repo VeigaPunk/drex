@@ -1,0 +1,19 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E60701190202612071430itau0001xxx",
+      "valor": "42.50",
+      "chave": "pessoa@example.com",
+      "horario": "2026-12-07T14:30:00.000Z",
+      "infoPagador": "Pix recebido",
+      "devolucoes": [
+        {
+          "id": "DEVITAU01",
+          "rtrId": "D60701190202612071430itau0002xxx",
+          "valor": "10.00",
+          "status": "DEVOLVIDO"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "bank": "BCO SANTANDER (BRASIL) S.A.",
+  "slug": "santander",
+  "ispb": ["90400888"],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "callback is delivered to <webhookUrl>/pix per the OpenAPI callback key, not necessarily the bare registered URL",
+      "no JSON field renames or extra envelope: pix[] uses endToEndId, txid, valor, horario, infoPagador and devolucoes; chave is absent but optional in the standard",
+      "devolucoes[] uses rtrId, id, valor, horario{solicitacao,liquidacao}, status and motivo; two notifications per refund (request and final)",
+      "webhook fires only for charges/QR codes with txid; key- and account-initiated transfers are not notified",
+      "GET /api/v1/pix accepts only one day (inicio == fim); the Santander-format /payment-order/v1/pixrecebidos adds pagador.nome and pagador.cpf/cnpj"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developer.santander.com.br/api/visao-geral/pix-visao-geral"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://developer.santander.com.br/api/overview/transfers-pix"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "company",
+    "docs_url": "https://developer.santander.com.br/api/overview/balance-and-statement"
+  },
+  "receipt": {
+    "share_formats": ["pdf_text"],
+    "e2e_label": "ID/Transação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Belvo", "Klavi", "Openi"]
+  },
+  "best_path": {
+    "personal": "No official Santander PF API. Ingest the App/Internet Banking Pix receipt PDF (label ID/Transação) as the E2E source; use an Open Finance aggregator (Pluggy, Belvo, Klavi or Openi) for account/statement enrichment, but its transactionId is not the E2E.",
+    "company": "API Pix QR Code receiving (per-key webhook plus daily GET /pix and /payment-order/v1/pixrecebidos) for inflows; Transfers by Pix POST/PATCH/GET/list for outbound Pix initiated through the API (transaction.endToEnd); PJ Balance and statement API for reconciliation (no E2E); receipts for Pix sent outside the API."
+  },
+  "drex_work": [
+    "Accept POST <registered-webhook-url>/pix (OpenAPI callback suffix) and also the bare registered URL; parse the standard pix[] envelope.",
+    "Validate Santander's client certificate chain on the webhook endpoint (bundle-pix.api.webhook.santander.com.br production, bundle-pixh.api.webhook.santander.com.br homolog); no IP allowlist, header token or HMAC.",
+    "Map endToEndId to e2e_id, txid to txid, valor to amount_cents, horario to occurred_at, infoPagador to description, and devolucoes[] to refund records with rtrId as refund_of; deduplicate by e2e_id.",
+    "Register one webhook per Pix key with PUT /api/v1/webhook/{chave} and {\"webhookUrl\":\"...\"}; expose GET on the URL, make it Cisco Talos-categorised and header-agnostic because Santander validates it at registration.",
+    "Poll GET /api/v1/pix?inicio=<day>&fim=<day>&paginacao... daily because the documented window is one day and the webhook does not cover key/account transfers.",
+    "Enrich received Pix with GET /payment-order/v1/pixrecebidos (same-day window) to obtain pagador.nome and pagador.cpf/cnpj; this path is outside /api/v1.",
+    "Pull outbound API Pix with GET https://trust-open.api.santander.com.br/management_payments_partners/v1/workspaces/{workspace_id}/pix_payments?initialDate=...&finalDate=...&_limit=100&_offset=... and map transaction.endToEnd, transaction.value/date, beneficiary and status.",
+    "Enable the workspace webhookURL and pixPaymentsActive flag; on PAYED/REJECTED, re-query GET /pix_payments/{id} because the webhook payload fields, including endToEnd, are not documented.",
+    "Pull PJ statements with GET /bank_account_information/v2/banks/90400888000142/statements in 90-day windows up to one year; treat transactionId/historicComplement as reconciliation candidates only, never as E2E.",
+    "Parse Santander receipt PDFs by the ID/Transação label (32-char E... on the next line), ignoring Código de autenticação; handle dd/mm/yyyy - HH:MM:SS, R$ n.nnn,nn and masked CPF/CNPJ, including 2-page PDFs.",
+    "For personal accounts, ingest receipts only; connect one Open Finance aggregator for statements/enrichment, but do not expect endToEndId from the Open Finance Accounts API.",
+    "Operate A1 ICP-Brasil certificates with the full chain, 2048 bits, clientAuth EKU and at least 30 days validity, separate production and homologation certificates; tokens are short-lived (15 minutes per the mTLS guide).",
+    "Do not assume a single base path: Pix receiving is documented under /api/v1, /pixrecebidos under /payment-order/v1, payments under /management_payments_partners/v1, and statements under /bank_account_information/v2."
+  ],
+  "cost_notes": "Portal and documentation are free. API usage pricing, minimum contract and production-credential SLA are not published. PJ Pix tariff table valid 2026-09-01: dynamic QR received R$6.54/event; static QR 1.3% up to R$150; QR via Checkout/Getnet 1.4% min R$0.95; Pix sent 1.4% min R$1.75 max R$9.90; Pix Automatic R$4.50/event. A1 ICP-Brasil certificate is bought from a CA and must be rotated; production Pix onboarding requires a Santander PJ account, a cash-management manager and a Pix key under the same CNPJ.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether the live webhook POST really appends /pix: the OpenAPI callback key says <webhookUrl>/pix but the user guide only says the registered URL.",
+    "The final Pix token path: guide /oauth/token, OpenAPI /api/v1/oauth, authentication blog /auth/oauth/v2/token.",
+    "The live Pix base URL: guide trust-pix[-h].santander.com.br/api/v1 vs OpenAPI root server and pix.santander.com.br/api/v1/sandbox.",
+    "Retention of GET /pix beyond the current day; the guide only documents a same-day window.",
+    "Exact retry semantics: the guide says both 'no retry' and 'three more sequential attempts'.",
+    "The root CA of the Santander webhook certificate; only the bundle hostnames and rotation dates are published, and both hostnames failed DNS resolution on 2026-12-07.",
+    "The outbound payment webhook payload fields, including whether transaction.endToEnd is present.",
+    "Maximum date range and retention of the pix_payments list.",
+    "Whether MEI can use the Pix receiving API; the docs say company/CNPJ but do not explicitly exclude MEI.",
+    "API usage price, minimum contract and time to obtain production credentials.",
+    "Whether Santander automatically emails Pix receipts; only manual App sharing to an email app is documented.",
+    "The MIME type produced by the App share action (PDF vs image vs plain text); only a text-layer PDF sample is confirmed.",
+    "Celcoin and Lina coverage of Santander; Celcoin docs returned a 429 anti-bot page and Lina had no Santander entry.",
+    "Whether historicComplement is a txid and whether transactionId ever equals the E2E; neither is defined as the E2E."
+  ]
+}

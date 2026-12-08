@@ -1,0 +1,44 @@
+[logo C9]
+
+Comprovante Pix
+
+Pix realizado!
+Quinta-feira, 06 de fevereiro de 2025, 15:51
+
+Valor
+R$ 1.500,00
+
+Para
+CICLANO DE TAL
+CPF/CNPJ
+***.851.709-**
+Chave Pix
+xrxozml@vcvnkol.xln
+Banco
+119 - Banco C9 S.A.
+Agência
+3301
+Conta
+1234092-6
+
+De
+FULANO DE TAL
+CPF/CNPJ
+***.907.158-**
+Conta de origem
+119 - Banco C9 S.A.
+Agência
+3301
+Conta
+7654158-3
+
+Data e hora da transação
+Quinta-feira, 06 de fevereiro de 2025, 15:51
+
+ID da transação
+E31872495202502061551Z8Y5X1W7V0U
+
+Código de autenticação
+9u8x5y4v-6z7w-7x8v-4u2z-3y5w1v7u0z9y
+
+Você deverá informar o ID da transação que aparece nesse comprovante.

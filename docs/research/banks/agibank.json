@@ -1,0 +1,73 @@
+{
+  "bank": "Banco Agibank S.A.",
+  "slug": "agibank",
+  "ispb": ["10664513"],
+  "segments": {"personal": true, "company": true},
+  "api_pix": {
+    "offered": "unknown",
+    "who": "unknown",
+    "webhook": "unknown",
+    "webhook_auth": "unknown",
+    "received_list": "unknown",
+    "payload_deviations": ["unknown"],
+    "sandbox": "unknown",
+    "docs_url": "unknown"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "unknown",
+    "who": "unknown",
+    "docs_url": "https://raw.githubusercontent.com/OpenBanking-Brasil/openapi/main/swagger-apis/payments/4.0.0.yml"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "personal",
+    "docs_url": "https://raw.githubusercontent.com/OpenBanking-Brasil/openapi/main/swagger-apis/accounts/2.5.0-beta.2.yml"
+  },
+  "receipt": {
+    "share_formats": ["unknown"],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["unknown"]
+  },
+  "best_path": {
+    "personal": "Open Finance accounts API through an accredited receiver/aggregator that actually supports Agibank (accounts, balances, 12-month transactions, no endToEndId), plus manual app statement/receipt import as fallback; no API Pix access and no sent-Pix history API exist publicly.",
+    "company": "Only for an existing legacy Agibank PJ account: same Open Finance accounts path (PJ coverage unverified) or manual statement/receipt import; there is no published PJ onboarding path and no public API Pix for PJ."
+  },
+  "drex_work": [
+    "Build an Agibank Open Finance accounts connector: GET https://mtls-auth-sensedia.agibank.com.br/open-banking/accounts/v2/accounts, /accounts/{accountId}, /balances, /transactions, /transactions-current, /overdraft-limits with mTLS + consent.",
+    "Map transactions to the canonical ingest item using transactionId, transactionName, transactionAmount.amount/currency, transactionDateTime, creditDebitType, partieCnpjCpf, partiePersonType, partieCompeCode, partieBranchCode, partieNumber, partieCheckDigit, codeISPB, type, completedAuthorisedPaymentType.",
+    "Handle the missing E2E: the Open Finance accounts schema has no endToEndId; never promote transactionId to E2E; extract only a valid E[0-9A-Z]{31} from transactionName, otherwise ingest with e2e=null and dedupe by amount + transactionDateTime + counterparty.",
+    "Add an Agibank app receipt parser: DD/MM/YYYY às HH:MM:SS, R$ amount, payer/payee blocks with CPF, 'Banco <name> - <COMPE>'; the observed 2025 receipt has no E2E field.",
+    "Add Agibank identifier tables: ISPB 10664513, COMPE 121, E2E prefix E10664513, names Agibank / BCO AGIBANK S.A. / Banco Agibank S.A.",
+    "If a shared receipt file is obtained, test the unverified label 'ID da transação' and value shape E10664513 + yyyyMMddHHmm + suffix before enabling extraction.",
+    "Use Open Finance payments only for newly OF-initiated Pix: POST /open-banking/payments/v5/pix/payments and GET /open-banking/payments/v5/pix/payments/{paymentId} return endToEndId; there is no list/history endpoint and no documented webhook.",
+    "If Agibank ever grants API Pix access, implement the BCB standard: PUT /webhook/{chave} with {\"webhookUrl\": ...}, callback POST {webhookUrl}/pix under mTLS, GET /pix?inicio=&fim= with pix.read, max 1000 items/page, only txid-linked Pix notified; first verify Agibank's actual webhook auth and payload.",
+    "Do not build against https://pix.agibank.com.br or https://pix-h.agibank.com.br until Agibank documents access: both return CloudFront 403 publicly and expose no scopes, certificate onboarding or sandbox.",
+    "Add a manual fallback (app statement, 90 days per query; receipt image/PDF OCR) and run one real Open Finance consent against Agibank before committing to an aggregator, because no aggregator publicly lists Agibank yet."
+  ],
+  "cost_notes": "Personal: maintenance and Pix unlimited/free. The 2026 full tariff table says statement 2/month free then R$ 5.99, TED 1/month free then R$ 16.99, withdrawals 4/month free then R$ 14.99, registration R$ 114.99; the 2027 simplified table says statement free, TED R$ 17.99, withdrawals R$ 15.99, registration R$ 89.99. The two official tables disagree; verify the applied fee. No PJ tariff table published. API Pix and direct Open Finance onboarding costs, contracts and production lead time are not published; Open Finance requires accredited-receiver status and mTLS/FAPI certificates. Aggregator fees are vendor-specific.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether Agibank offers BCB API Pix at all, to which segments, with which scopes, certificates, sandbox and webhook authentication (pix.agibank.com.br and pix-h.agibank.com.br return CloudFront 403).",
+    "Agibank-specific GET /pix maximum window and retention (the BCB OAS sets neither).",
+    "Agibank API Pix callback payload deviations and retry policy.",
+    "Receipt share format (PDF text layer vs image vs text) and the E2E label; the observed 2025 app receipt shows no E2E.",
+    "Whether Agibank e-mails Pix receipts automatically.",
+    "Whether the deleted Scribd sample 'E10664513202506041620xxxxxxxxxxx' is genuine (document returns HTTP 410).",
+    "Whether new PJ/MEI accounts are still opened and the current PJ tariff table (only a 2023 PJ contract and 2022 FAQ exist; no PJ page on the current site).",
+    "Which aggregators (Pluggy, Belvo, Klavi, Celcoin, Openi) actually support Agibank via Open Finance (none publicly list it).",
+    "Whether Agibank's Open Finance accounts API covers PJ accounts (directory has customers-personal but no customers-business).",
+    "Open Finance mTLS production behavior: mtls-auth-sensedia.agibank.com.br failed TLS verification with 'self-signed certificate in certificate chain' on an unauthenticated request.",
+    "Exact 2.5.1 / payments 5.0.0 schemas: the public repo has 2.5.0-beta.2 and payments 4.0.0; the directory advertises 2.5.1 and 5.0.0.",
+    "Which personal tariff table applies: the 2026 full table and the 2027 simplified table disagree on the statement and account-opening fees (R$ 5.99 vs free; R$ 114.99 vs R$ 89.99)."
+  ]
+}

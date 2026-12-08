@@ -1,0 +1,94 @@
+{
+  "bank": "Wise Brasil Instituição de Pagamento Ltda. (Wise)",
+  "slug": "wise",
+  "ispb": [
+    "40571694"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "mixed",
+    "received_list": "no",
+    "payload_deviations": [
+      "No Pix callback and no BCB API Pix endpoints: the public product is the Wise Platform API (Quote/Recipient/Transfer/Balance/Profile/Rate/Incoming Transfer/Activity/Balance Statement/Webhook), with no /cob, /cobv, /loc, /pix or /webhook/{chave}",
+      "Closest event is generic incoming-transfer#credited with envelope {schema_version, subscription_id, event_type, sent_at, data:{incoming_transfer_id, occurred_at}}, not {\"pix\":[{endToEndId, valor, horario, ...}]}",
+      "The event is notification+fetch: it only carries incoming_transfer_id; full data requires GET /incoming-transfers/{incomingTransferId}",
+      "GET /incoming-transfers/{id} scheme enum is SWIFT, CHAPS, SEPA, SEPA_INSTANT, ACH, FEDWIRE, FEDNOW, FASTER_PAYMENTS, BACS, WISE_NETWORK, EUR_T2; PIX is absent",
+      "endToEndId exists on the incoming transfer resource but is a generic debtor-assigned field, documented as omitted when not provided; no confirmation it is populated for Pix",
+      "debtor has name/address/account/agent only: no CPF/CNPJ field; debtor.agent.nationalCodeType only ABA or SORT_CODE, no ISPB",
+      "Webhook authentication is mixed: RSA-SHA256 X-Signature-SHA256 over the raw body plus optional mTLS (Wise-provided CA chain) and optional IP allowlist; BCB-style mTLS-only does not apply"
+    ],
+    "sandbox": "no",
+    "docs_url": "https://docs.wise.com/guides/regional/brazil/pix-payments"
+  },
+  "sent_pix": {
+    "api": "unknown",
+    "carries_e2e": "no",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://docs.wise.com/api-reference/standard-transfer/transfercreate"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://docs.wise.com/api-reference/balance-statement/balancestatementget"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": [
+      "Pluggy"
+    ]
+  },
+  "best_path": {
+    "personal": "No official personal API: personal API tokens are limited to Wise business accounts and exclude balance statements for Brazil. The only aggregator listing Wise is Pluggy's Wise direct connector (Identity, Accounts, Transactions; no Payment Data, no E2E), but its coverage table does not state that it covers Brazilian BRL/Pix accounts, so verify that before relying on it. Otherwise the only path is the receipt PDF shared from the Wise app (transaction -> Get transfer confirmation / Get PDF receipt); its E2E label is not publicly documented, and BCB mandates the wording 'Valor e ID da transação' (commonly 'ID da transação').",
+    "company": "Wise Platform partnership (OAuth 2.0 client credentials + user token, mTLS with a 12-month client certificate, Developer Hub) gives a BRL payout API and BRL statements: POST /transfers with a type=brazil recipient (bankCode, branchCode, accountNumber, accountType, cpf), GET /transfers with createdDateStart/createdDateEnd for history, GET /profiles/{profileId}/balance-statements/{balanceId}/statement.json in <=469-day slices, GET /transfers/{id}/receipt.pdf, and transfers#state-change. No documented field says the BRL payout runs over Pix (the recipient schema has no Pix key) and none of the JSON responses carries endToEndId; confirm the rail with Wise and take E2E from receipts."
+  },
+  "drex_work": [
+    "Do not build a BCB API Pix client for Wise (/cob, /cobv, /pix, /webhook/{chave}): Wise exposes no such customer-facing API and no credentials exist for it.",
+    "Add a Wise Platform webhook receiver that accepts the {schema_version, subscription_id, event_type, sent_at, data:{incoming_transfer_id, occurred_at}} envelope, ignores the BCB {\"pix\":[...]} shape, and on incoming-transfer#credited fetches GET /incoming-transfers/{id}.",
+    "Map GET /incoming-transfers/{id}: endToEndId -> e2e_id (may be absent), amounts.credited.{value,currency} -> amount_cents, creditedTime -> occurred_at, debtor.name -> counterparty.name, debtor.account.number -> counterparty account, debtor.agent.name -> counterparty.bank_name; allow null for document, ISPB, Pix key and txid because the resource has no such fields.",
+    "Write a statement puller against GET /profiles/{profileId}/balance-statements/{balanceId}/statement.json with currency=BRL and intervalStart/intervalEnd in slices of at most 469 days; map transactions[].type DEBIT/CREDIT -> direction, amount.value (negative on debits), date, details.description, details.senderName, details.senderAccount, details.paymentReference and referenceNumber; leave e2e_id empty.",
+    "Write a sent-BRL puller against GET /transfers?targetCurrency=BRL&createdDateStart=...&createdDateEnd=... mapping sourceValue/targetValue, details.reference and status, and use GET /transfers/{id}/invoices/bankingpartner for bankingPartnerReference only as a reconciliation reference, never as an E2E. Before calling this a Pix connector, confirm with Wise that a type=brazil payout (bankCode/branchCode/accountNumber/cpf, no Pix key field) is executed over Pix; the API docs do not name the rail.",
+    "Subscribe to transfers#state-change for outgoing BRL transfers and key idempotency on the transfer id; note topup-to-balance transfers do not emit this event (use balances#update instead).",
+    "Add a Wise branch to the receipt parser matching 'ID da transação' first (the BCB-mandated wording), then 'ID/Transação', 'ID transação' and 'EndToEndId'; support PDF text layer and image OCR, and Brazilian amount/date formats (R$ 1.234,56; dd/mm/yyyy). The exact Wise label is unverified.",
+    "Fetch receipts through GET /transfers/{id}/receipt.pdf only when status is outgoing_payment_sent; for personal accounts, have the user export the PDF from the app ('Get transfer confirmation' / 'Get PDF receipt') and send it to POST /v1/ingest/receipt.",
+    "For personal accounts, first verify that the Pluggy Wise direct connector actually exposes Brazilian BRL/Pix accounts (the public coverage table lists Wise but not its country/currency scope). If it does, reconcile by amount, date, direction and description and never treat providerId or referenceNumber as an E2E; if it does not, receipts are the only programmable source.",
+    "If the Platform path is taken, implement client_credentials plus user tokens, mTLS client certificates with 12-month rotation and 4-week expiry alerts, X-Signature-SHA256 verification with Wise's published public key, and optional webhook mTLS/IP allowlist; test in the Platform sandbox only for UK/GBP, USD and EUR because Brazil/BRL is not a stable sandbox region.",
+    "Do not build an Open Finance accounts connector for Wise: its directory authorisation server registers only enrollments and payments families (payments-consents, payments-pix, recurring variants), with no accounts data family."
+  ],
+  "cost_notes": "Personal: account free; Pix receiving free (BRL account details 'Receiving fees: None'); sending from BRL or non-BRL from 0.4%; Pix limits adjustable (24h delay on limit changes). Business: Brazilian CNPJ required, single 100%-owner who is also the personal account holder, MEI accepted; one-time fee for receiving account details, payable by Pix, with a 250 BRL feature charge also payable by Pix QR; sending from BRL limited to USD 5,000 per transfer, receiving BRL limited to USD 3,000 (personal recipients) or USD 10,000 (business recipients). API use is advertised as free, but Wise Platform commercial terms, minimum contract, production credential lead time and support SLA are not published; access requires a partnership agreement and onboarding by Wise sales/implementation. Personal API tokens are self-service but limited to business accounts and exclude balance statements for Brazil.",
+  "confidence": "medium",
+  "unverified": [
+    "The real share format of a Wise Pix receipt (PDF with text layer, image, or plain text) is unknown; only a PDF download path is documented, so share_formats is left as ['unknown'] rather than guessing.",
+    "Whether the Pluggy Wise direct connector covers Brazilian BRL/Pix accounts; the coverage table lists Wise but not its country or currency scope.",
+    "Whether a Wise Platform transfer to a BRL bank account is executed over Pix, and whether a Pix key can be used at all: the BRL recipient schema requires bankCode, branchCode, accountNumber, accountType and cpf with no pixKey field, while the PIX-payments guide only describes partners sending into Wise, not Wise sending out by Pix key.",
+    "Whether Wise actually creates an incoming-transfer resource for BRL Pix credits and which scheme value it uses (PIX is absent from the documented enum).",
+    "Whether the Pix endToEndId appears in statement referenceNumber or details.paymentReference (the documented semantics are a Wise reference and deposit remittance text, not an E2E).",
+    "The exact E2E label and layout on a Wise Pix receipt; no public sample was found, so only the BCB-mandated 'ID da transação' wording can be inferred.",
+    "Whether Wise emails Pix receipts to payer or payee; only bulk statement/attachment exports are documented as emailed download links.",
+    "Historical retention period of the balance statement API (only the 469-day per-request window is documented).",
+    "The full OAuth scope list for Wise Platform; docs only say scopes are set during onboarding and show 'transfers' in a sample response.",
+    "Whether a Brazilian Wise Business account can receive BRL/Pix: the business help article lists 'Receive BRL' as unavailable while the Pix article allows 20 business keys and the BRL account-details page gives a business receiving limit.",
+    "Wise Platform minimum contract, monthly fees, production credential approval time and go-live SLA (no public pricing page).",
+    "Whether Celcoin, Openi, Lina and Iniciador list Wise, since their institution lists are resolved at runtime or behind login.",
+    "Whether statement.pdf has a text layer and contains any E2E field; no public sample exists and the API reference only describes the JSON schema.",
+    "Direct confirmation of ISPB 40571694 against the BCB Pix participants table; the BCB page is a JavaScript shell, so ISPB was confirmed via the Open Finance directory and server/data/participants.json.",
+    "The api_pix.who field is 'unknown' because no customer-facing Pix API exists to assign a segment to (not because availability differs by segment)."
+  ]
+}

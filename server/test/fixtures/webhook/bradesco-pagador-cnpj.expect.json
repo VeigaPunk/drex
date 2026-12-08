@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "bradesco-pagador-cnpj.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E60746948202309131128bradesco2xx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E60746948202309131128bradesco2xx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 150000,
+        "occurred_at": "2023-09-13T11:28:05.410Z",
+        "txid": "A1B2C3D4E5ad486bb4052867b70d2fc1",
+        "refund_of": null,
+        "description": null,
+        "counterparty": {
+          "name": "VENDAS FICTICIA LTDA",
+          "document": "11222333000181",
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "PJ payer: the document is the CNPJ, not a CPF."
+}

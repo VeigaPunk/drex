@@ -1,0 +1,36 @@
+stone
+
+Comprovante de Transferência
+Realizada no dia 05 de Dezembro de 2022 às 18:41:02
+Valor
+R$ 100,00
+CONTA ORIGEM
+De
+UFOZML WV GZO
+CNPJ
+85.170.926/3338-29
+Banco
+STONE INSTITUIÇÃO DE PAGAMENTO S.A.
+Agência
+3301
+Conta
+9159995-2
+CONTA DESTINO
+Para
+XRXOZML WV GZO
+CNPJ
+46.290.715/3338-83
+Banco
+Banco C9 S.A.
+Agência
+Conta
+INFORMAÇÕES DA TRANSFERÊNCIA
+Tipo
+Pix
+E5E ID da transação
+E165015552022120609402603zxxv5u7
+Descrição
+computador
+Código de Autenticação
+8538v33x-1yu4-725x-6x57-0y9206w82344
+Stone Instituição de Pagamento S.A.

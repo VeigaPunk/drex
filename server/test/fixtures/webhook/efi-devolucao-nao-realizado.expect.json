@@ -1,0 +1,49 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-devolucao-nao-realizado.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E090893562026120718120a1B2c3D4eF",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E090893562026120718120a1B2c3D4eF",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 11000,
+        "occurred_at": "2026-12-07T18:12:00.358Z",
+        "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "NAO_REALIZADO is skipped, never stored; the parent Pix survives."
+}

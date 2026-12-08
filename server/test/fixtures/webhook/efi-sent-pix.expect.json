@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-sent-pix.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E09089356202612071820a1B2c3D4eF9",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E09089356202612071820a1B2c3D4eF9",
+        "direction": "out",
+        "kind": "pix",
+        "amount_cents": 1,
+        "occurred_at": "2026-12-07T18:20:47Z",
+        "txid": null,
+        "refund_of": null,
+        "description": null,
+        "counterparty": {
+          "name": "PESSOA DE TESTE XX",
+          "document": "***.987.654-**",
+          "ispb": "60746948",
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Trap: sent-Pix callbacks arrive on the SAME URL with `tipo: SOLICITACAO`. The current BCB endpoint models received Pix only, so the safe outcome is 200 + item refused (`not_pix`); storing it as `in` flips the direction of the owner's money. Full support would mean an `out` entry gated on status REALIZADO.  Expectation corrected: a REALIZADO SOLICITACAO is a supported out Pix with gnExtras.favorecido as counterparty."
+}

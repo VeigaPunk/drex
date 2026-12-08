@@ -1,0 +1,8 @@
+{
+  "date_time": "2025-12-01T16:43:54.192482677Z",
+  "status": "PAID",
+  "service": "PIX",
+  "key": "34f565d2-d76c-4b28-a459-f5ee137bb38c",
+  "tax_id": "33444555000181",
+  "information": "{\"pix\":[{\"endToEndId\":\"E31872495202512011643tabwNhezy94\",\"valor\":\"100.00\",\"chave\":\"34f565d2-d76c-4b28-a459-f5ee137bb38c\",\"horario\":\"2025-12-01T19:43:48.944Z\"}]}\n"
+}

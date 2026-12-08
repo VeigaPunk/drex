@@ -1,0 +1,71 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "santander-devolucao.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E9040088820250521172500024102236",
+              "status": "created"
+            },
+            {
+              "e2e_id": "D9040088820250521172500024104270",
+              "status": "created"
+            }
+          ],
+          "created": 2,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E9040088820250521172500024102236",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 110,
+        "occurred_at": "2025-05-21T14:25:16.500Z",
+        "txid": "PCMNR68BEC928B7D7B106604D18880E18B",
+        "refund_of": null,
+        "description": "Cobrança imediata criada em 21/05/2025 às 14:25:13.",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      },
+      {
+        "e2e_id": "D9040088820250521172500024104270",
+        "direction": "out",
+        "kind": "refund",
+        "amount_cents": 1,
+        "occurred_at": "2025-05-21T14:25:17.410Z",
+        "txid": "PCMNR68BEC928B7D7B106604D18880E18B",
+        "refund_of": "E9040088820250521172500024102236",
+        "description": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Fractional seconds must not be rejected: .5Z is 500 ms, .41Z is 410 ms. A one-centavo refund must survive the decimal conversion."
+}

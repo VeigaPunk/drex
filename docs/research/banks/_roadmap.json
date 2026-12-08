@@ -1,0 +1,192 @@
+{
+  "items": [
+    {
+      "topic": "API Pix 2.10.0 — stable receiver-side baseline",
+      "what_changes": "Stable OpenAPI 2.10.0 released 2026-08-19 (IN BCB 769/2026, DOU 2026-08-20). It standardizes the PSP-recebedor API: charges, received Pix (GET /pix, GET /pix/{e2eid}), refunds and webhooks. The webhook is per Pix key, posts to {webhookUrl}/pix, and only fires for received Pix tied to a txid; the Pix object carries endToEndId but no pagador field. GET /pix has optional payer CPF/CNPJ filters but only over received Pix. There is no sent-Pix or statement endpoint.",
+      "status": "in_force",
+      "effective_date": "2026-08-19 (release); IN 769/2026 published 2026-08-20",
+      "effect_on_drex": "This is the only national Pix API DREX can use, and only for received Pix (mostly PJ). It cannot replace per-bank/receipt ingestion for outflows or personal accounts.",
+      "source_urls": [
+        "https://github.com/bacen/pix-api/releases/tag/2.10.0",
+        "https://raw.githubusercontent.com/bacen/pix-api/2.10.0/openapi.yaml",
+        "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=769&tipo=Instru%C3%A7%C3%A3o%20Normativa%20BCB",
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf"
+      ]
+    },
+    {
+      "topic": "API Pix 2.11.0-rc1 — no payer or statement scope",
+      "what_changes": "RC published 2026-10-29 (tag f34b6ff4f8ff861c91c6c89a03db49838e230bc5). Changelog adds Split Tributário (tributo), valorLiquido, WebhookCob/WebhookCobv, new cobv statuses; deprecates MED_PIX_AUTOMATICO. It does not add sent Pix, a full statement, payer data in the Pix callback, or a receipt endpoint. master reports 2.11.0-rc1 on 2026-12-07; no 2.11.0 final tag.",
+      "status": "proposed",
+      "effective_date": "RC 2026-10-29; no final as of 2026-12-07. The 29th Fórum Pix deck places 'API Pix 2.11 RC' in the hybrid-charge package with vigência 2027-02-01 (slide/press-only, not a final IN).",
+      "effect_on_drex": "Tolerate the optional fields; do not plan any new e2e/history capability on 2.11.",
+      "source_urls": [
+        "https://github.com/bacen/pix-api/releases/tag/2.11.0-rc1",
+        "https://github.com/bacen/pix-api/blob/2.11.0-rc1/changelog.md",
+        "https://raw.githubusercontent.com/bacen/pix-api/master/openapi.yaml",
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Forum_Pix_Plenaria/20261126-Forum_Pix.pdf"
+      ]
+    },
+    {
+      "topic": "API Pix feature requests for sent Pix and payer data",
+      "what_changes": "Open issues #254 (send Pix via API, opened 2020-12-14) and #261 (include payer in webhook callback, opened 2020-12-18) remain open; 2.10/2.11 do not implement them. No accepted BCB proposal for a payer-side statement.",
+      "status": "proposed",
+      "effective_date": "none; open since 2020",
+      "effect_on_drex": "No bank-agnostic outflow webhook or payer identity; DREX must keep receipt/bank-statement connectors.",
+      "source_urls": [
+        "https://github.com/bacen/pix-api/issues/254",
+        "https://github.com/bacen/pix-api/issues/261"
+      ]
+    },
+    {
+      "topic": "Open Finance Accounts 2.5.1 — current, no endToEndId or counterparty name",
+      "what_changes": "Latest published Accounts spec: 2.5.1, commit b3fcfc07 (2026-06-24), changelog updated 2026-07-10. Transactions endpoints GET /accounts/{accountId}/transactions and /accounts/{accountId}/transactions-current (base https://api.banco.com.br/open-banking/accounts/v2) return transactionId, type=PIX, creditDebitType, partieCnpjCpf, codeISPB etc. No endToEndId, no partieName, no Pix key, no txid. transactionId is defined by the account-holding institution and is not the Pix e2e.",
+      "status": "in_force",
+      "effective_date": "2026-06-24 (spec commit); changelog 2026-07-10; exact go-live not published",
+      "effect_on_drex": "OF rows cannot be keyed by e2e; use them as unconfirmed entries/enrichment and keep receipts/webhooks for identity. The contract-level gap remains.",
+      "source_urls": [
+        "https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_accounts_-_open_finance_brasil/2.5.1.yaml",
+        "https://github.com/OpenBanking-Brasil/all-services-repo/commit/b3fcfc0",
+        "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1969684481",
+        "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1739096179"
+      ]
+    },
+    {
+      "topic": "Open Finance Accounts roadmap — no 2.6 or e2e proposal",
+      "what_changes": "After 2.5.1 there is no Accounts 2.6: api-accounts has only main and PDC-672/681/684/685 branches, all merged by 2026-06-24; the openapi repo's newest Accounts draft is 2.5.0-beta.2 (2025-11-28); no issue/PR mentions partieName, and the org search for 'Contas 2.6' returns 0. The 2026 Agenda Evolutiva lists portability, Jornada Otimizada and payroll credit, not transaction-history/e2e.",
+      "status": "in_force",
+      "effective_date": "as of 2026-12-07",
+      "effect_on_drex": "No approved or proposed OF version will give DREX the e2e in the near term. Do not defer per-bank work for an OF 2.6.",
+      "source_urls": [
+        "https://github.com/OpenBanking-Brasil/api-accounts",
+        "https://github.com/OpenBanking-Brasil/api-accounts/commits/main",
+        "https://github.com/OpenBanking-Brasil/openapi/tree/main/swagger-apis/accounts",
+        "https://openfinancebrasil.org.br/agenda-evolutiva/"
+      ]
+    },
+    {
+      "topic": "Open Finance governance RC 21/2026 and UX Manual 9.0 — no transaction fields",
+      "what_changes": "Resolução Conjunta 21/2026 (signed 2026-10-22, DOU 2026-10-26, in force on publication) changes partnership contracts, consent, and defines 'fluxo de aprovação desacoplado' (approval without redirect). IN BCB 760/2026 (2026-07-09, DOU 2026-07-14) publishes Open Finance UX Manual 9.0, including 'iniciação de transação de pagamento sem redirecionamento' and Jornada Otimizada. Neither adds transaction fields or e2e.",
+      "status": "in_force",
+      "effective_date": "2026-10-26 (RC21); 2026-07-14 (IN760)",
+      "effect_on_drex": "JSR changes consent/approval flow, not who holds the e2e; DREX still needs per-institution consent and a data source for history.",
+      "source_urls": [
+        "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20Conjunta&p2=21",
+        "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Instru%C3%A7%C3%A3o%20Normativa%20BCB&p2=760"
+      ]
+    },
+    {
+      "topic": "Registrato / Meu BC — no citizen Pix transaction statement",
+      "what_changes": "Registrato offers five reports: SCR loans, CCS accounts/relationships, Pix keys, FX/international transfers, and bounced cheques (CCF). Meu BC's service list exposes 'Relatórios de Chaves Pix' but no Pix transaction statement; the only 'extrato' services are Tesouro Direto/Selic. There is no download or API for individual Pix transactions.",
+      "status": "in_force",
+      "effective_date": "current as of 2026-12-07 (pages accessed)",
+      "effect_on_drex": "BCB citizen portals cannot replace bank statements or provide e2e history; they can at most confirm key ownership.",
+      "source_urls": [
+        "https://www.bcb.gov.br/meubc/registrato/scr",
+        "https://www.bcb.gov.br/meubc/servicos",
+        "https://www.bcb.gov.br/detalhenoticia/20742/noticia"
+      ]
+    },
+    {
+      "topic": "UX Manual 7.4 — receipt/statement display changes, still no machine-readable format",
+      "what_changes": "IN BCB 774/2026 (2026-09-03, DOU 2026-09-04) publishes UX Manual 7.4, effective 2027-03-01. It requires the receipt to show the PJ receiver's Nome Fantasia when present and bans ads/links; it keeps the transaction ID = EndtoEndID (pacs.008), and requires Pix transactions to appear distinguishably in the account statement, with an optional 'extrato Pix'. It does not define a JSON/CSV/OFX statement schema or an API.",
+      "status": "approved",
+      "effective_date": "2027-03-01",
+      "effect_on_drex": "Receipts remain a uniform e2e carrier but the layout changes; the receipt parser must handle Nome Fantasia and ad-free layouts. No statement file to import; per-bank OCR/text parsing remains.",
+      "source_urls": [
+        "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Instru%C3%A7%C3%A3o%20Normativa%20BCB&p2=774",
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/IV_RequisitosMinimosparaExperienciadoUsuario-versao7-4.pdf",
+        "https://www.bcb.gov.br/estabilidadefinanceira/pix-normas"
+      ]
+    },
+    {
+      "topic": "No BCB standard machine-readable receipt/statement",
+      "what_changes": "No BCB-published JSON/CSV/OFX receipt or statement schema was found. API Pix 2.11 has no receipt/statement path (paths: /pix, /pix/{e2eid}, /pix/{e2eid}/devolucao/{id}, webhooks, charges, recurrences); UX 7.4 regulates screen/PDF content; Open Finance Accounts has no e2e. The only standardized e2e carrier for a consumer document is the receipt content requirement.",
+      "status": "in_force",
+      "effective_date": "as of 2026-12-07",
+      "effect_on_drex": "DREX's text/PDF receipt ingestion is structural, not a temporary workaround. Do not wait for a standard statement file.",
+      "source_urls": [
+        "https://raw.githubusercontent.com/bacen/pix-api/2.11.0-rc1/openapi.yaml",
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/IV_RequisitosMinimosparaExperienciadoUsuario-versao7-4.pdf",
+        "https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_accounts_-_open_finance_brasil/2.5.1.yaml"
+      ]
+    },
+    {
+      "topic": "Pix Automático — each payment carries an e2e; authorization does not",
+      "what_changes": "Pix Automático has been in production since 2025-06-16. Manual 2.10 §3.2 requires EndToEndId for the Pix Automático initiation type; Anexo IV maps tentativas.endToEndId to the pacs.008 EndToEndId; a RIFL retry gets a new endToEndId (§4.3.3). The recurrence authorization uses idRec, not an e2e. From 2027-07-01 it can be used with conta-salário (Resolução BCB 566/2026; CMN 5251/2025).",
+      "status": "in_force",
+      "effective_date": "2025-06-16 (production); 2027-07-01 (conta-salário)",
+      "effect_on_drex": "More received Pix with e2e; the receiver-side API/webhook can capture them, but payer-side history still sits at the payer's bank. Do not confuse idRec with e2e.",
+      "source_urls": [
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf",
+        "https://raw.githubusercontent.com/bacen/pix-api/2.10.0/openapi.yaml",
+        "https://www.bcb.gov.br/detalhenoticia/21278/noticia",
+        "https://agenciabrasil.ebc.com.br/economia/noticia/2025-06/bancos-passam-oferecer-pix-automatico-partir-desta-segunda"
+      ]
+    },
+    {
+      "topic": "Pix por aproximação / JSR — e2e generator unchanged, may be an ITP",
+      "what_changes": "Pix por aproximação launched 2025-02-28; wallets act as authorized ITPs (BCB news 20565). Manual 2.10 §3.4 says NFC only replaces the QR read; §3.2 requires the initiator to generate EndToEndId since 2022-09-25. Open Finance Payments 5.0.0 requires endToEndId in the payment initiation request. RC 21/2026 defines the 'fluxo de aprovação desacoplado' (JSR) but does not change e2e generation.",
+      "status": "in_force",
+      "effective_date": "2025-02-28 (launch); 2025-12-01 (spec required by Res. BCB 482/2025); JSR definition 2026-10-26",
+      "effect_on_drex": "The e2e agent segment may be the ITP's CNPJ prefix (alphanumeric), not a bank ISPB. DREX must not infer the account bank from the e2e. JSR does not give DREX access to other banks' histories.",
+      "source_urls": [
+        "https://www.bcb.gov.br/detalhenoticia/20565/noticia",
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf",
+        "https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_payment_initiation_-_open_finance_brasil/5.0.0.yaml",
+        "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=482",
+        "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20Conjunta&p2=21",
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Catalogos/spi.5.13.2.zip"
+      ]
+    },
+    {
+      "topic": "Alphanumeric CNPJ — new identifiers from 2026-07-31",
+      "what_changes": "IN RFB 2229/2024 created the alphanumeric CNPJ. The first alphanumeric CNPJ was issued 2026-07-31; only new registrations use it; existing numeric CNPJs remain valid. API Pix 2.9.0 (2025-09-05) updated CNPJ/ISPB/idRec patterns; Open Finance Accounts 2.5.x uses partieCnpjCpf pattern ^([0-9]{11}|[0-9A-Z]{12}[0-9]{2})$.",
+      "status": "in_force",
+      "effective_date": "2026-07-31 (first issuance); existing CNPJs unchanged",
+      "effect_on_drex": "DREX's e2e regex and CNPJ validator already accept letters, but receipt/OCR parsers and the bundled ISPB directory need letter-aware handling. Any code that assumes 14 digits will break.",
+      "source_urls": [
+        "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico/cnpj-alfa",
+        "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=141102",
+        "https://github.com/bacen/pix-api/blob/master/changelog.md",
+        "https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_accounts_-_open_finance_brasil/2.5.1.yaml"
+      ]
+    },
+    {
+      "topic": "ISPB may become alphanumeric — schema allowance",
+      "what_changes": "API Pix 2.9.0 changed ispbParticipante and prestadorDoServicoDeSaque patterns to allow letters, 'considerando que o ISPB pode ser derivado do respectivo CNPJ'. No public BCB list of alphanumeric ISPBs was found; the bundled participants directory and current participant list are numeric.",
+      "status": "in_force",
+      "effective_date": "schema allowance since 2025-09-05; actual issuance unknown",
+      "effect_on_drex": "DREX's [0-9A-Z]{8} e2e pattern is compatible, but directory lookups/OCR repair must not assume digits. Verify actual ISPB values before relying on letters.",
+      "source_urls": [
+        "https://github.com/bacen/pix-api/blob/master/changelog.md",
+        "https://raw.githubusercontent.com/bacen/pix-api/2.11.0-rc1/openapi.yaml",
+        "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico/cnpj-alfa"
+      ]
+    },
+    {
+      "topic": "Pix error-refund tool / MED 2.0 — 2027, no history API",
+      "what_changes": "The 29th Fórum Pix (2026-11-26) lists a 2027 H2 tool to return money sent by mistake and MED 2.0 evolution. Agência Brasil reports the BC has not detailed how/when it will work. Refunds still use the D… rtrId and reference the original E… e2e; no statement API is announced.",
+      "status": "proposed",
+      "effective_date": "2027 H2 (Fórum Pix slide; no normative date/details — press/slide-only)",
+      "effect_on_drex": "Expect more refund entries (D ids) but no new way to obtain the payer's full history. DREX already keys refunds separately; no roadmap change.",
+      "source_urls": [
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Forum_Pix_Plenaria/20261126-Forum_Pix.pdf",
+        "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/pix-tera-novas-regras-de-seguranca-e-melhorias-em-2027",
+        "https://www.bcb.gov.br/detalhenoticia/21337/noticia"
+      ]
+    }
+  ],
+  "unverified": [
+    "Exact go-live date of Open Finance Accounts 2.5.1: commit 2026-06-24, changelog 2026-07-10; no separate production announcement found.",
+    "Whether any real Open Finance transmitter puts the Pix e2e into transactionId. The pattern allows it, but no official mapping was found; treat it as a private convention.",
+    "Whether actual ISPB codes will contain letters. API Pix 2.9.0 allows the pattern, but no public alphanumeric ISPB was observed and participants.json is numeric.",
+    "Whether API Pix 2.11.0 final will be published on 2027-02-01. The date comes from a Fórum Pix slide about hybrid charges, not a final normative act.",
+    "Whether BCB has any non-public plan for a citizen-facing Pix transaction statement. No public document was found as of 2026-12-07; this is absence of evidence, not evidence of absence.",
+    "Exact scope and date of the 2027 Pix error-refund tool. Fórum Pix lists it under 2027 H2; Agência Brasil says the BC has not detailed how or when it will work.",
+    "Whether Open Finance Accounts 2.6 will add e2e or partieName in a future cycle. No draft, PR or consultation was found as of 2026-12-07.",
+    "Whether any 2025-2026 BCB public consultation specifically proposed adding endToEndId or partieName to Accounts transactions. None was found in web/BCB-news searches, but not every consultation page was read line by line.",
+    "Whether Meu BC will add a Pix transaction statement in 2027. No public plan was found; the current service list has only key reports.",
+    "The exact effect of API Pix 2.11 valorLiquido/tributo on amount reconciliation. They are additional optional fields; no field-level integration test was run in this read-only reconnaissance.",
+    "Whether PSPs add non-schema payer fields to real webhooks. The 2.10/2.11 schema has no pagador; OAS allows backward-compatible additions, so a PSP could add fields not in the spec."
+  ]
+}

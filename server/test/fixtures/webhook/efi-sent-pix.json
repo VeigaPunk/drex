@@ -1,0 +1,25 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E09089356202612071820a1B2c3D4eF9",
+      "chave": "3d4d8552-ca2f-4982-ad36-7216692f29bf",
+      "tipo": "SOLICITACAO",
+      "status": "REALIZADO",
+      "valor": "0.01",
+      "horario": "2026-12-07T18:20:47.000Z",
+      "gnExtras": {
+        "idEnvio": "123ABC",
+        "favorecido": {
+          "nome": "PESSOA DE TESTE XX",
+          "cpf": "***.987.654-**",
+          "contaBanco": {
+            "codigoBanco": "60746948",
+            "agencia": "5678",
+            "conta": "7654321",
+            "tipoConta": "cacc"
+          }
+        }
+      }
+    }
+  ]
+}

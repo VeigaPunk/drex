@@ -1,0 +1,13 @@
+neon
+Comprovante de transação
+E2085587520240328145803725700727
+------------------------------------
+Tipo
+Pix
+Valor
+R$ 0,10
+Pago em
+28/03/2024 às 11:59
+Descrição
+-
+[ Compartilhar ]

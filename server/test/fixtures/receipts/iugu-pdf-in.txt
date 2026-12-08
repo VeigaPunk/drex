@@ -1,0 +1,37 @@
+                 Comprovante de transação bancária
+
+Situação
+Aceito
+
+Aceito em
+22 de Fevereiro de 2024, 14:12
+
+Valor
+R$ 0,50
+
+Tipo de Depósito
+Qr Code
+
+Nome do Depositante
+YVOGIZML ILYVIGL KZTORFHL QFMRLI
+
+CPF
+***.787.456-**
+
+Banco
+163 - Picpay
+
+Nome do Favorecido
+IUGU INSTITUICAO DE PAGAMENTO S.A.
+
+CNPJ
+80.888.420/3338-36
+
+Banco
+738 - IUGU IP S.A.
+
+Número de controle
+E22896431202402221712vP0u6T4tQXz
+
+Número de autenticação
+4v0uw4u4-8730-79v2-z33y-060zvyvz5369-t59w50

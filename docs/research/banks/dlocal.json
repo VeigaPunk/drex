@@ -1,0 +1,92 @@
+{
+  "bank": "dLocal",
+  "slug": "dlocal",
+  "ispb": [
+    "25021356"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "yes",
+    "webhook_auth": "hmac",
+    "received_list": "no",
+    "payload_deviations": [
+      "No BCB API Pix at all: no /cob, /cobv, /pix, /pix/{e2eid} or /webhook/{chave}; dLocal sells its own Payins API (POST /payments, payment_method_id PQ) where dLocal is the receiver",
+      "Payin webhook body is the flat payment object, not the {\"pix\":[{endToEndId,valor,horario,txid,chave,infoPagador,devolucoes}]} envelope: fields are id, amount (major units), status=PAID, status_detail, status_code, currency, country, payment_method_id, payer, order_id, notification_url, created_date",
+      "No endToEndId, valor, horario, txid, chave, infoPagador or devolucoes in the Pix payin object; the closest field result_info.external_reference_number is documented only as a reconciliation reference",
+      "Webhook path is the merchant's arbitrary notification_url, not a /pix suffix; authentication is HMAC-SHA256 (Authorization: V2-HMAC-SHA256, Signature: hmac(secretKey, X-Login + X-Date + rawBody)), not BCB mTLS",
+      "Retries: 6 hourly attempts then every 12 hours for 4 days, maximum 12 attempts, until any 2xx",
+      "Separate Brazil Core Services Pix API uses a different envelope and spells the e2e as endtoend_id (decode-QR notification), with a plain Signature HMAC header and hourly retries for 7 days"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://docs.dlocal.com/docs/pix-payments"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "no",
+    "can_list_history": "no",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://docs.dlocal.com/docs/brazil-payouts-v3"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "unknown",
+    "docs_url": "https://docs.dlocalgo.com/integration-api/api-reference/payments/list-payments"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "No direct API. The dLocal Brasil app (seller DLocal LLP, package com.dlocal.pix) is a personal Pix wallet with Chave Pix, Receber Pix and Extrato, and shares receipts in-app; a Conta dLocal with a Pix key exists only inside a BaaS tenant (currently OKX). Use manual receipt capture until a real account and receipt sample are available.",
+    "company": "dLocal enterprise merchant integration: Payins notification (HMAC webhook, 12-month GET /payments/{id}) for incoming Pix and Payouts v3 POST /payouts/v3 with payment_method_id=INSTANT_PAYMENT and beneficiary.instant_payment.id for outgoing Pix, using TAM-issued OAuth2 client credentials. No e2e in either object and no payout list endpoint. dLocal Go (self-service) adds GET /v1/payments and dashboard CSV/XLSX for the sales ledger only."
+  },
+  "drex_work": [
+    "Do not build a BCB Pix connector for dLocal: there is no /cob, /cobv, /pix, /pix/{e2eid} or /webhook/{chave}, no Pix OAuth scopes, no ICP-Brasil mTLS and no BCB callback",
+    "Payins webhook adapter: accept the flat payment object at the merchant notification_url, verify Authorization: V2-HMAC-SHA256, Signature: hmac(secretKey, X-Login + X-Date + rawBody), map id, amount (major units to centavos), currency, country, status PAID, created_date, approved_date, order_id, payer.name/email/document, payment_method_id PQ; do not expect pix[], endToEndId, valor, horario, txid, chave, infoPagador or devolucoes",
+    "Payins backfill: GET /payments/{payment_id} and /payments/{payment_id}/status only, 12-month window, no list endpoint; reconcile by merchant order id or payment id held locally",
+    "Payouts v3 puller: POST /oauth/token (client_credentials, scope payouts, 180 s token), then POST /payouts/v3 with Authorization: Bearer, X-Date, X-Version 3.0, IP whitelist; map id, external_id, status, status_code, created_date, last_updated, payment_method_id, amount, beneficiary.document.id; treat network_reference_id as not an e2e unless a production sample proves otherwise",
+    "Payouts history: index every POST /payouts/v3 response and every webhook locally keyed by external_id; use GET /payouts/v3?external_id=... only for status refresh because there is no list endpoint or date filter",
+    "Optional Brazil Core Services infraction connector: GET /dlocalbank/pix/dlocalbank-merchantpixapi/infraction/{id}, transaction.end_to_end_id, payer/receiver name/tax_id/PSP ISPB/account, and the plain Signature HMAC notification (hourly for 7 days); resolve the OAuth-vs-HMAC contradiction against a test account first",
+    "dLocal Go fallback: GET https://api.dlocalgo.com/v1/payments with Bearer API_KEY:SECRET_KEY, start_date/end_date/country/client_email, page/size max 20; map id, amount, balance_amount, balance_fee, currency, payment_method_type, country, created_date, approved_date, status, order_id, payer.first_name/last_name/email/document_type/document; no e2e and no bank/ISPB",
+    "Receipt parser for the personal app: obtain a real dLocal Brasil receipt from a test account, record the share format (PDF text layer, image or text) and the exact e2e label before coding; do not guess endToEndId, E2E ID or endtoend_id as the label, because the only documented spelling endtoend_id is in the decode-QR notification, not a receipt",
+    "Do not register dLocal as an Open Finance data source: it is absent from the official directory (0 of 105 active organisations) and from all eight aggregator lists; model any PISP use case as PAGTO, not DADOS/CONTA",
+    "UI and retention: mark dLocal company-first, expose dLocal Go sales for companies and manual receipts for the personal app, enforce the 12-month Payins lookup limit, store webhook bodies under LGPD, and fail clearly with 4002 Unregistered IP instead of retrying when the Payouts IP whitelist is missing",
+    "Test matrix: Payins REDIRECT and DIRECT with PQ and PAID/PENDING/REJECTED, duplicate notifications and the 12-attempt retry; Payouts INSTANT_PAYMENT B2C/B2B/P2P, ON_HOLD release, CANCELLED/REJECTED/DELIVERED and missing e2e; dLocal Go pagination max 20 and CSV export; Brazil Core Services infraction and decode-QR notifications with endtoend_id"
+  ],
+  "cost_notes": "Enterprise dLocal: no published rate card. Pricing is a custom proposal per company, with transaction fees for collections plus optional payout/compliance capabilities; dLocal targets companies with significant current or short-term volumes and routes smaller companies to partners or fewer markets. Production requires a signed agreement, approved KYC/onboarding and a tested sandbox integration; sandbox access is explicitly not production approval. Payouts/Brazil Core Services OAuth client credentials come from a Technical Account Manager, and Payouts requires IP whitelisting in both sandbox and live. No public minimum contract, onboarding SLA or production credential lead time. dLocal Go: no fixed or maintenance fee, only a per-transaction fee (plus refunds, and withdrawals under USD 10); the fee depends on payment method and payer country and is not published as a Pix percentage on the coverage page; minimum sale USD 1 or local equivalent; card settlement 7 days, Pix/bank transfer/cash 3 days to the dLocal Go balance, then up to 48 business hours to the bank; withdrawals are bank transfer, not Pix, in dLocal Go. dLocal's blog cites ~0.22% as the market Pix merchant fee, but that is not a dLocal price.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether the Brazil Core Services account-creation and list-infraction endpoints exist publicly: the infraction and decode-QR docs reference a notification_url sent in the account creation request and 'listing endpoints', but neither appears in docs.dlocal.com/llms.txt or the public reference",
+    "Whether Brazil Core Services uses OAuth2 client credentials (Security page) or X-Login/X-Trans-Key + V2-HMAC-SHA256 (get-infraction OpenAPI and code sample); the notification docs use a plain Signature HMAC",
+    "Whether the production Pix payout response or webhook carries an e2e in an undocumented field such as network_reference_id; no test account was used",
+    "Whether the production Pix payin payment object carries an e2e in result_info.external_reference_number or another field; docs describe it only as a reconciliation reference",
+    "Receipt share formats (PDF with text layer, image or plain text) and the exact e2e label on the dLocal Brasil app receipt: no sample, help article or press kit found",
+    "Whether dLocal e-mails a receipt for app/BaaS Pix: no article or term promises it; the BaaS terms only say e-mail is a valid communication channel",
+    "Who is the contractual counterparty for the dLocal Brasil app account (Dlocal LLP as app seller vs DLOCAL BRASIL IP S.A. as Pix participant); the app metadata names DLocal LLP only",
+    "Whether the dLocal Brasil app account is a Conta dLocal under the Brazilian IP or a DLocal LLP e-wallet; no terms page for the app was found",
+    "Bank code 803: third-party directories only (Bipa, Qual o Banco), not the BCB CSV/PDF, which give ISPB and CNPJ only",
+    "Whether dLocal's PISP certification is live in the Open Finance directory under another legal name: zero matches on 2026-12-07 for dLocal/25021356/CNPJ, but the directory is a moving snapshot and OmitFromEcosystem was not inspected per entry",
+    "dLocal Go's exact Pix rate: the coverage page publishes no percentage",
+    "dLocal enterprise minimum volume, contract length, onboarding SLA and production credential lead time: only 'significant volumes' and a manual process are published",
+    "Whether dLocal Go GET /v1/payments includes Pix at all: the example is a card payment and the schema has no payment_method_id or Pix-specific fields",
+    "Whether Payins supports a list/export for enterprise merchants outside dLocal Go: the public reference has no list endpoint",
+    "Whether dLocal offers a private BCB-standard Pix API to selected PSPs/partners: 'not offered' is absence of evidence in the public reference and llms.txt, not a formal dLocal statement",
+    "Whether the Payouts v3 status webhook is signed: the notification docs describe the body and retry queue but no Authorization/Signature verification, unlike Payins"
+  ]
+}

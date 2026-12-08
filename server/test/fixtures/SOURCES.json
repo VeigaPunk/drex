@@ -1,0 +1,21 @@
+{
+  "bcb-webhook-2.10.0.json": {
+    "spec_version": "2.10.0",
+    "source": "https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml",
+    "schemas": ["WebhookPixBody", "Pix", "Devolucao"],
+    "notes": "Only DEVOLVIDO creates a refund; EM_PROCESSAMENTO and NAO_REALIZADO are skipped. Callback carries no payer identity."
+  },
+  "open-finance-accounts-2.5.1.json": {
+    "spec_version": "2.5.1",
+    "source": "https://github.com/OpenBanking-Brasil/all-services-repo/blob/main/api_accounts_-_open_finance_brasil/2.5.1.yaml",
+    "schemas": ["ResponseAccountTransactions", "AccountTransactionsData", "AccountTransactionsDataAmount"],
+    "notes": "The schema has no endToEndId; codeISPB is the counterparty ISPB, partieCompeCode is not."
+  },
+  "receipts": {
+    "research_document": "/fast/scratch/drex/research/receipt-layouts.md",
+    "layout_sections": "2.1 through 2.14, all 25 text blocks mechanically extracted without content changes",
+    "source_urls": "Each layout's copied/ocr/reconstructed/app-model primary source URL is recorded beside its heading in the research document",
+    "additional": "26-refund.txt is a synthetic refund layout using the contract's required D… return id and E… original id",
+    "known_incomplete": "16-santander-antigo-incompleto.txt ends before any E2E id or parseable settlement date; it must remain unparseable rather than inventing either field"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "cielo-detalhes-pagador.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E01027058202505231200abcdefghijk",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E01027058202505231200abcdefghijk",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 1023,
+        "occurred_at": "2025-05-23T12:00:03.140Z",
+        "txid": "1232c88b8f1e6ec4ddd9361e7faed7b24b2",
+        "refund_of": null,
+        "description": "Pix recebido",
+        "counterparty": {
+          "name": "Luís de Souza",
+          "document": "52998224725",
+          "ispb": null,
+          "bank_name": "BANCO EXEMPLO S.A."
+        }
+      }
+    ]
+  },
+  "notes": "detalhesPagador is the only payer identity Cielo offers; it is documented on the list endpoint, not on the callback. Tolerance plus payer mapping covers both."
+}

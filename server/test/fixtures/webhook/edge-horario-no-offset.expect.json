@@ -1,0 +1,35 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-horario-no-offset.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E1823612020261207181200000000002",
+              "status": "rejected",
+              "reason": "invalid_timestamp"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "A zoneless time cannot be placed on the timeline without guessing UTC vs America/Sao_Paulo (3 h, and a different civil day around midnight). Refuse the item, keep the batch 200."
+}

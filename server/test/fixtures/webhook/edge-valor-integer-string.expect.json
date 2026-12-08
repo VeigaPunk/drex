@@ -1,0 +1,35 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-valor-integer-string.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E1823612020261207181200000000007",
+              "status": "rejected",
+              "reason": "invalid_amount"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "Non-conforming but unambiguous in the reais reading (no separator means no centavos): 150 -> 15000. A per-PSP profile must override this for PagBank, whose integral strings may be cents. Expectation corrected: integral strings have no decimal scale and now reject as invalid_amount."
+}

@@ -1,0 +1,30 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E090893562026120718564e991d24ccb",
+      "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+      "chave": "db28af8a-e09b-4717-ca26-65a02ef5e42e",
+      "valor": "0.01",
+      "horario": "2026-12-07T18:56:36.000Z",
+      "infoPagador": "Pedido X",
+      "gnExtras": {
+        "pagador": {
+          "nome": "EFI SA - INSTITUICAO DE PAGAMENTO",
+          "cnpj": "22333444000181",
+          "codigoBanco": "09089356",
+          "contaBanco": {
+            "codigoBanco": "60746948",
+            "agencia": "5678",
+            "conta": "7654321",
+            "tipoConta": "cacc"
+          }
+        },
+        "split": {
+          "id": "f659e882b00440ef9f07538fb697a6b2",
+          "revisao": 0
+        },
+        "tarifa": "0.01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "bank": "Celcoin Instituição de Pagamento S.A. (BaaS; accounts held at Celcoin under partner brands)",
+  "slug": "celcoin",
+  "ispb": [
+    "13935893"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "header_token",
+    "received_list": "yes",
+    "payload_deviations": [
+      "envelope is {createTimeStamp, body, entity, status} with one event per POST; there is no {pix:[...]} array",
+      "field renames: valor->body.amount, horario->createTimeStamp, infoPagador->body.debitParty, chave->body.creditParty.key, txid->body.transactionIdentification",
+      "amount unit undocumented and examples conflict (194 vs 34883926.35 vs 21); confirm against sandbox before mapping",
+      "refunds are separate entities pix-reversal-out / pix-reversal-in, not body.devolucoes[]; refund id is body.returnIdentification (D...), original is body.originalEndToEndId",
+      "timestamps appear as ISO without offset, as MM/DD/YYYY hh:mm:ss in UTC-03:00 (old template), and with offset; formats are inconsistent across pages",
+      "three official shapes coexist: BaaS camelCase (webhook-cash-in), legacy PascalCase RequestBody (modelos-de-webhooks-do-pix), indirect-participant RequestBody+StatusCode (modelos-de-webhooks-do-pix-indireto)",
+      "webhook auth is Basic or JWT header configured per subscription, plus optional custom headers; no mTLS, no IP allowlist, no HMAC on the callback",
+      "no standard GET /pix list; polling must use GET /baas/v2/wallet/power-movement filtered by MovementType, 7-day windows, retention from 2025-08-01",
+      "OAuth uses client_credentials with no documented scopes (BCB API Pix scopes are absent)"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.celcoin.com.br/docs/webhook-cash-in"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://developers.celcoin.com.br/docs/consultar-status-de-um-pagamento-pix"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "yes",
+    "carries_counterparty": "yes",
+    "who": "company",
+    "docs_url": "https://developers.celcoin.com.br/docs/consultar-extrato-copy"
+  },
+  "receipt": {
+    "share_formats": [
+      "image"
+    ],
+    "e2e_label": "brand-defined; Celcoin only requires the endToEndId field to be visible (no fixed label)",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy (Celcoin Baas, Personal, BETA; Rede Celcoin PF & PJ)"
+    ]
+  },
+  "best_path": {
+    "personal": "Jota personal payment account (funds held at Celcoin) synced via Pluggy 'Celcoin Baas' (BETA) for accounts/transactions, plus Jota Pix receipt images (OCR) to recover the endToEndId",
+    "company": "sign Celcoin BaaS directly (CNPJ, homologacao, mTLS cert + IP allowlist), consume pix-payment-in/out webhooks and backfill with GET /baas/v2/wallet/power-movement (7-day windows, from 2025-08-01)"
+  },
+  "drex_work": [
+    "write a Celcoin webhook adapter that unwraps {createTimeStamp, body, entity, status} and maps entity to kind (pix-payment-in/out -> pix, pix-reversal-* -> refund)",
+    "map body.returnIdentification to the refund id (D...) and body.originalEndToEndId to refund_of",
+    "probe the real amount unit in sandbox before mapping to amount_cents; never hardcode from doc examples",
+    "normalize three timestamp formats (ISO no offset, MM/DD/YYYY hh:mm:ss UTC-03:00, ISO with offset) to UTC",
+    "write a power-movement puller: 7-day slices, Page/LimitPerPage=200, Order=asc, map endToEndId, transactionType, amount, debitParty/creditParty name+taxId+bank(ISPB), transactionIdentification->txid",
+    "record coverage_start=2025-08-01 for detailed statement; older history only from receipts or prior data",
+    "add a receipt parser rule for Jota/Velotax/PipeImob receipts: find the 32-char E/D id by shape, accept image OCR, do not depend on a fixed label",
+    "keep Pluggy 'Celcoin Baas' rows as unconfirmed open_finance entries keyed by transactionId; only confirm E2E from webhook/receipt",
+    "add an indirect-participant branch for RequestBody+StatusCode webhooks where bank is the brand's own ISPB, not 13935893",
+    "provision a fixed egress IP (allowlist) and Celcoin-issued client certificate; document rotation"
+  ],
+  "cost_notes": "No public price list; BaaS is a monthly SaaS fee scaled by volume plus negotiated per-transaction pricing (Pix Cobranca R$1.50 per paid charge, boleto R$1.99, card from 2.5%). Requires B2B contract, manual homologacao, production credentials only after contract/security validation; mTLS certificate and IP allowlist are mandatory in production.",
+  "confidence": "medium",
+  "unverified": [
+    "webhook amount unit (centavos vs reais): doc examples conflict",
+    "OAuth scopes: only client_credentials documented, no scope names",
+    "MEI can open an account on its own: no dedicated documentation",
+    "Celcoin Open Finance transmitter coverage for PJ accounts: directory lists customers-personal only and accounts FamilyComplete=false",
+    "statement retention before 2025-08-01",
+    "whether Celcoin e-mails receipts",
+    "Jota receipt E2E label and whether the id is printed in full (image sample not obtained)",
+    "whether every Jota/Velotax/PipeImob account is held at ISPB 13935893 or at the brand's own ISPB as indirect participant",
+    "Pluggy 'Rede Celcoin' connector still working after the brand was discontinued in Jan 2026",
+    "whether Openi supports Celcoin (dynamic connector list not publicly enumerable)",
+    "production go-live time (only a 7-day credit integration case, not full BaaS)",
+    "timezone of the new createTimeStamp (old template says UTC-03:00, new one has no offset)",
+    "response format of GET /v5/transactions/receipt/{id} (PDF/HTML/JSON)",
+    "existence of a private standard GET /pix list endpoint"
+  ]
+}

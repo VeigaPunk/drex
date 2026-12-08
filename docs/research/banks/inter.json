@@ -1,0 +1,95 @@
+{
+  "bank": "Banco Inter",
+  "slug": "inter",
+  "ispb": [
+    "00416968"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "callback is POST {webhookUrl}/pix with {\"pix\":[...]} but carries an extra header x-conta-corrente (account id)",
+      "each Pix item adds non-BCB object pagador:{nome, cpfCnpj} where CPF is masked (e.g. ***853226)",
+      "PUT /pix/v2/webhook/{chave} returns 204 (BCB returns 200); GET returns {webhookUrl, chave, criacao} instead of {webhookUrl, cnpj, criacao}",
+      "webhookUrl is forced to ^https:// (BCB only requires format: uri) and there is no GET /webhook list endpoint",
+      "GET /pix/v2/pix documents that it returns only receipts originating from Cob/CobV created via API Pix or IBPJ paid by QR code",
+      "OAS bugs that are not real payload shifts: PixConsultados.required lists 'cobs' while the property is 'pix'; the CallbackPixCobrancaExemplo* webhook examples render devolucoes as a single object though the schema is an array"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.inter.co/references/pix"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://developers.inter.co/references/banking#tag/Pix-Pagamento"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "yes",
+    "carries_counterparty": "yes",
+    "who": "company",
+    "docs_url": "https://developers.inter.co/references/banking#tag/Extrato"
+  },
+  "receipt": {
+    "share_formats": [
+      "image",
+      "unknown"
+    ],
+    "e2e_label": "ID da transação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Klavi",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "No official PF API. Use an Open Finance aggregator that supports Inter (Pluggy/Klavi/Openi) for amount/date/counterparty document (Accounts API has no endToEndId), and take the endToEndId only from shared receipts: app 'Ver comprovante' share sheet or Internet Banking 'Comprovante 2ª via' PDF, label 'ID da transação'.",
+    "company": "Inter API Banking with OAuth2 client_credentials + mTLS (.crt/.key): GET /banking/v2/extrato/completo in <=90-day slices (page or scroll) for backfill, PUT /banking/v2/webhooks/pix-pagamento for real-time sent Pix, and the callbacks/retry endpoints to backfill missed deliveries."
+  },
+  "drex_work": [
+    "Support per-host mTLS client certificates (.crt + .key, optional passphrase) for cdpj.partners.bancointer.com.br and cdpj-sandbox.partners.uatinter.co, with 1-year rotation alerts (renewal opens 90 days before expiry).",
+    "Implement OAuth token call POST /oauth/v2/token (client_credentials, space-separated scopes, 60-min token, 5 req/min) with scope groups extrato.read, pagamento-pix.read, webhook-banking.read/write, pix.read, webhook.read/write.",
+    "Write a puller for GET /banking/v2/extrato/completo: dataInicio/dataFim <=90 days, page/pageSize<=10000 or scrollEnabled/scrollId (one scroll per account, 6-minute idle expiry), header x-conta-corrente (accept x-inter-conta-corrente as the docs' curl examples use it).",
+    "Map DetalhePix to the canonical item: endToEndId->e2e_id, tipoOperacao D/C->direction, valor, dataTransacao, nomePagador/nomeRecebedor, cpfCnpjPagador/cpfCnpjRecebedor, nomeEmpresaPagador/nomeEmpresaRecebedor, chavePixRecebedor, agenciaRecebedor, contaBancariaRecebedor, codigoSolicitacao, txId; treat devolucoes as optional (missing from the current OAS despite the 2023-02-16 changelog).",
+    "Build a receiver for the non-BCB pix-pagamento callback: POST {webhookUrl}/pix-pagamento with x-conta-corrente header; body schema is an array of CallbackPixPagamentoModel but the official example is a single object, so accept both; items carry endToEnd (not endToEndId), recebedor{cpfCnpj,nome,codIspb,codAgencia,nroConta,tipoConta}, status (EFETIVADO|ERRO|REPROVADO|APROVACAO_EXPIRADA|CANCELADO, but the official example sends PROCESSADO), tipoMovimentacao=PAGAMENTO and valor as a string.",
+    "Authenticate callbacks with TLS 1.2+ and the Inter ca.crt downloaded from Internet Banking (client certificate validation, reject unless req.client.authorized); optionally allowlist the published Inter egress IP ranges; there is no HMAC or signature header.",
+    "Add callback recovery: GET /banking/v2/webhooks/pix-pagamento/callbacks?dataHoraInicio&dataHoraFim&endToEnd (page size 10-50) plus POST /banking/v2/webhooks/pix-pagamento/callbacks/retry (<=50 codigoSolicitacao); key idempotency on endToEnd.",
+    "Optional later: API Pix receiving side via PUT /pix/v2/webhook/{chave} (204, https-only), callback at {webhookUrl}/pix with the extra pagador object and x-conta-corrente header, polling GET /pix/v2/pix (inicio/fim, page size <=1000) and GET /pix/{e2eId}; remember it only guarantees Cob/CobV/IBPJ-origin receipts.",
+    "Extend the receipt parser for label 'ID da transação' (value on the next line), date 'Terça, 03/06/2025', time '19h51', amount 'R$ 58,00', OCR digit fixes (O/o/D/Q->0 etc.); accept both PDF (Internet Banking Comprovante 2ª via, 3-month search windows back to 2017) and app share-sheet images.",
+    "For PF accounts add an Open Finance aggregator adapter (Pluggy first, Klavi/Openi as alternates): map Accounts transactions by amount/date/direction/partieCnpjCpf/codeISPB and never treat transactionId as an endToEndId; leave e2e empty until a receipt fills it.",
+    "Do not build: GET /banking/v2/pagamento is boleto-only, there is no GET /webhook list endpoint, GET /banking/v2/extrato (simple) has no e2e, and x-conta-corrente is a header not a query parameter."
+  ],
+  "cost_notes": "Conta PJ is advertised as 100% free with unlimited Pix; API Pix integration is free and per-receipt pricing is only described as 'de baixo custo' with no published price. API Banking pricing, minimum contract and approval SLA are not published; integration creation requires manual analysis ('Em validação') and certificates last 1 year (renewal available from 90 days before expiry; expired integrations can stop working). Sandbox is only available weekdays 8:00-20:00.",
+  "confidence": "high",
+  "unverified": [
+    "Maximum date window and retention period for GET /pix/v2/pix (not stated in OAS or docs).",
+    "Whether ordinary key-based receipts (not from Cob/CobV/IBPJ) appear in GET /pix.",
+    "Whether DetalhePix still returns devolucoes: added per the 2023-02-16 changelog but absent from the 2026-12-07 OAS.",
+    "Real status enum and body shape of the banking pix-pagamento callback: schema says EFETIVADO|ERRO|REPROVADO|APROVACAO_EXPIRADA|CANCELADO and an array body, while the official example sends status PROCESSADO as a single object.",
+    "Whether a MEI account can create API integrations (docs only say 'cliente Inter PJ').",
+    "Time to production approval (no SLA published).",
+    "API Banking pricing and minimum contract.",
+    "Whether the Internet Banking receipt PDF has a text layer, and whether the app share sheet sends an image or a PDF.",
+    "Whether Inter automatically e-mails receipts.",
+    "Whether PF/PJ statement exports (CSV/OFX/PDF) include the endToEndId.",
+    "Issuer/chain of the ca.crt used for callback mTLS (only known to be downloadable under 'Certificado Webhook' in Internet Banking).",
+    "Header naming inconsistency: spec parameter is x-conta-corrente while the documented curl examples send x-inter-conta-corrente.",
+    "Celcoin coverage of Inter (no public institution list; anonymous API call returned 404).",
+    "Whether a third-party ITP can use Inter's Open Finance payments-pix family to send and receive the endToEndId."
+  ]
+}

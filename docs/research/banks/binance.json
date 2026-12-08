@@ -1,0 +1,82 @@
+{
+  "bank": "Binance Brasil Corretora de Câmbio e Valores Mobiliários S.A.",
+  "slug": "binance",
+  "ispb": ["68757681"],
+  "segments": {"personal": true, "company": true},
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [
+      "No BCB API Pix surface: no /cob, /cobv, /pix or /webhook/{chave}; no pix[] envelope.",
+      "No BCB GET /pix received list; the proprietary fiat deposit list is GET /sapi/v1/fiat/orders?transactionType=0 (order-level, no endToEndId).",
+      "Proprietary Fiat API order object: orderNo, fiatCurrency, indicatedAmount, amount, totalFee, method, status, createTime, updateTime; no endToEndId, infoPagador or devolucoes.",
+      "Deposit initiation is POST /sapi/v1/fiat/deposit with apiPaymentMethod=pix; withdrawal is POST /sapi/v2/fiat/withdraw with apiPaymentMethod=bank_transfer; history/detail are GET /sapi/v1/fiat/orders and GET /sapi/v1/fiat/get-order-detail."
+    ],
+    "sandbox": "no",
+    "docs_url": "https://github.com/binance/binance-api-postman/blob/master/collections/Binance%20Fiat%20API.json"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "no",
+    "can_list_history": "yes",
+    "webhook": "no",
+    "who": "both",
+    "docs_url": "https://github.com/binance/binance-api-postman/blob/master/collections/Binance%20Fiat%20API.json"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "both",
+    "docs_url": "https://raw.githubusercontent.com/binance/binance-api-swagger/master/spot_api.yaml"
+  },
+  "receipt": {
+    "share_formats": ["unknown"],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "Use the Binance Fiat API GET /sapi/v1/fiat/orders (transactionType=0 for Pix deposits, 1 for withdrawals) plus GET /sapi/v1/fiat/get-order-detail, HMAC-signed; records carry orderNo/amount/time/status but no endToEndId, so reconcile with the bank-side Pix receipt. Fallback: export the app/site history (FAQ says it is exportable) and parse the same order fields.",
+    "company": "Same Fiat API on a corporate (CNPJ) Binance account; corporate fiat limits and fees apply; no endToEndId and no Open Finance. MEI/EIRELI withdrawal restrictions in the BRL FAQ are a friction to verify per account."
+  },
+  "drex_work": [
+    "Do not build a BCB API Pix connector for Binance: there is no /cob, /cobv, /pix, PUT /webhook/{chave}, OAuth scope, mTLS certificate or standard callback body.",
+    "Build a Binance Fiat API puller with X-MBX-APIKEY + HMAC-SHA256 signature over the query/body and timestamp/recvWindow; paginate page (default 1) and rows (default 100, max 500).",
+    "Call GET /sapi/v1/fiat/orders twice: transactionType=0 for Pix deposits received, transactionType=1 for BRL withdrawals sent; map orderNo -> external_id, amount/indicatedAmount -> valor, createTime -> horario, fiatCurrency/method/status -> metadata.",
+    "Store a synthetic id binance:{orderNo}; set endToEndId null; reconcile against the bank-side Pix by amount + timestamp + account holder CPF/CNPJ, because Binance does not expose the E2E.",
+    "Add GET /sapi/v1/fiat/get-order-detail?orderNo=... for status refresh; there is no webhook, so poll with backoff (orders weight is 90000 UID).",
+    "For Binance Pay Pix sends (personal only, crypto balance), parse GET /sapi/v1/pay/transactions: 90-day max window, 18-month retention, limit 100; map transactionId/orderType/transactionTime/amount/currency and payerInfo/receiverInfo; still no E2E and no bank document/ISPB.",
+    "When Binance launches the announced Area Pix (full third-party Pix, history and comprovantes), add a receipt parser only after a real sample is published; today the format and E2E label are unknown.",
+    "Do not add Binance to Open Finance ingestion yet: it is absent from the official 105-organisation directory and from the static aggregator lists checked; re-check after the 2026 payment-account migration.",
+    "Handle corporate accounts separately: the same API serves CNPJ accounts, but MEI/EIRELI withdrawal rules and corporate limits differ; no personal-to-corporate transfer is supported."
+  ],
+  "cost_notes": "Account opening and the payment account are free (Binance FAQ, 2026-11-05). Pix deposit is free; the BRL FAQ publishes a personal withdrawal fee of BRL 3.50 and corporate withdrawal free, but that FAQ may predate the 2026 migration, so the post-migration fee table is unverified. API keys are self-service in Binance API Management with no published contract, minimum volume or manual approval for read access; enabling withdrawals via the API requires a UI permission change. No Pix sandbox is documented.",
+  "confidence": "medium",
+  "unverified": [
+    "api_pix.who and api_pix.webhook_auth are 'unknown' because no BCB API Pix is offered, so there is no Pix API audience or callback authentication to document.",
+    "Whether POST /sapi/v2/fiat/withdraw with apiPaymentMethod=bank_transfer and currency=BRL executes a Pix (the app labels the BRL withdrawal rail 'Transferencia Bancaria (PIX)') or a TED; the API method name does not say Pix.",
+    "Response body of POST /sapi/v1/fiat/deposit: whether it returns a Pix copy-and-paste code, QR payload, orderNo or only an acknowledgement; the Postman collection has no response example.",
+    "Maximum query window and retention of GET /sapi/v1/fiat/orders beyond the documented default of the recent 30 days; max beginTime/endTime span and historical retention are not documented.",
+    "Whether GET /sapi/v1/fiat/orders returns Pix-specific method values and whether it covers records created before the 2026-10-29 migration.",
+    "Whether the Fiat API is available to every Brazilian personal and corporate account or only to selected KYC tiers/regions; the docs are global and do not state Brazil eligibility.",
+    "Receipt format, E2E label, PDF/image/text sharing and email-receipt behaviour: no official Binance Brasil Pix receipt sample or field documentation was found.",
+    "Whether Binance emails any Pix receipt (the BRL FAQ only documents an email when a withdrawal is rejected by the receiving bank).",
+    "Whether the Area Pix (full third-party Pix, history, comprovantes, limits) announced as future in the 2026-11-05 FAQ has launched after that date.",
+    "Whether Binance will be required to join Open Finance Brasil as a payment-account provider after the 2026 migration; the 2026-12-07 directory snapshot has no Binance entry.",
+    "Aggregator coverage is only confirmed absent for Pluggy, Belvo and Klavi plus the official directory; Celcoin/Openi/Lina/Iniciador are dynamic or login-gated and Tecnospeed returned HTTP 403, so their lists could not be read end-to-end.",
+    "Whether the 1,997 PJ Pix keys under ISPB 68757681 belong to corporate account holders, merchants, or Binance's own CNPJ keys; the DICT aggregate does not identify holders.",
+    "Whether Binance Pay Pix sends appear in GET /sapi/v1/pay/transactions and with which orderType; the Pay history enum does not mention Pix.",
+    "Whether a Pix key is created automatically at account opening; the official 2026 FAQ mentions key management in the future Area Pix but does not document automatic creation.",
+    "Post-migration BRL withdrawal fee and limits: the current fee page returned HTTP 202/empty from this network, so only the older BRL FAQ figures are available.",
+    "Exact Fiat API rate limits/weights for get-order-detail and deposit/withdraw; only the orders endpoint weight (90000 UID) is published in the swagger.",
+    "Whether corporate (CNPJ) accounts can create and use Fiat API keys, and whether their API withdrawal permission/limits match personal accounts; the BRL FAQ documents corporate accounts but not corporate API access."
+  ]
+}

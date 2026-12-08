@@ -1,0 +1,22 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "drex-route-pix-pix.json",
+        "suffix": "/pix/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 404,
+        "error": "not_found"
+      }
+    ],
+    "items": []
+  },
+  "notes": "The callback must be accepted where the PSP sends it. Because the returned webhook_url ends in /pix and the PSP appends /pix, the request lands on /pix/pix and the exact-match route rejects it. The primary defect is the returned URL (server.ts:219 and :230) disagreeing with CONTRACT.md and with the PSP append rule; route tolerance is the secondary fix. Expectation corrected: webhook_url no longer ends in /pix, and /pix/pix is deliberately not a route."
+}

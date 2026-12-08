@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DREX: Pix history across every bank account, in one SQLite file</title>
+<meta name="description" content="DREX is self-hostable software that keeps one person's or one company's Pix history, across every bank account they hold, in a single SQLite file, each entry keyed by its endToEndId. Not Banco Central do Brasil's Drex.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DREX">
+<meta property="og:title" content="DREX: Pix history across every bank account, in one SQLite file">
+<meta property="og:description" content="Each entry keyed by the endToEndId the Pix arrangement assigned, the way a commit is keyed by its sha. Independent software; not Banco Central do Brasil's Drex.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DREX: a terminal showing drex log --oneline, three Pix entries with short ids, amounts and accounts">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="DREX, home">
+      <svg class="mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2v20" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="5" r="3" fill="currentColor"/><circle cx="12" cy="12" r="2.6" style="fill: var(--bg)" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="19" r="2.6" style="fill: var(--bg)" stroke="currentColor" stroke-width="2"/></svg>
+      <span>DREX</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#connectors">Connectors</a></li>
+        <li><a href="#app">App</a></li>
+        <li><a href="#query">Query</a></li>
+        <li><a href="#run">Run</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#notice">Notice</a></li>
+        <li><a href="https://github.com/VeigaPunk/drex">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero node head" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="kicker">Your Pix history, as a log.</p>
+      <h1 id="hero-title">DREX</h1>
+      <p class="lead">One person's or one company's Pix history, across every bank account they hold, in a single SQLite file.</p>
+      <p>Each entry is keyed by the <code>endToEndId</code> the Pix arrangement itself assigned to the transaction, the way a commit is keyed by its sha. A self-hostable API service and an Android app; the history is append-only.</p>
+      <p class="cta">
+        <a class="btn primary" href="https://github.com/VeigaPunk/drex">Source on GitHub</a>
+        <a class="btn" href="https://github.com/VeigaPunk/drex/blob/main/docs/CONTRACT.md">Read the contract</a>
+      </p>
+      <p class="hero-note">Not Banco Central do Brasil's Drex or the digital real, and no affiliation with Banco Central do Brasil or any bank. <a href="#notice">Read the notice</a>.</p>
+    </div>
+    <figure class="term">
+      <figcaption class="term-bar"><span>sample output</span><span>server/</span></figcaption>
+      <pre><code><span class="ln"><span class="pr">$</span> drex log --oneline</span>
+<span class="ln"><span class="sha">38zITSRE</span> <span class="dim">2026-12-07 15:00</span> <span class="out">- R$ 91,90</span> MARIA DA SILVA <span class="dim">[Banco do Brasil]</span></span>
+<span class="ln"><span class="sha">VALCfCla</span> <span class="dim">2026-12-02 20:03</span> <span class="in">+ R$ 1.250,00</span> ANA SOUZA <span class="dim">[Nubank pessoal]</span></span>
+<span class="ln"><span class="sha">i501Cl4V</span> <span class="dim">2026-12-02 15:10</span> <span class="out">- R$ 25,00</span> - <span class="dim">[Banco do Brasil]</span></span></code></pre>
+      <p class="term-legend"><span class="sha">short id</span> the last 8 characters of the Pix id · <span class="in">+</span> in · <span class="out">-</span> out · <span class="dim">[account]</span></p>
+    </figure>
+  </section>
+
+  <section id="connectors" class="node" aria-labelledby="connectors-title">
+    <h2 id="connectors-title"><span class="tag">ingest</span>How data gets in</h2>
+    <p class="intro">Nothing here calls a bank. Something outside pushes into one of four endpoints, each authorized by a per-account ingest token. Ingest tokens are write-only, and a leaked one can only write into its own account.</p>
+    <ul class="cards connectors">
+      <li class="card">
+        <h3>Shared receipt</h3>
+        <p class="ep"><code>POST /v1/ingest/receipt</code></p>
+        <dl>
+          <dt>Covers</dt><dd>Any bank, in and out</dd>
+          <dt>Pix id</dt><dd><span class="yes">Yes</span></dd>
+        </dl>
+        <p>Share the receipt (comprovante) from the bank's app to the DREX app, one Pix at a time. The app turns text, PDF or image into text on the phone; the server reads text only. An id read from an image is marked <code>receipt_ocr</code>, since it may hold a misread character.</p>
+      </li>
+      <li class="card">
+        <h3>Banco Central API Pix webhook</h3>
+        <p class="ep"><code>POST /v1/hooks/{ingest_token}/pix</code></p>
+        <dl>
+          <dt>Covers</dt><dd>Received Pix tied to a <code>txid</code>, company accounts</dd>
+          <dt>Pix id</dt><dd><span class="yes">Yes</span></dd>
+        </dl>
+        <p>Sent by the owner's PSP. Automatic, best effort, with no payer identity. It needs API Pix contracted at the PSP, a client certificate and a reverse proxy for mutual TLS; DREX does not include a poller.</p>
+      </li>
+      <li class="card">
+        <h3>Open Finance transactions</h3>
+        <p class="ep"><code>POST /v1/ingest/open-finance</code></p>
+        <dl>
+          <dt>Covers</dt><dd>In and out, through an authorized participant or aggregator</dd>
+          <dt>Pix id</dt><dd><span class="no">No</span></dd>
+        </dl>
+        <p>Rows wait as <em>unconfirmed</em> until a receipt or webhook confirms them. They stay out of the history and its totals, and DREX never mints an id for them.</p>
+      </li>
+      <li class="card">
+        <h3>Canonical JSON push</h3>
+        <p class="ep"><code>POST /v1/ingest/pix</code></p>
+        <dl>
+          <dt>Covers</dt><dd>Whatever the bank's own API exposes</dd>
+          <dt>Pix id</dt><dd><span class="yes">Yes</span></dd>
+        </dl>
+        <p>From a script the deployer runs against a bank's own API, usually for company accounts. It is as trustworthy as the script and credentials behind it.</p>
+      </li>
+    </ul>
+    <aside class="callout" aria-label="No bank credentials">
+      <p><strong>No bank password, ever.</strong> DREX has no connector that logs in to a bank on the owner's behalf. Bank notifications, SMS and statement files are not connectors either: the research found none that carries the Pix id as a field. Accounts must belong to the owner's own CPF, or to the same CNPJ root.</p>
+    </aside>
+  </section>
+
+  <section id="app" class="node" aria-labelledby="app-title">
+    <h2 id="app-title"><span class="tag">android</span>The Android app</h2>
+    <p class="intro">Kotlin and Jetpack Compose. Timeline, entry detail, accounts, receipt sharing with on-device OCR, export and agent access. It can connect to a server, create an owner, or open with bundled sample data.</p>
+    <section class="shots" aria-label="App screenshots" tabindex="0">
+      <figure class="shot">
+        <picture>
+          <source srcset="assets/app-history-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/app-history-light.webp" width="540" height="1200" loading="lazy" alt="History screen: totals in, out and net for 24 Pix, a banner reading 2 movements seen without a receipt yet, and entries grouped by day, each with its short id, counterparty, account and signed amount.">
+        </picture>
+        <figcaption><strong>History.</strong> Every Pix under its short id, grouped by day, with what came in, what went out and the net.</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source srcset="assets/app-detail-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/app-detail-light.webp" width="540" height="1200" loading="lazy" alt="Entry detail for R$ 1.500,00 between your own accounts, Salário to Pessoal, with the Pix id split into prefix E, the generating agent, the creation time and the sequence.">
+        </picture>
+        <figcaption><strong>Entry.</strong> The Pix id taken apart: prefix, the agent that generated it, its UTC minute and sequence. A transfer between two of your own accounts is two entries sharing one id.</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source srcset="assets/app-unconfirmed-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/app-unconfirmed-light.webp" width="540" height="1200" loading="lazy" alt="Unconfirmed movements screen: two Open Finance rows, one received and one sent, each with the bank's own transaction id and the actions How to confirm and Link to an entry.">
+        </picture>
+        <figcaption><strong>Unconfirmed.</strong> Open Finance rows without their Pix id wait here, outside the history, until a receipt or webhook for the same Pix confirms them.</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source srcset="assets/app-export-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/app-export-light.webp" width="540" height="1200" loading="lazy" alt="Export screen with a File tab offering .jsonl, .csv, .json and .sqlite, a switch to include original payloads, a filter and an Export and share button, and an Agent access tab.">
+        </picture>
+        <figcaption><strong>Export.</strong> The history as <code>.jsonl</code>, <code>.csv</code>, <code>.json</code> or <code>.sqlite</code>, or a read-only token for an agent.</figcaption>
+      </figure>
+    </section>
+    <p class="fine">Screenshots of a debug build connected to a local server holding made-up data.</p>
+  </section>
+
+  <section id="query" class="node" aria-labelledby="query-title">
+    <h2 id="query-title"><span class="tag">sqlite</span>One file you can query</h2>
+    <div class="cols">
+      <div>
+        <p>Everything lives in one SQLite file, <code>drex.db</code>. The <code>pix</code> table is the product: flat columns, the original payload kept as <code>raw</code>, and the key <code>(e2e_id, account_id)</code>. Money is integer centavos in <code>amount_cents</code>; <code>direction</code> carries the sign.</p>
+        <pre class="code" tabindex="0"><code>sqlite3 drex.db 'select e2e_id, direction, amount_cents, counterparty_name from pix'</code></pre>
+        <p>History is append-only. Entries are never edited; the owner can remove one entry so a wrong one can be replaced, purge an account with everything it holds, or erase the whole owner.</p>
+      </div>
+      <div>
+        <h3>Export</h3>
+        <dl class="formats">
+          <dt><code>jsonl</code></dt><dd>One entry per line, each line standing alone.</dd>
+          <dt><code>csv</code></dt><dd>Flat columns for spreadsheets; a cell that starts like a formula is prefixed with <code>'</code>.</dd>
+          <dt><code>json</code></dt><dd>Owner, accounts, entries and open unconfirmed entries in one document.</dd>
+          <dt><code>sqlite</code></dt><dd>A standalone file with that owner's rows only, no tokens.</dd>
+        </dl>
+      </div>
+    </div>
+    <h3>Hand the history to an agent</h3>
+    <p>Create a read-only token (<code>POST /v1/tokens</code>, or the app's Export screen) and give the agent the base URL and that token. A read token can call every <code>GET</code> under its owner and nothing else: it cannot ingest, remove, purge or mint tokens, it can be revoked, and its use shows in <code>last_used_at</code>.</p>
+    <pre class="code" tabindex="0"><code><span class="dim"># the schema and the read endpoints</span>
+GET /v1/agent
+<span class="dim"># the whole filtered history</span>
+GET /v1/export?format=jsonl|csv|json|sqlite</code></pre>
+    <p class="fine">A read token does not narrow what the agent can read, and it does not expire. Send the narrowest filter (<code>account_id</code>, <code>from</code>, <code>to</code>) and leave <code>include_raw</code> off.</p>
+  </section>
+
+  <section id="run" class="node" aria-labelledby="run-title">
+    <h2 id="run-title"><span class="tag">bun</span>Run it</h2>
+    <p class="intro">The server is Bun and TypeScript on <code>bun:sqlite</code>, with no runtime dependencies.</p>
+    <div class="copyable" data-copy="server commands">
+      <pre class="code" tabindex="0"><code>cd server
+bun install
+bun run start                                   <span class="dim"># http://127.0.0.1:8080, ./drex.db</span>
+bun run demo -- --url http://127.0.0.1:8080     <span class="dim"># sample owner, accounts and entries; prints the owner token</span>
+bun src/cli.ts log --oneline                    <span class="dim"># the history, straight from the file</span>
+sqlite3 drex.db 'select e2e_id, direction, amount_cents, counterparty_name from pix'</code></pre>
+    </div>
+    <p>Environment: <code>DREX_DB</code>, <code>DREX_HOST</code> (default <code>127.0.0.1</code>), <code>PORT</code>, <code>DREX_PUBLIC_URL</code>, <code>DREX_ADMIN_TOKEN</code> (mandatory once the instance is reachable from outside). It is meant to sit behind a reverse proxy that terminates TLS, and the bank's mutual TLS for webhooks.</p>
+    <h3>Build the app</h3>
+    <div class="copyable" data-copy="app build commands">
+      <pre class="code" tabindex="0"><code>cd android
+ANDROID_HOME=~/Android/Sdk ./gradlew :app:assembleDebug :app:testDebugUnitTest
+<span class="dim"># app/build/outputs/apk/debug/app-debug.apk</span></code></pre>
+    </div>
+  </section>
+
+  <section id="limits" class="node" aria-labelledby="limits-title">
+    <h2 id="limits-title"><span class="tag">limits</span>What it is not, and what it does not do</h2>
+    <ul class="limits">
+      <li><strong>Not a bank, a payment institution or a Pix participant.</strong> It cannot move money: no endpoint sends a payment instruction, holds funds or opens an account.</li>
+      <li><strong>It cannot prove an id is authentic.</strong> There is no public lookup for a Pix id and the id has no check digit, so a well-formed id proves nothing. DREX checks the shape, the prefix, that the timestamp is a real date and time, and whether another channel already delivered the same id. Trust comes from the channel: a receipt is text the owner supplied.</li>
+      <li><strong>Most personal accounts are fed by shared receipts,</strong> by hand, one Pix at a time. The webhook and the banks' own APIs rarely reach personal accounts; Open Finance adds rows without the id.</li>
+      <li><strong>The webhook is a hint, not the record.</strong> It covers only received Pix tied to a <code>txid</code>, and the refunds the owner sends back on them.</li>
+      <li><strong>Only a debug APK.</strong> The app is built from source as a debug build; there is no store release.</li>
+      <li><strong>Not legal advice.</strong> <a href="https://github.com/VeigaPunk/drex/blob/main/docs/CONNECTORS.md">CONNECTORS.md</a> and <a href="https://github.com/VeigaPunk/drex/blob/main/docs/COMPLIANCE.md">COMPLIANCE.md</a> are engineering summaries of research done on 2026-12-07. A Brazilian lawyer should confirm the conclusions before anyone sells, hosts or advertises this service.</li>
+    </ul>
+  </section>
+
+  <section id="notice" class="node notice" aria-labelledby="notice-title">
+    <h2 id="notice-title"><span class="tag">notice</span>Not the Banco Central's Drex <span class="alt" lang="pt-BR">· Aviso</span></h2>
+    <div class="notice-cols">
+      <blockquote lang="en">
+        <p>DREX is independent software that keeps an owner's own Pix history. It is not Banco Central do Brasil's Drex or the digital real, and it has no affiliation with Banco Central do Brasil. It is not a bank, a payment institution, a Pix participant or an Open Finance participant, it does not initiate payments, and it is not affiliated with any bank. Drex is the name of Banco Central do Brasil's digital currency project, and Pix is a mark owned exclusively by Banco Central do Brasil. The records shown are copies supplied by the owner and do not replace the bank's receipt or statement.</p>
+      </blockquote>
+      <blockquote lang="pt-BR">
+        <p>DREX é um software independente que guarda o histórico de Pix do próprio titular. Não é o Drex do Banco Central do Brasil nem o real digital, e não tem vínculo com o Banco Central do Brasil. Não é banco, instituição de pagamento, participante do Pix nem participante do Open Finance, não inicia pagamentos e não tem vínculo com qualquer banco. Drex é o nome do projeto de moeda digital do Banco Central do Brasil, e Pix é marca de titularidade exclusiva do Banco Central do Brasil. Os registros exibidos são cópias fornecidas pelo titular e não substituem o comprovante ou o extrato do banco.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="docs" class="node tail" aria-labelledby="docs-title">
+    <h2 id="docs-title"><span class="tag">docs</span>Read the documents</h2>
+    <ul class="cards docs">
+      <li><a class="card doc" href="https://github.com/VeigaPunk/drex/blob/main/README.md"><span class="file">README.md</span><span>What is here, how data gets in, how to run the server and build the app.</span></a></li>
+      <li><a class="card doc" href="https://github.com/VeigaPunk/drex/blob/main/docs/CONTRACT.md"><span class="file">docs/CONTRACT.md</span><span>The API and data model. Server and app both follow it.</span></a></li>
+      <li><a class="card doc" href="https://github.com/VeigaPunk/drex/blob/main/docs/CONNECTORS.md"><span class="file">docs/CONNECTORS.md</span><span>How data gets in, per connector and per bank, and what each one cannot do.</span></a></li>
+      <li><a class="card doc" href="https://github.com/VeigaPunk/drex/blob/main/docs/COMPLIANCE.md"><span class="file">docs/COMPLIANCE.md</span><span>Regulatory position, LGPD, Open Finance, brand, Google Play, security baseline. Not legal advice.</span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="mono">DREX</span> is independent software. <a href="https://github.com/VeigaPunk/drex">github.com/VeigaPunk/drex</a></p>
+    <p>Pix is a mark owned by Banco Central do Brasil. DREX is not Banco Central do Brasil's Drex; <a href="#notice">notice</a>.</p>
+  </div>
+</footer>
+
+<script>
+for (const box of document.querySelectorAll(".copyable")) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "copy";
+  button.textContent = "Copy";
+  button.setAttribute("aria-label", `Copy ${box.dataset.copy}`);
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(box.querySelector("code").innerText);
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = "Copy"; }, 1600);
+  });
+  box.append(button);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+Comprovante de
+pagamento
+via chave Pix
+
+VALOR
+R$ 0,01
+
+Pagamento restirads n dis 24/04/3925 Ac 24:28:08
+
+Pago por
+
+NOME
+EFI S.A - Instituição de
+Paganento
+
+CNPJ
+64.9904.109/3138-86
+
+INSTITUIÇÃO
+EFÍ S.A. - 8P
+
+Recebido por
+
+NOME
+EFI
+
+CNPJ
+64 .964.1097/3638-86
+
+INSTITUIÇÃO
+EFÍ S.A. - 8P
+
+Dados do pagamento
+
+8D PIX
+VJRYYR10HH535038578016/PIaAfobebos
+
+DATA DO PAGAMENTO
+24/84/2025 às 16:38:11
+
+DESCRIÇÃO
+envio teste
+
+Autenticação
+VCH971072639W535097572G891680
+
+eFÍ...
+
+PA tG
+3I.GSU. SS /6 5 -%
+
+Eaódo? dh mb dd MA ddm Patltsa

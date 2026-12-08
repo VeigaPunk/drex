@@ -1,0 +1,80 @@
+{
+  "bank": "iFood Pago Instituição de Pagamento S.A. (iFood Pago IP)",
+  "slug": "ifood-pago",
+  "ispb": [
+    "19468242"
+  ],
+  "segments": {
+    "personal": false,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [],
+    "sandbox": "no",
+    "docs_url": ""
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "unknown",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "https://www.ifoodpago.com.br/faq/conta-digital-ifood-pago/extrato-e-comprovantes/como-consultar-e-baixar-o-extrato-da-minha-conta/"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "Not applicable: no verifiable personal Pix account product. The consumer iFood Pago app (br.com.ifood.pago, released 2026-06-22) only does 'Peça Agora, Pague Depois' and card wallet; it has no account, Pix send/receive or keys.",
+    "company": "App-only, manual export: the PJ account holder exports up to 180 days of statement from the iFood Pago app (format undocumented), shares Pix receipts from the app, or asks support for older files by e-mail. No API Pix, no webhook, no sent-Pix API, no statement API, and iFood Pago is not an Open Finance data transmitter, so aggregators cannot read it."
+  },
+  "drex_work": [
+    "Do not build an HTTP connector: iFood Pago publishes no /cob, /cobv, /pix, /webhook/{chave}, GET /pix, sent-Pix API or Open Finance accounts family; only POS Maquinona deep links exist.",
+    "Obtain one real <=180-day PJ statement export before writing an importer; the app help center does not state PDF/CSV/XLSX/OFX or column names.",
+    "Conditionally write a statement importer only after the sample: map date, amount, description and any bank transaction id; never treat an internal id as endToEndId unless a 32-character E.../D... value is confirmed.",
+    "Conditionally add a Pix receipt parser only after a real receipt sample: the E2E label is unknown, so no parser can be registered now; store the raw file and set receipt_ocr until then.",
+    "Treat 180 days as a hard window: historical data older than 180 days comes only from iFood Pago support by e-mail to the registered address; record it as a manual support export.",
+    "For reconciliation, use amount + timestamp + free-text description only; whether the statement contains counterparty name/document/ISPB is undocumented and must not be assumed.",
+    "Monitor the official Open Finance directory for a future accounts/customers family; today it lists only enrollments and payment-initiation families, and no aggregator lists iFood Pago.",
+    "Monitor dynamic QR Code and Pix Automático: the official FAQ says iFood Pago generates no dynamic QR and does not yet have Pix Automático; if either ships, check for a public API/webhook before integrating.",
+    "Optionally ingest Maquinona POS sales reports for reconciliation only: the deep-link API returns transactionId/transactionIdAdyen/status, never endToEndId, so it cannot create Pix entries.",
+    "Do not plan a personal-account connector: there is no documented PF Pix account; the consumer app is BNPL/card wallet only."
+  ],
+  "cost_notes": "Account opening, monthly maintenance, debit-card annual fee, reissue and Brazilian 24h-network withdrawals are Isento; credit-operation registration is up to R$ 66.900 per event; Pix send/receive is free and unlimited per the FAQ; the fee table has no Pix line. Opening requires an iFood Delivery partner CNPJ, company documents, all partners' IDs and a selfie; human analysis takes up to 3 business days, and a rejection forces a 90-day wait. There are no developer credentials, API contracts or sandbox, so there is no production-credential time or API price to quote.",
+  "confidence": "medium",
+  "unverified": [
+    "api_pix.who, api_pix.webhook_auth, sent_pix.who, sent_pix.carries_e2e and statement_api.who are 'unknown' because there is no API Pix, webhook, sent-Pix API or statement API at all, so there is no audience, callback-authentication scheme or carried field to describe; no source states them.",
+    "Whether iFood Pago ever had a personal Pix account: BCB shows 6,193 PF keys on 2026-11-30 and 101,196 on 2025-10-31, but no official PF account documentation explains the series.",
+    "Pix receipt share format (PDF text layer/image/plain text), E2E label text, and whether receipts are e-mailed: no public sample or document.",
+    "Statement export file format and field names (help center only says 'gerar e baixar'; >180 days is sent by support e-mail).",
+    "Whether MEI can open the account: docs require CNPJ and company documents; the 'CPF do titular, se for MEI' line only concerns changing the payout account.",
+    "PF/PJ coverage of iFood Pago's Open Finance payment APIs: the directory does not split by segment, and the account itself is PJ.",
+    "The apparent conflict between the directory's payments-pix-recurring families and the App FAQ saying Pix Automático is not yet available.",
+    "The real purpose of sandbox.ifoodpago.com.br (resolves to an AWS ELB but times out; no docs).",
+    "Whether any aggregator has an undocumented iFood Pago connector (public pages of Pluggy, Belvo, Klavi and Openi show none; Celcoin is dynamic and iFood Pago has no accounts family).",
+    "Whether iFood Pago plans to become an Open Finance data transmitter; no public roadmap.",
+    "The purpose of banking-api-itau.ifoodpago.com.br found in certificate transparency logs; not probed.",
+    "Whether the statement export carries counterparty name, CPF/CNPJ or ISPB."
+  ]
+}

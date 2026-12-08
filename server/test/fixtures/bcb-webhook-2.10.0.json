@@ -1,0 +1,39 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E18236120202612071812s0a1b2c3d4e",
+      "txid": "c3e0e7a4e7f1469a9f782d3d4999343c",
+      "valor": "100.00",
+      "horario": "2026-12-07T18:12:03.000Z",
+      "chave": "owner@example.com",
+      "infoPagador": "Reforma da casa",
+      "devolucoes": [
+        {
+          "id": "pending",
+          "rtrId": "D18236120202612071812p1b2c3d4e5f",
+          "valor": "5.00",
+          "horario": {"solicitacao": "2026-12-07T18:20:00.000Z"},
+          "status": "EM_PROCESSAMENTO"
+        },
+        {
+          "id": "settled",
+          "rtrId": "D18236120202612071812r1b2c3d4e5f",
+          "valor": "10.00",
+          "horario": {
+            "solicitacao": "2026-12-07T18:20:00.000Z",
+            "liquidacao": "2026-12-07T18:25:00.000Z"
+          },
+          "status": "DEVOLVIDO",
+          "descricao": "Devolução parcial"
+        },
+        {
+          "id": "failed",
+          "rtrId": "D18236120202612071812f1b2c3d4e5f",
+          "valor": "7.00",
+          "horario": {"solicitacao": "2026-12-07T18:21:00.000Z"},
+          "status": "NAO_REALIZADO"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E60746948202309131128bradesco2xx",
+      "txid": "A1B2C3D4E5ad486bb4052867b70d2fc1",
+      "valor": "1500.00",
+      "horario": "2023-09-13T11:28:05.410Z",
+      "pagador": {
+        "cnpj": "11222333000181",
+        "nome": "VENDAS FICTICIA LTDA"
+      }
+    }
+  ]
+}

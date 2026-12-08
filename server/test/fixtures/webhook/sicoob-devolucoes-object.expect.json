@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "sicoob-devolucoes-object.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E02038232202612071100sicoob01xxx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E02038232202612071100sicoob01xxx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 1890,
+        "occurred_at": "2026-12-07T11:00:02.114Z",
+        "txid": "SC202612071100abcdefghij1234",
+        "refund_of": null,
+        "description": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Same object/array inconsistency as BCB's and Cielo's examples: the notification must be stored, the unsettled refund skipped."
+}

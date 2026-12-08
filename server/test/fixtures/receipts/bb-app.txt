@@ -1,0 +1,50 @@
+Comprovante BB
+
+R$ 24,00
+
+01/06/2025 às 18:51:53
+
+Pix Enviado
+
+Recebedor
+
+Nome
+XRXOZML WV GZO
+CPF
+***.034.928-**
+Agência
+3301
+Conta
+1188652
+Instituição
+33947622 COOP SICOOB EXECUTIVO LTDA
+Tipo de conta
+Conta Corrente
+Chave Pix
+50433333333
+
+Pagador
+
+Nome
+UFOZML WV GZO
+CPF
+***.853.461-**
+Conta
+57487-9
+Instituição
+00003333 BCO DO BRASIL SA
+
+Informações adicionais
+
+ID
+E0000000020250601215171680129596
+
+Documento: 333333333393531
+Autenticação SISBB: 6.17A.C77.13F.270.960
+Notificação enviada em: 01/06/2025 às 18:51:54
+
+Central de Relacionamento:
+7337 3338 Capitais e regiões metropolitanas.
+3633 254 3338 Demais localidades.
+SAC: 3633 254 3255.
+Ouvidoria: 3633 254 0926.

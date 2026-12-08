@@ -1,0 +1,87 @@
+{
+  "bank": "RecargaPay",
+  "slug": "recargapay",
+  "ispb": [
+    "11275560"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [
+      "No BCB API Pix at all: no /cob, /cobv, /pix, /pix/{e2eid} or /webhook/{chave}; Pix is app-only (no developer portal, no sandbox, api.recargapay.com answers 403 ForbiddenException on every path)",
+      "No webhook callback exists, so the standard {\"pix\":[{endToEndId,valor,horario,txid,chave,infoPagador,devolucoes}]} envelope is never produced and there is no callback authentication (mTLS CA, IP allowlist, header token or HMAC)",
+      "No OAuth scopes, client credentials, mTLS certificate programme or sandbox are published for an API Pix",
+      "The only regulated machine interface is Open Finance Brasil (mTLS + FAPI, private_key_jwt, consent required), which is not an API Pix"
+    ],
+    "sandbox": "no",
+    "docs_url": "https://recargapay.com.br/terms"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "unknown",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_payment_initiation_-_open_finance_brasil/5.0.0.yaml"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "both",
+    "docs_url": "https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_accounts_-_open_finance_brasil/2.5.1.yaml"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "NSU",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Klavi"
+    ]
+  },
+  "best_path": {
+    "personal": "Open Finance Accounts via Pluggy connector 767 (or Klavi 6666) for up to 12 months of transactions, mapped into unconfirmed entries by transactionId, plus the in-app shared receipt (image, OCR) to recover the endToEndId; the receipt prints the E2E under NSU, not ID da Transação",
+    "company": "Same path through Pluggy 768 (RecargaPay Empresas) or Klavi 6666 (BOTH); Conta PJ opens for MEI and CNPJ, but there is no API Pix, no statement API and no e-mailed receipt, so receipts remain the only e2e source"
+  },
+  "drex_work": [
+    "Add 'nsu' to LABELS.e2e in server/src/receipt.ts and rank it above 'id da transacao': the real RecargaPay layout prints NSU: E11275560… while ID da Transação is a 10-digit order number",
+    "Add 'informacoes do pagador' and 'informacoes do destinatario' to LABELS.payer / LABELS.receiver: with the printed headers the parser returns an empty counterparty; with Pagador/Destinatário it returns name, masked CPF and bank",
+    "Teach receiptDate an ISO candidate yyyy-mm-dd[ -]HH:MM[:SS]: the printed 'Data/hora: 2025-04-07 - 16:06:07' currently rejects the whole receipt with occurred_at:false",
+    "Treat RecargaPay shares as images: OCR on the client and 'ocr:true' on POST /v1/ingest/receipt, so agent-segment repairs (O/0, I/1, S/5, B/8) apply to E11275560…",
+    "Require or strongly hint direction=in/out for RecargaPay receipts: both sides print masked CPFs, so owner matching often cannot decide and returns 422 direction_unknown",
+    "Write an Open Finance puller: GET /accounts/v2/accounts then /accounts/{accountId}/transactions with fromBookingDate/toBookingDate (max 12 months back), page/page-size<=1000; map transactionId, type=PIX, completedAuthorisedPaymentType=TRANSACAO_EFETIVADA, creditDebitType, transactionAmount.amount, transactionDateTime, partieCnpjCpf, codeISPB, transactionName to POST /v1/ingest/open-finance",
+    "Handle Open Finance consent lifecycle: consent granted and revoked in the RecargaPay app (Perfil > Open Finance); map 401/403 to reconnect instead of an empty history",
+    "Do not build API Pix support (webhook, OAuth, certificate, GET /pix) for RecargaPay: none is published; keep it out of the API Pix candidate list",
+    "Do not read the numeric 'ID da Transação' from an emailed extrato as an E2E; only NSU on the receipt (or an aggregator field that happens to hold the E2E) is trustworthy"
+  ],
+  "cost_notes": "Account free for PF and PJ (no opening or monthly fee, MEI supported). Pix transfers free when the wallet balance covers them (BCB rule for PF); Pix on credit card 4.99% (2.99% on the RecargaPay card with granted limit); Link de Pagamento from 3.99%, Tap to Pay from 0.75% debit. No API price, minimum contract, approval queue or production-credential timeline exists because there is no API product. Open Finance cost sits with the aggregator: Pluggy data plans from R$ 2,500/month for up to 500 active connections, 15-day production trial, sandbox included; Klavi/Openi prices unconfirmed.",
+  "confidence": "high",
+  "unverified": [
+    "Receipt share format: both public samples behave like image-only PDFs (OCR artefacts, spaces inserted inside the id) but no file could be downloaded for pdftotext/pdfinfo, so 'image' is an inference",
+    "Whether RecargaPay e-mails a Pix receipt: only the statement report is documented as e-mailed",
+    "Whether an official receipt layout is published by RecargaPay: sample_published=yes refers to two real user uploads on Scribd, not an official page or press asset",
+    "INTERNET_BANKING in the open-data record vs. no web banking URL found (/login is a JS shell, /minha-conta redirects to the help centre): whether a web statement exists",
+    "Static coverage for Celcoin, Lina, Iniciador, Tecnospeed and Openi: their lists need credentials or are dynamic; only Pluggy and Klavi were confirmed from a public list this pass",
+    "Pluggy payment-data shows 0% counterparty CPF/CNPJ for PIX on 767 and 768 (mapper-level statement, not a production sample): whether partieCnpjCpf actually arrives for RecargaPay accounts",
+    "Whether RecargaPay puts the endToEndId into Open Finance transactionId despite the 2.5.1 schema; no production row was observed",
+    "Exact mTLS trust bundle / ICP-Brasil certificate profile accepted by mtls.of.recargapay.com.br; only the TLS failure without a client certificate and the server chain were observed",
+    "Semantics and intended audience of the public admin/v2/metrics endpoint",
+    "Whether RecargaPay intends to offer API Pix later; absence of portal, endpoint, contract and certificate programme is evidence of 'not today', not a statement of intent",
+    "Account-opening time and rejection rate: 'em minutos' is marketing, no SLA published",
+    "RP FINANCEIRA (CNPJ 44.431.743/0001-91) as a separate Pix or Open Finance participant: absent from both lists, but not exhaustively searched under other names"
+  ]
+}

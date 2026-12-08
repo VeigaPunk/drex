@@ -1,0 +1,7 @@
+{
+  "protocolo": "PRT202612070001",
+  "evento": "PIX_RECEBIDO",
+  "mensagem": "{\"endtoendId\": \"E59588111202612070900112233445\", \"statusOperacao\": \"CONCLUIDA\", \"descricaoStatusOperacao\": \"Pix recebido\", \"descricaoErro\": null, \"pagadorISPB\": \"00360305\", \"cpfCnpjUsuarioPagador\": \"52998224725\", \"nomeUsuarioPagador\": \"LUISA DE SOUZA\", \"ispbUsuarioRecebedor\": \"59588111\", \"valorOperacao\": \"50.00\", \"dataHoraLiquidacao\": \"2026-12-07T09:00:00.000Z\", \"chaveEnderecamento\": \"xy@exemplo.com.br\"}",
+  "hashMensagem": "9f2c1d7e5b3a4c6d8e0f1a2b3c4d5e6f",
+  "dataHora": "2026-12-07T09:00:01.000Z"
+}

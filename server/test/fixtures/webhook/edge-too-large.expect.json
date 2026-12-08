@@ -1,0 +1,22 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-too-large.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 413,
+        "error": "payload_too_large"
+      }
+    ],
+    "items": []
+  },
+  "notes": "Trap: the limit is enforced while reading, whatever Content-Length says."
+}

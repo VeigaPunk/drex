@@ -1,0 +1,20 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E1823612020261207181200000000024",
+      "valor": "150.00",
+      "horario": "2026-12-07T18:12:03Z",
+      "devolucoes": [
+        {
+          "id": "abc",
+          "rtrId": "d18236120202612071820r9Xk2LmQ7pZ",
+          "valor": "150.00",
+          "horario": {
+            "liquidacao": "2026-12-07T18:20:00Z"
+          },
+          "status": "DEVOLVIDO"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "bank": "Nu Pagamentos S.A. - Instituição de Pagamento (Nubank)",
+  "slug": "nubank",
+  "ispb": ["18236120"],
+  "segments": {"personal": true, "company": true},
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "unknown",
+    "webhook_auth": "unknown",
+    "received_list": "unknown",
+    "payload_deviations": [],
+    "sandbox": "unknown",
+    "docs_url": ""
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "both",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "https://nubank.com.br/empresas/conta"
+  },
+  "receipt": {
+    "share_formats": ["image", "unknown"],
+    "e2e_label": "ID da transação:",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Belvo", "Klavi", "Openi"]
+  },
+  "best_path": {
+    "personal": "App-only receipt path: Conta -> transaction -> Ver comprovante -> share the image; DREX OCRs 'ID da transação:'. No public API Pix and no statement API. For discovery/enrichment, Meu Pluggy (free, 5 connections, same holder) or a paid aggregator returns Open Finance transactions, but transactionId is not guaranteed to be the e2e; Pluggy's own FAQ still lists PIX as missing from the free MeuPluggy connector, so treat it as discovery/enrichment only.",
+    "company": "Same receipt path for the e2e, plus Nu Empresas export (PDF/OFX/CSV by e-mail) for reconciliation; OFX FITID/MEMO and CSV Identificador/Descrição carry amount/date/name but no documented e2e. An Open Finance business connector (Pluggy/Belvo/Openi) gives continuous transactions without e2e. No Nubank API Pix, no webhook."
+  },
+  "drex_work": [
+    "Add a Nubank receipt parser for 'ID da transação:' in the footer; join a value wrapped across lines; reject 'Identificador' (txid); handle U+2022 bullet masks, 'dd MMM yyyy - HH:MM:SS', 'R$ 1.234,56', and both block orders (incoming Origem->Destino; outgoing Destino->Origem).",
+    "Treat Nubank receipts as images by default in the Android share path; keep the server text-only; extract a PDF text layer if one exists; stamp receipt_ocr when OCR is used.",
+    "Add a Nubank PF CSV importer for 'Data,Valor,Identificador,Descrição' and a PJ OFX/CSV/PDF importer for 'TRNTYPE,DTPOSTED,TRNAMT,FITID,MEMO'; map Identificador/FITID to raw, not e2e; parse Descrição/MEMO for counterparty name; leave document/bank null.",
+    "Quarantine statement rows without an e2e and reconcile them to receipts by amount/date/direction; never mint an e2e.",
+    "Add an Open Finance connector via Pluggy/Belvo/Openi for Nubank PF and PJ; map transactionId/providerId to raw; use paymentData for counterparty; do not assume transactionId is the e2e; respect the 12-month history and 7-day current windows.",
+    "Do not build a Nubank API Pix webhook/poller: no public API, no webhook, no GET /pix. Document this as a hard limitation.",
+    "If DREX becomes a licensed ITP, integrate Nubank's Open Finance payments-pix 5.0.0: POST /pix/payments and GET /pix/payments/{paymentId}, with consent and mTLS/FAPI; e2e is in the response; there is no list endpoint or webhook, so it cannot backfill history.",
+    "Ignore NuPay for Business for account history: its public API is merchant checkout, its Pix pages are commented out or 403, and it does not expose the Nubank account statement."
+  ],
+  "cost_notes": "Nubank: free account and free unlimited Pix; no API contract or per-call fee because there is no public API. Open Finance is aggregator-side: Meu Pluggy free for personal use (5 connections, same holder, 24h refresh), Pluggy data from R$2,500/mo, Belvo Launch R$1,500/mo (no personal use), Openi from R$279.90/mo with a 7-day trial. No Nubank approval; aggregator onboarding varies.",
+  "confidence": "medium",
+  "unverified": [
+    "Nubank may have a private/partner-only API Pix or webhook; public evidence cannot exclude it.",
+    "Whether the receipt Nubank shares from the app can be a text-layer PDF; public artifacts found are images/scans, and no official sample exists.",
+    "Whether Nubank's statement 'Identificador' (CSV) or 'FITID' (OFX) ever equals the Pix e2e; evidence points to an internal id, not the e2e.",
+    "Whether Nubank's Open Finance transactionId equals the e2e for Pix; the standard does not guarantee it and no live consent test was possible.",
+    "Whether Nubank automatically e-mails individual Pix receipts; only statement exports were confirmed.",
+    "Whether Nubank's Open Finance payments-pix 5.0.0 covers both PF and PJ; the directory does not split segments.",
+    "Whether Nubank PJ has a separate ISPB; only 18236120 appears in participants.json and the Open Finance directory.",
+    "Celcoin's Nubank coverage; no public institution list was found.",
+    "Maximum history depth of the Nubank app statement export; not documented.",
+    "Exact MIME type of the shared receipt (image/png, image/jpeg, PDF).",
+    "NuPay for Business Pix endpoints and whether they return an e2e; the Pix docs are commented out or return 403.",
+    "Receipt block order beyond the two samples used.",
+    "Klavi pricing and contract terms; no public price page was found.",
+    "Actual aggregator production onboarding time; not published.",
+    "Whether the PJ receipt entry/layout is identical to PF; no PJ-specific receipt document was found."
+  ]
+}

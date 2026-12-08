@@ -1,0 +1,71 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-duplicate-resend.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      {
+        "body": "edge-duplicate-resend.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E1823612020261207181200000000022",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      },
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E1823612020261207181200000000022",
+              "status": "duplicate"
+            }
+          ],
+          "created": 0,
+          "duplicate": 1,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E1823612020261207181200000000022",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T18:12:03Z",
+        "txid": null,
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "Same body twice: first created, second duplicate, exactly one row."
+}

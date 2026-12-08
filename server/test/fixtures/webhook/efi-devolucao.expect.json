@@ -1,0 +1,67 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-devolucao.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E090893562026120718120a1B2c3D4eF",
+              "status": "created"
+            },
+            {
+              "e2e_id": "D09089356202612071815r9Xk2LmQ7pZ",
+              "status": "created"
+            }
+          ],
+          "created": 2,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E090893562026120718120a1B2c3D4eF",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 11000,
+        "occurred_at": "2026-12-07T18:12:00.358Z",
+        "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      },
+      {
+        "e2e_id": "D09089356202612071815r9Xk2LmQ7pZ",
+        "direction": "out",
+        "kind": "refund",
+        "amount_cents": 11000,
+        "occurred_at": "2026-12-07T18:16:09Z",
+        "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+        "refund_of": "E090893562026120718120a1B2c3D4eF",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "`natureza` is an Efí extra on the devolucao; status DEVOLVIDO is settled, refund time = horario.liquidacao."
+}

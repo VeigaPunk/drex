@@ -1,0 +1,16 @@
+{
+  "info": [
+    {
+      "chave": "22222222-2222-4222-8222-222222222222",
+      "pagador": {
+        "nome": "CLIENTE FICTICIO X",
+        "cpf": "XXX123456XX",
+        "ispbOrigem": "12345678"
+      },
+      "valor": "0.10",
+      "status": "RECEBIMENTO_RECUSADO",
+      "motivo": "Transação não autorizada por política de segurança",
+      "recusadoEm": "2026-07-22T16:00:00.000Z"
+    }
+  ]
+}

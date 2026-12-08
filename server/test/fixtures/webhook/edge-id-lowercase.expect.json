@@ -1,0 +1,35 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-id-lowercase.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "e18236120202612071812s0a1b2c3d4e",
+              "status": "rejected",
+              "reason": "invalid_e2e_id"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "Trap: the id pattern is case-sensitive; lower-case prefix/agent must not be folded."
+}

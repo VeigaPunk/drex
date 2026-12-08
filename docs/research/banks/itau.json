@@ -1,0 +1,79 @@
+{
+  "bank": "Itaú Unibanco",
+  "slug": "itau",
+  "ispb": ["60701190"],
+  "segments": {"personal": true, "company": true},
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "callback envelope and /pix suffix are not defined in Itaú's published contract (callbacks: null); only the BCB standard applies",
+      "Itaú's pix object requires chave and infoPagador; BCB 2.10.0 requires only endToEndId, valor and horario",
+      "Itaú's devolucao requires only id, rtrId, valor and status; horario is optional (BCB requires horario)"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://devportal.itau.com.br/baas/catalog/home-product/p/pix/"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "no",
+    "who": "company",
+    "docs_url": "https://devportal.itau.com.br/nossas-apis/itau-ep9-gtw-sispag-ext"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "company",
+    "docs_url": "https://devportal.itau.com.br/nossas-apis/itau-ep9-api-conciliacao-v1-externo"
+  },
+  "receipt": {
+    "share_formats": ["pdf_text"],
+    "e2e_label": "ID da transação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Belvo", "Klavi", "Openi"]
+  },
+  "best_path": {
+    "personal": "No direct Pix API for individuals: ingest shared app/Internet Banking receipts (PDF text layer, label 'ID da transação') and/or pull account transactions via an Open Finance aggregator (Pluggy/Belvo/Klavi/Openi); Open Finance rows carry transactionId, not endToEndId, so the E2E must come from the receipt.",
+    "company": "Contracted Pix Recebimentos API: register webhook per DICT key (PUT /webhook/{chave}), receive POST {webhookUrl}/pix over mTLS, backfill with GET /pix; for outgoing Pix use the conciliação listing (codigo_controle_camara = E2E) or receipts."
+  },
+  "drex_work": [
+    "Add Itaú bank profile: ispb 60701190, segments personal+company, no separate ISPB for Itaucard/Itaú BBA; keep the contract E2E regex.",
+    "Implement OAuth2 client_credentials + mTLS with Itaú's dynamic certificate (POST https://sts.itau.com.br/api/oauth/token), sending Authorization Bearer, x-itau-apikey (client_id), x-itau-correlationID and x-itau-flowID; refresh token about every 5 minutes.",
+    "Webhook handler: expose POST {webhookUrl}/pix with mTLS, trust GlobalSign Root R46 + GlobalSign GCC R46 OV TLS CA 2025 and the company webhook certificate, parse {\"pix\":[...]}, map endToEndId->e2e_id, valor, horario, txid, chave, infoPagador, devolucoes[].rtrId.",
+    "Received-Pix poller: GET /pix with required inicio/fim, pagination (default 100 per page), short windows and a cursor; handle 204; map the same schema as the webhook.",
+    "Outgoing-Pix puller: GET /cash_management/v1/lancamentos_pix (or its 2026 replacement) with id_conta (ISPB+agencia+conta, 25 digits), tipo_operacao=debito and data_lancamento range; map detalhe_pagamento.codigo_controle_camara->e2e_id and favorecido/solicitante (numero_documento, nome, codigo_ispb, nome_instituicao_financeira) to counterparty; confirm the current contract before shipping.",
+    "Receipt parser: add/confirm the three Itaú layouts (App PF, Empresas, Sispag) with label 'ID da transação' (colon optional, value same line or next line), discard 'Autenticação' (40 hex), 'Controle' (15 digits) and 'Identificação no comprovante' (TxId); accept PDF text layer.",
+    "Open Finance fallback: ingest accounts 2.5.1 transactions-current as metadata only; never derive e2e_id from transactionId; use amount/date/counterparty to match receipts.",
+    "Certificate operations: renew the dynamic certificate 30 days before expiry (365-day validity), update the GlobalSign chain, and migrate hosts to secure.gateway.api.itau before 2026-09-15 (other hosts per the notice), keeping the old chain during transition.",
+    "Robustness: handle 403 AccessDeniedException from the gateway (certificate/scope), 429 and 204; propagate x-itau-correlationID in logs for support."
+  ],
+  "cost_notes": "No public API price; the portal says to contact the account's commercial team. A third-party ERP states the Pix tariff is charged only at settlement and varies by the plan contracted with Itaú (min R$ 0.01, max R$ 10,000,000.00 per transaction). Credentials are per API via a commercial protocol (IT-...); the temporary token lasts 7 days, the certificate 365 days (renewable 30 days before), certificate issuance needs Owner approval in Bankline and must happen within 72 hours after approval; third parties report API/scope activation within up to 2 business days. Implementation estimates published for indirect participants range from 8h to 160h per module.",
+  "confidence": "medium",
+  "unverified": [
+    "Real OAuth scopes: Itaú's published contract declares an empty scope map; no public list of pix.read/webhook.write per product.",
+    "Exact callback authentication beyond mTLS: the 'certificado webhook da sua empresa' is mentioned but no public page explains its issuance, CA, IP allowlist or header token.",
+    "Callback path suffix /pix: inferred from the BCB standard because Itaú's contract does not define callbacks.",
+    "Webhook retry/backoff: not documented by Itaú.",
+    "Maximum window and retention of GET /pix: not documented; the 90-day figure in the old manual is the refund window, not the query window.",
+    "Whether GET /cash_management/v1/lancamentos_pix still exists in 2026: the manual is from 2020 and hosted by a third party; Itaú moved conciliation to itau-ep9-api-conciliacao-v1-externo.",
+    "Fields of the 'API de Extrato Conta Corrente': no public contract; E2E, counterparty name/document/bank and history depth are unconfirmed (only a third-party report of 30 days per call).",
+    "MEI/microenterprise eligibility for the Pix API: not documented; release is commercial and CNPJ-based.",
+    "Price: no public table; only the third-party report of a settlement tariff per plan.",
+    "Whether Itaú emails Pix receipts: no official page found; answer is unknown, not 'no'.",
+    "App share format: the official help page does not name PDF/image/text; public PDFs show a text layer, but the app may also offer images.",
+    "Celcoin support: the institutions page was blocked by Cloudflare (429) and the brand list is dynamic.",
+    "Separation of Itaucard/Itaú BBA as Pix issuers: the Open Finance directory groups all brands under RegistrationId 60701190, but no BCB page lists Pix participation by brand.",
+    "New host pix-pj.api.itau.com: cited by ACBr for Bolecode; no public doc says it also serves received Pix; the host resolves but did not answer test calls.",
+    "Pix sandbox behaviour: anonymous calls return 403 AccessDeniedException; parity with production and test data were not validated."
+  ]
+}

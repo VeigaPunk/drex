@@ -1,0 +1,23 @@
+itaū
+10 out. 2025, 13:46:23, via SISPAG no app Itaú
+tipo de transferência
+PIX TRANSFERENCIA
+valor da transferência
+R$ 158.720,00
+de
+FULANO DE TAL
+agência 2187 - conta 42735-6
+CPF/CNPJ 85.170.926/3338-60
+para
+CICLANO DE TAL
+BANCO X S.A.
+CPF/CNPJ 46.290.715/3338-89
+chave krc@vcvnkol.xln
+ID da transação
+E60701190202510101646WB0UQ86CCRI
+controle
+333331501878539
+autenticação do comprovante
+YVW85X2VZ8X87ZY11WZ3Y2X8X927WY52Z027WX22
+Em caso de dúvidas, de posse do comprovante, contate
+seu gerente ou a Central no 73438960 ...

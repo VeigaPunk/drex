@@ -1,0 +1,46 @@
+29/09/2026
+
+Comprovante de Transação Pix
+
+Via Gerenciador CAIXA
+
+Detalhes do pagamento
+
+
+  ID da transação:     E00360305202609291330281870uv938
+
+  Situação:      EFETIVADA         Data e Hora:   29/09/2026 às 10:32:19
+
+  Valor Original:     R$ 218,09      Valor Atualizado:   R$ 218,09
+
+  Detalhes:      Monitor Brazil PC YKX84DV35Y Processo 3855359
+
+
+Origem
+
+
+  Nome:      FULANO DE TAL
+
+  CNPJ:      04.300.870/3338-15
+
+  Instituição:    CAIXA ECONOMICA FEDERAL
+
+
+Destino
+
+
+  Nome:      CICLANO DE TAL
+
+  CNPJ:      83.021.058/3338-48
+
+  Instituição:    MERCADO PAGO
+
+  Chave Pix:      83021058333848
+
+
+                                                   Código da operação:     25293869503
+
+                                                   Chave de segurança:     OV0ZJ9JDI27ZKIVN
+
+
+Caso tenha dúvidas ou não reconheça esta transação, entre em contato com o Alô CAIXA e informe o ID Transação presente neste comprovante.

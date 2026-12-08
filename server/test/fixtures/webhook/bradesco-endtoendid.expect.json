@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "bradesco-endtoendid.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E60746948202309131127a1b2c3d4e5f",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E60746948202309131127a1b2c3d4e5f",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 2000,
+        "occurred_at": "2023-09-13T11:27:37.293Z",
+        "txid": "A1B2C3D4E5ad486bb4052867b70d2fc0",
+        "refund_of": null,
+        "description": null,
+        "counterparty": {
+          "name": "Luís José",
+          "document": "11144477735",
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "A payload following the current field table must not be dropped. The current code reads only endToEndId."
+}

@@ -1,0 +1,34 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "c6-envelope-txid-only.json",
+        "suffix": "",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "status": "rejected",
+              "reason": "invalid_item"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "Trap: C6 only fires for Pix that have a txid, but txid is not an e2e id. An item without endToEndId must be refused (invalid_item); DREX must never mint an id from txid or from the 14-digit tax_id."
+}

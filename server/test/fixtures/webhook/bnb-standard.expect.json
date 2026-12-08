@@ -1,0 +1,71 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "bnb-standard.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E07237373202612071620bnb000001xx",
+              "status": "created"
+            },
+            {
+              "e2e_id": "D07237373202612071621bnbdev001xx",
+              "status": "created"
+            }
+          ],
+          "created": 2,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E07237373202612071620bnb000001xx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T16:20:11.003Z",
+        "txid": "BN202612071620abcdefghij1234",
+        "refund_of": null,
+        "description": "Pix recebido",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      },
+      {
+        "e2e_id": "D07237373202612071621bnbdev001xx",
+        "direction": "out",
+        "kind": "refund",
+        "amount_cents": 1000,
+        "occurred_at": "2026-12-07T16:21:05.221Z",
+        "txid": "BN202612071620abcdefghij1234",
+        "refund_of": "E07237373202612071620bnb000001xx",
+        "description": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Refund with liquidacao only: occurred_at takes liquidacao, not the absent solicitacao."
+}

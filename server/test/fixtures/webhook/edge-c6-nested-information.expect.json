@@ -1,0 +1,22 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-c6-nested-information.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 400,
+        "error": "invalid_request"
+      }
+    ],
+    "items": []
+  },
+  "notes": "C6 information is parsed once and is never recursively unwrapped."
+}

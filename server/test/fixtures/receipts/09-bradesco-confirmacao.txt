@@ -1,0 +1,21 @@
+Confirmação de Operação
+Transferir
+Data da operação: 23/09/2025 - 16h56
+N° de controle: 369.723.023.269.410.133
+Conta: Agência: 0394 | Conta: 3336725-2
+Empresa: FULANO COMERCIO LTDA
+Dados de quem
+recebeu
+Nome: CICLANO DE TAL
+CPF/CNPJ: 13.363.534/3337-89
+Instituição Destino: STONE IP S.A.
+Chave: krc@vcvnkol.xln
+Agência: 8
+Conta: 79561142-8
+Dados da Transferência
+Valor: R$ 7.000,00
+Descrição:
+Identificação: E60746948202509231956X0394qZZirl
+Documento: 3
+Debitado da: Conta poupanca
+Instituição Origem: BANCO BRADESCO S.A.

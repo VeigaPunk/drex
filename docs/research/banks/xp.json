@@ -1,0 +1,89 @@
+{
+  "bank": "Banco XP S.A. (XP, Rico, Clear)",
+  "slug": "xp",
+  "ispb": [
+    "33264668"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "unknown",
+    "who": "unknown",
+    "webhook": "unknown",
+    "webhook_auth": "unknown",
+    "received_list": "unknown",
+    "payload_deviations": [],
+    "sandbox": "unknown",
+    "docs_url": "unknown"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "both",
+    "docs_url": "https://developer.xpinc.com/open-finance"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "both",
+    "docs_url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17371726/API+-+Contas"
+  },
+  "receipt": {
+    "share_formats": [
+      "image"
+    ],
+    "e2e_label": "ID da transação",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Belvo",
+      "Klavi",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Open Finance via Pluggy XP Banking (602) or Belvo xp_br_retail; receipts are shared as JPEG, so OCR the receipt for the E2E; no confirmed API Pix.",
+    "company": "Open Finance via Pluggy XP Banking Empresas (702), Belvo xp_br_business, Klavi XP Empresas (2348) or Openi; same E2E/name gap; no confirmed API Pix."
+  },
+  "drex_work": [
+    "Add an XP Open Finance account connector: GET {server}/accounts and GET {server}/accounts/{accountId}/transactions plus transactions-current, where {server} is XP's .../open-banking/accounts/v2 base; map transactionId, type=PIX, creditDebitType, transactionAmount.amount, transactionDateTime, partieCnpjCpf, partieCompeCode and codeISPB.",
+    "Do not use transactionId as the E2E: the Open Finance Accounts API has no endToEndId; key rows by (accountId, transactionId) and fill e2e_id only from a receipt or manual input.",
+    "Add an XP/Rico/Clear receipt parser for JPEG images: the app shares Intent.ACTION_SEND image/* (JPEG), not a PDF with a text layer; run OCR and parse labels Comprovante de pagamento Pix, ID da transação, Valor, Data do Pix, Enviado para, Status do Pix.",
+    "Accept the XP E2E label ID da transação and OCR variants; validate the 32-character E2E shape and do not confuse it with transactionId/Identificador.",
+    "Map XP, Rico and Clear brands to Banco XP S.A. ISPB 33264668, keeping a separate brand field; confirm Clear's legal issuer before customer-facing claims.",
+    "Add aggregator connectors: Pluggy XP Banking (602) and XP Banking Empresas (702); Belvo xp_br_retail and xp_br_business; Klavi 348/1102/2348; Openi XP PJ/PF. Map their fields to the same canonical ingest item.",
+    "Document the XP Open Finance capability row as e2e=no, counterparty_name=no, counterparty_document=yes, counterparty_bank=yes, history=12 months API window, direction=yes; do not market it as full E2E coverage.",
+    "If XP confirms API Pix, add the BCB-standard connector: PUT /webhook/{chave}, GET /pix, GET /pix/{e2eid}, OAuth2 plus mTLS, standard pix[] envelope; use GET /pix polling as the source of truth.",
+    "Do not build on the Open Finance Payments API unless DREX becomes an ITP or partners with one: it is institutional, has no list endpoint and no webhook, and only reads one payment by paymentId.",
+    "Collect one real PF and one real PJ XP receipt/statement sample before shipping the parser; the PJ app header and field set may differ."
+  ],
+  "cost_notes": "XP Conta Digital: no opening/maintenance fee and free TED/transfers (XP help). XP Empresas: no maintenance fee, Pix/TED free and unlimited (product page). BCB tariff table for Banco XP lists maxima: TED R$0.00, extrato R$2.50 per operation, standardized packages R$36/36/59/82, card annuity up to R$18,000. API Pix/partner API pricing, minimum contract, approval time and SLA are not published; the developer portal advertises documentation and sandbox for partners. Aggregators are sales-led; Belvo's public Launch plan is R$1,500/month (repo aggregator research), Pluggy/Klavi/Openi prices not published.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether Banco XP offers BCB-standard API Pix at all (PJ, PF or MEI); no public docs, and the developer portal catalogue requires login and lists partner data APIs, not Pix.",
+    "XP API Pix webhook authentication (mTLS CA/profile, IP allowlist, header token, HMAC), retry policy, payload deviations, sandbox URL, GET /pix retention/window.",
+    "Whether XP Empresas Pay exposes a Pix receiving API rather than only acquiring/PSP features.",
+    "Which customer segments can use XP's Open Finance Payments-Pix API directly; the API is institutional/ITP-only, so sent_pix.who is recorded as both for the underlying PF/PJ accounts, not as a direct holder capability.",
+    "Clear's legal issuer: no Clear ISPB in the BCB Pix list and no Clear brand in the Open Finance directory; the Banco XP 33264668 mapping is inferred from shared Conta Digital/Pix help content.",
+    "Rico's exact legal issuer for the Conta Digital: the OF brand is Banco XP S.A. (Rico) and Klavi code is 1102, with no separate Pix ISPB.",
+    "The printed XP receipt label/order: ID da transação is an app string resource; the Pix receipt data is server-driven and no real XP receipt sample was observed.",
+    "Whether XP e-mails Pix receipts.",
+    "Whether the shared receipt is JPEG on iOS and internet banking; only the Android app code was observed.",
+    "Whether XP's Open Finance Accounts API always populates partieCnpjCpf and codeISPB for Pix; the spec makes them conditional/business-required.",
+    "Whether XP's Open Finance transactionId ever equals the Pix E2E; the spec says it is an institution id, not the E2E.",
+    "XP's Open Finance API rate limits/frequency class; no XP-published limits.",
+    "Partner API pricing, minimum contract, approval time and production SLA.",
+    "Celcoin's XP support: Celcoin queries the dynamic Open Finance brand directory; no static list was available without an API key.",
+    "XP app extrato history depth and whether it exposes the E2E in the transaction list.",
+    "The exact accounts base path on XP's mTLS host; the public portal lists the host for consents/payments and defers accounts to the Open Finance docs."
+  ]
+}

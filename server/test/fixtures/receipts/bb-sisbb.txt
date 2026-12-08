@@ -1,0 +1,52 @@
+SISBB - SISTEMA DE INFORMACOES BANCO DO BRASIL
+07/08/2026 -   AUTOATENDIMENTO      - 32.06.18
+3369633369                                3338
+              Comprovante Pix
+
+CLIENTE: KLHGL WV XLNYFHGREVRH VCVNKOL OGWZ
+AGENCIA: 3369-6 CONTA:         33.333-3
+================================================
+SOBRE A TRANSACAO
+------------------------------------------------
+ID:              E0000000020260804122178985650726
+CNPJ DO PAGADOR:                85.170.926/3338-29
+VALOR:                                  R$4.416,64
+TARIFA:                                    R$10,00
+DATA:                       04/08/2026 - 16:15:47
+------------------------------------------------
+PAGO PARA: Nzirzmz Zoevh Kvivriz
+CPF: ***.278.605-**
+CHAVE PIX: 44027860533
+INSTITUICAO: 93238843 ITAÚ UNIBANCO S.A.
+AGENCIA: 8517 - CONTA: 33333333333333385170
+TIPO DE CONTA: Conta Corrente
+------------------------------------------------
+ Esta transação pode ser tarifada em até 0,99%,
+ com valor máximo de R$10,00. O valor definitivo
+        poderá ser consultado no BBDPJ.
+------------------------------------------------
+Notificacao enviada em: 04/08/2026 - 16:15:49
+================================================
+DOCUMENTO: 363738
+AUTENTICACAO SISBB:         0.0F8.AA1.0F1.DFC.356
+================================================
+Central de Atendimento BB
+7337 3338
+Consultas, informacoes e servicos transacionais.
+
+SAC BB
+3633 254 3255
+Informacoes, reclamacoes, cancelamento de produ-
+tos e servicos.
+
+Ouvidoria
+3633 254 0926
+Reclamacoes    nao   solucionadas nos  canais
+habituais    agencia, SAC e Demais canais de
+atendimento.
+
+Atendimento a deficientes auditivos ou fala
+3633 254 3366
+Informacoes, reclamacoes, cancelamento de cartao
+e outros produtos e servicos de Ouvidoria.
+                                                        8 de 8

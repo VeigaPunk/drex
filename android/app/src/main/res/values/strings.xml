@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The product's working name lives here and nowhere else. -->
+    <string name="app_name" translatable="false">DREX</string>
+    <string name="share_target_label">@string/app_name</string>
+
+    <!-- Tabs -->
+    <string name="tab_history">History</string>
+    <string name="tab_accounts">Accounts</string>
+    <string name="tab_export">Export</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Common actions -->
+    <string name="action_apply">Apply</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_clear_filters">Clear filters</string>
+    <string name="action_close">Close</string>
+    <string name="action_close_search">Close search</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_connect_account">Connect account</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_copy_id">Copy id</string>
+    <string name="action_create_owner">Create owner</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_erase">Erase</string>
+    <string name="action_erase_owner">Erase owner and all data</string>
+    <string name="action_export_share">Export and share</string>
+    <string name="action_filter">Filters</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_more">More</string>
+    <string name="action_ok">OK</string>
+    <string name="action_purge">Erase this account\'s entries</string>
+    <string name="action_remove_filter">Remove filter</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_sign_in_again">Sign in again</string>
+    <string name="action_change_server">Change server</string>
+    <string name="action_revoke">Revoke</string>
+    <string name="action_rotate">Rotate</string>
+    <string name="action_rotate_token">Rotate ingest token</string>
+    <string name="action_search">Search</string>
+    <string name="action_share">Share</string>
+    <string name="action_share_text">Share as text</string>
+    <string name="action_show">Show</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="copied">Copied</string>
+
+    <!-- Markers -->
+    <string name="sample_badge">SAMPLE</string>
+    <string name="marker_ocr">read from image</string>
+
+    <!-- Errors -->
+    <string name="error_network">Could not reach the server. Check the address and your connection.</string>
+    <string name="error_unauthorized">The server did not accept this token. Sign in again.</string>
+    <string name="error_forbidden">This token is not allowed to do that.</string>
+    <string name="error_invalid_response">The server answered with something this app does not understand.</string>
+    <string name="error_generic">Something went wrong.</string>
+    <string name="document_invalid">Not a valid CPF or CNPJ</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_tagline">Your Pix history, as a log.</string>
+    <string name="onboarding_connect">Connect to a server</string>
+    <string name="onboarding_connect_body">You already run a server and have an owner token.</string>
+    <string name="onboarding_create">Create an owner</string>
+    <string name="onboarding_create_body">Start a new history on your server for a CPF or CNPJ.</string>
+    <string name="onboarding_sample">Explore sample data</string>
+    <string name="onboarding_sample_body">Look around with made-up entries kept on this phone.</string>
+    <string name="onboarding_server">Server address</string>
+    <string name="onboarding_server_help">HTTPS address of your server</string>
+    <string name="onboarding_server_help_debug">Debug build: http is allowed (emulator: 10.0.2.2)</string>
+    <string name="onboarding_server_invalid">Not a usable address</string>
+    <string name="onboarding_server_https_only">Use an https:// address</string>
+    <string name="onboarding_owner_token">Owner token</string>
+    <string name="onboarding_owner_token_help">Starts with drx_owner_. Stored encrypted on this phone.</string>
+    <string name="onboarding_owner_token_refused">The server does not accept this token: it is wrong or was revoked.</string>
+    <string name="onboarding_owner_token_wrong">This is not an owner token (drx_owner_…)</string>
+    <string name="onboarding_document">CPF or CNPJ</string>
+    <string name="onboarding_document_help">Every account you connect must belong to this document.</string>
+    <string name="onboarding_name">Name</string>
+    <string name="onboarding_admin_token">Server admin token (optional)</string>
+    <string name="onboarding_admin_token_help">Needed only when the server is set up to require it.</string>
+
+    <!-- History -->
+    <string name="search_hint">Name, document, key, note or id</string>
+    <string name="period_all_time">All time</string>
+    <string name="period_since">Since %1$s</string>
+    <string name="period_until">Until %1$s</string>
+    <string name="period_this_month">This month</string>
+    <string name="period_last_month">Last month</string>
+    <string name="period_last_30">Last 30 days</string>
+    <string name="period_this_year">This year</string>
+    <string name="summary_in">In</string>
+    <string name="summary_out">Out</string>
+    <string name="summary_net">Net</string>
+    <string name="empty_history">No Pix entries yet. Connect an account and send it some.</string>
+    <string name="empty_filtered">No entries match these filters.</string>
+    <string name="end_of_history">— start of history —</string>
+    <string name="counterparty_unknown">Unknown counterparty</string>
+    <plurals name="pix_count">
+        <item quantity="one">%1$d Pix</item>
+        <item quantity="other">%1$d Pix</item>
+    </plurals>
+    <plurals name="unconfirmed_banner">
+        <item quantity="one">%1$d movement seen without a receipt yet</item>
+        <item quantity="other">%1$d movements seen without a receipt yet</item>
+    </plurals>
+    <plurals name="unconfirmed_count">
+        <item quantity="one">%1$d unconfirmed</item>
+        <item quantity="other">%1$d unconfirmed</item>
+    </plurals>
+
+    <!-- Filters -->
+    <string name="filters_title">Filters</string>
+    <string name="filter_direction">Direction</string>
+    <string name="filter_kind">Kind</string>
+    <string name="filter_account">Account</string>
+    <string name="filter_all_accounts">All accounts</string>
+    <string name="filter_period">Period</string>
+    <string name="filter_from">From</string>
+    <string name="filter_to">To</string>
+    <string name="filter_amount">Amount</string>
+    <string name="filter_min">Minimum</string>
+    <string name="filter_max">Maximum</string>
+    <string name="filter_any">Any</string>
+    <string name="direction_in">In</string>
+    <string name="direction_out">Out</string>
+    <string name="kind_pix">Pix</string>
+    <string name="kind_refund">Refund</string>
+
+    <!-- Entry detail -->
+    <string name="hero_in">Received</string>
+    <string name="hero_out">Sent</string>
+    <string name="hero_refund_in">Refund received</string>
+    <string name="hero_refund_out">Refund sent</string>
+    <string name="hero_own_transfer">Between your own accounts</string>
+    <string name="detail_pix_id">Pix id (endToEndId)</string>
+    <string name="detail_refund_of">Refund of</string>
+    <string name="detail_open_original">Open the original Pix</string>
+    <string name="detail_fields">Fields</string>
+    <string name="detail_side_out">Sent from %1$s</string>
+    <string name="detail_side_in">Received at %1$s</string>
+    <string name="detail_raw">Original payload</string>
+    <string name="detail_ambiguous">More than one Pix id ends with these characters. Pick one:</string>
+    <string name="id_prefix">Prefix</string>
+    <string name="id_prefix_e">Pix</string>
+    <string name="id_prefix_d">Refund (return id)</string>
+    <string name="id_agent">Generated by</string>
+    <string name="id_agent_ispb_unknown">ISPB not in the participant list</string>
+    <string name="id_agent_initiator">Payment initiator (CNPJ root)</string>
+    <string name="id_timestamp">Created</string>
+    <string name="id_timestamp_invalid">Not a valid date</string>
+    <string name="id_sequence">Sequence</string>
+    <string name="field_account">Account</string>
+    <string name="field_branch_number">Branch / number</string>
+    <string name="field_direction">Direction</string>
+    <string name="field_kind">Kind</string>
+    <string name="field_amount">Amount</string>
+    <string name="field_amount_cents">%1$d centavos</string>
+    <string name="field_occurred_at">Date</string>
+    <string name="field_counterparty">Counterparty</string>
+    <string name="field_document">Document</string>
+    <string name="field_bank">Bank</string>
+    <string name="field_key">Pix key</string>
+    <string name="field_txid">txid</string>
+    <string name="field_description">Note</string>
+    <string name="field_refund_of">Refund of</string>
+    <string name="field_source">Source</string>
+    <string name="field_ingested_at">Recorded</string>
+
+    <!-- Unconfirmed -->
+    <string name="unconfirmed_title">Unconfirmed movements</string>
+    <string name="unconfirmed_open">Open</string>
+    <string name="unconfirmed_confirmed">Confirmed</string>
+    <string name="unconfirmed_intro">Open Finance reports these movements without their Pix id, so they are not part of your history or its totals yet. A receipt or webhook for the same Pix confirms them.</string>
+    <string name="unconfirmed_empty_open">Nothing waiting. Every movement has its Pix id.</string>
+    <string name="unconfirmed_empty_confirmed">No movement has been confirmed yet.</string>
+    <string name="unconfirmed_external_id">bank id %1$s</string>
+    <string name="unconfirmed_how">How to confirm</string>
+    <string name="unconfirmed_how_body">Open this Pix in your bank app, tap share receipt and choose this app. Once the receipt is saved, the movement is confirmed automatically when the account, direction, amount and day match. If the bank booked it on another day, use Link to an entry.</string>
+    <string name="unconfirmed_link">Link to an entry</string>
+    <string name="unconfirmed_confirmed_by">Confirmed %1$s by</string>
+    <string name="link_title">Link to an entry</string>
+    <string name="link_body">History entries of the same account, direction and amount, closest in time first.</string>
+    <string name="link_none">No history entry of this account has the same direction and amount. Share the receipt of this Pix first.</string>
+
+    <!-- Accounts -->
+    <string name="accounts_empty">No accounts yet. Connect the first one to start your history.</string>
+    <string name="accounts_disconnected">Disconnected</string>
+    <string name="account_last_ingest">Last data %1$s</string>
+    <string name="account_never_ingested">No data received yet</string>
+    <string name="account_disconnected_at">Disconnected %1$s; history kept</string>
+    <string name="bank_unknown">Unknown bank (ISPB %1$s)</string>
+    <string name="rotate_title">Rotate the ingest token?</string>
+    <string name="rotate_body">The current token and webhook URL of %1$s stop working right away. Anything that feeds this account needs the new ones.</string>
+    <string name="disconnect_title">Disconnect %1$s?</string>
+    <string name="disconnect_body">Its ingest token stops working. Choose what happens to the entries already recorded.</string>
+    <string name="disconnect_keep">Disconnect (keep history)</string>
+    <string name="disconnect_purge">Disconnect and erase this account\'s entries</string>
+    <string name="purge_title">Erase %1$s?</string>
+    <string name="purge_body">This erases the account with its %1$s and %2$s from the server. It cannot be undone.</string>
+
+    <!-- Connect account -->
+    <string name="connect_title">Connect an account</string>
+    <string name="connect_bank">Bank</string>
+    <string name="connect_pick_bank">Choose the bank</string>
+    <string name="bank_search_hint">Name or ISPB</string>
+    <string name="connect_account_details">Account</string>
+    <string name="connect_branch">Branch</string>
+    <string name="connect_number">Number</string>
+    <string name="connect_label">Label</string>
+    <string name="connect_label_hint">e.g. Personal, Business, Savings</string>
+    <string name="connect_holder">Account holder CPF/CNPJ</string>
+    <string name="connect_holder_help">Must be the owner\'s own document (same CNPJ root for a company)</string>
+    <string name="connect_connector">How will it be fed?</string>
+    <string name="connect_connector_help">This only sets the instructions shown next. Every way of sending data works for every account.</string>
+    <string name="connector_api">Canonical JSON push</string>
+    <string name="connector_api_body">A script or integration you control sends each Pix as JSON, with this account\'s ingest token. Best if you already pull data from your bank in code.</string>
+    <string name="connector_bcb">Banco Central API Pix webhook</string>
+    <string name="connector_bcb_body">If this account receives Pix through a provider\'s API Pix (charges, QR codes), register the webhook URL with that provider. Every Pix received, and its refunds, arrives by itself. Your server must sit behind a reverse proxy that handles mTLS.</string>
+    <string name="connector_of">Open Finance</string>
+    <string name="connector_of_body">Send the transactions response of the Open Finance Accounts API from an aggregator or a consented app. It reports movements without their Pix id: they wait as unconfirmed until you share the receipt of each one, which completes them.</string>
+    <string name="connector_receipt">Receipts</string>
+    <string name="connector_receipt_body">Share the receipt (comprovante) of each Pix from your bank app to this app, as text, PDF or screenshot. This phone reads it and sends only its text to your server. Nothing runs in the background.</string>
+
+    <!-- One-time secrets -->
+    <string name="reveal_rotated_title">New token for %1$s</string>
+    <string name="reveal_ingest_title">%1$s is connected</string>
+    <string name="reveal_owner_title">Owner created</string>
+    <string name="reveal_agent_title">Agent token created</string>
+    <string name="reveal_once_warning">This token is shown only now. Copy it to where it will be used; the server keeps only a hash. If it is lost, rotate or revoke it and create another.</string>
+    <string name="reveal_owner_warning">This phone keeps the owner token encrypted. Copy it somewhere safe too: it is the only key to this history and it is shown only now.</string>
+    <string name="reveal_ingest_token">Ingest token</string>
+    <string name="reveal_webhook_url">Webhook URL</string>
+    <string name="reveal_webhook_help">The URL itself is the secret: anyone holding it can add entries to this account.</string>
+    <string name="reveal_how_to_feed">Feeding it: %1$s</string>
+    <string name="reveal_feed_bcb">In your provider\'s API Pix settings, register the webhook URL above for the Pix key of this account. Your reverse proxy terminates mTLS and forwards to the server.</string>
+    <string name="reveal_feed_receipt">Nothing to set up. In your bank app, open a Pix, tap share receipt and pick this app; choose this account the first time.</string>
+    <string name="reveal_owner_token">Owner token</string>
+    <string name="reveal_server">Server</string>
+    <string name="reveal_done">Done</string>
+
+    <!-- Export and agent -->
+    <string name="export_tab_file">File</string>
+    <string name="export_tab_agent">Agent access</string>
+    <string name="export_format">Format</string>
+    <string name="format_jsonl">One entry per line, each standing alone. Best for agents and scripts.</string>
+    <string name="format_csv">Flat columns for spreadsheets.</string>
+    <string name="format_json">Owner, accounts and entries in one document.</string>
+    <string name="format_sqlite">A standalone database file to query with sqlite3.</string>
+    <string name="export_include_raw">Include original payloads</string>
+    <string name="export_include_raw_help">Receipt text and source messages, as received</string>
+    <string name="export_filters">Filters</string>
+    <string name="export_whole_history">The whole history</string>
+    <string name="export_one_account">one account</string>
+    <string name="agent_title">Connect an agent</string>
+    <string name="agent_body">Create a read-only token for an AI agent or a script. It can read every entry and export, and nothing else.</string>
+    <string name="agent_label">Label</string>
+    <string name="agent_label_default">my agent</string>
+    <string name="agent_create">Create read-only token</string>
+    <string name="agent_block">Connection</string>
+    <string name="agent_prompt">Prompt to paste</string>
+    <string name="agent_prompt_text">You have read-only access to my Pix history through an HTTP API at %1$s.\nSend the header \"Authorization: Bearer %2$s\" with every request.\nStart with GET %1$s/v1/agent: it describes the data, the filters and the export formats.\nAmounts are integer centavos (BRL) with a separate direction; times are UTC; date filters are civil days in America/Sao_Paulo.\nUse GET /v1/summary for totals, GET /v1/pix or GET /v1/log to browse, and GET /v1/export?format=jsonl for everything at once.\nThe token cannot change anything. Do not try to move money or contact my bank.</string>
+    <string name="tokens_title">Tokens</string>
+    <string name="tokens_empty">No read-only tokens. Agents you connect are listed here.</string>
+    <string name="token_created">created %1$s</string>
+    <string name="token_last_used">last used %1$s</string>
+    <string name="token_never_used">never used</string>
+    <string name="revoke_title">Revoke %1$s?</string>
+    <string name="revoke_body">Anything using this token loses access right away.</string>
+
+    <!-- Settings -->
+    <string name="settings_server">Server</string>
+    <string name="settings_mode">Mode</string>
+    <string name="settings_mode_sample">Sample data on this phone</string>
+    <string name="settings_address">Address</string>
+    <string name="settings_token">Owner token</string>
+    <string name="settings_token_stored">Stored encrypted (Android Keystore)</string>
+    <string name="settings_owner">Owner</string>
+    <string name="settings_owner_name">Name</string>
+    <string name="settings_cpf">CPF</string>
+    <string name="settings_cnpj">CNPJ</string>
+    <string name="settings_owner_since">Since</string>
+    <string name="settings_owner_id">Id</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_fonts">Typefaces</string>
+    <string name="settings_fonts_value">IBM Plex Sans and Plex Mono, SIL Open Font License 1.1</string>
+    <string name="about_notice">This app is independent software that keeps a record of the Pix transactions you choose to add. It is not Banco Central do Brasil\'s Drex or the digital real, and it has no affiliation with Banco Central do Brasil. It is not a bank, a payment institution, a Pix participant or an Open Finance participant, it cannot move money, and it is not affiliated with any bank. The records shown are copies you supplied and do not replace your bank\'s receipt or statement.</string>
+    <string name="about_never_asks">It never asks for a bank password and never reads notifications, SMS or other apps\' screens.</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_body">The owner token is removed from this phone. The history stays on the server.</string>
+    <string name="sign_out_sample_body">The sample data is discarded.</string>
+    <string name="erase_title">Erase the owner?</string>
+    <string name="erase_body">This deletes the owner, every account, every token and every entry from the server. It cannot be undone.</string>
+    <string name="erase_type">Type the owner\'s document (%1$s) to confirm.</string>
+
+    <!-- Share target -->
+    <string name="share_title">Add receipt</string>
+    <string name="share_review_title">Check before saving</string>
+    <string name="share_done_title">Saved</string>
+    <string name="share_reading">Reading what was shared…</string>
+    <string name="share_checking">Reading the receipt…</string>
+    <string name="share_saving">Saving…</string>
+    <string name="share_not_signed_in">Connect this app to a server or open the sample data first, then share the receipt again.</string>
+    <string name="share_open_app">Open the app</string>
+    <string name="share_nothing">Nothing readable was shared. Share a receipt as text, PDF or image.</string>
+    <string name="share_read_failed">The shared file could not be read.</string>
+    <string name="share_too_large">The shared file is too large to be a receipt.</string>
+    <string name="share_received">Shared</string>
+    <string name="share_image">Image</string>
+    <string name="share_image_ocr_note">The text is read on this phone; the image is not uploaded.</string>
+    <string name="share_account">Into which account?</string>
+    <string name="share_no_accounts">No connected account. Connect one in the app first.</string>
+    <string name="share_direction">Direction</string>
+    <string name="share_direction_auto">From receipt</string>
+    <string name="share_review_note">Nothing is saved until you check what was read on the next screen.</string>
+    <string name="share_read_action">Read receipt</string>
+    <string name="share_save_action">Save to history</string>
+    <string name="share_open_history">Open history</string>
+    <string name="share_pdf_note">The text is read on this phone; the file is not uploaded.</string>
+    <string name="share_pdf_locked">This PDF is password-protected. Share an unprotected copy, or a screenshot of the receipt.</string>
+    <string name="share_pdf_unreadable">This file could not be opened as a PDF.</string>
+    <string name="share_not_one_receipt">This file does not look like a single receipt: a receipt has at most 5 pages and 64 KB of text.</string>
+    <string name="share_direction_unknown_title">Did you send or receive this Pix?</string>
+    <string name="share_direction_unknown_body">The receipt does not show which side is you. Choose, and it is checked again.</string>
+    <string name="share_direction_choose_out">Out · I paid</string>
+    <string name="share_direction_choose_in">In · I received</string>
+    <string name="share_direction_chosen">Direction chosen by you, not read from the receipt.</string>
+    <string name="share_unreadable">Could not read this receipt</string>
+    <string name="share_no_text">No text was found in the image.</string>
+    <string name="share_unreadable_image">The image could not be opened.</string>
+    <string name="share_ocr_warning">The id was read from an image. Compare it with the receipt before saving: one misread character makes it a different Pix.</string>
+    <string name="share_repaired_warning">The server corrected a character that looked misread in the id. Check the highlighted id against the receipt.</string>
+    <string name="share_confirms">Saving this also confirms a movement Open Finance reported without its Pix id.</string>
+    <string name="share_confirmed_done">This receipt confirmed a movement Open Finance had reported without its Pix id.</string>
+    <string name="share_source_image">Shared image</string>
+    <string name="status_will_create">New entry</string>
+    <string name="status_will_merge">Already recorded; adds missing details</string>
+    <string name="status_created">Added to history</string>
+    <string name="status_merged">Missing details added</string>
+    <string name="status_duplicate">Already in history; nothing to add</string>
+    <string name="status_unconfirmed">Kept as unconfirmed</string>
+    <string name="status_rejected">Not saved: %1$s</string>
+    <string name="reason_invalid_e2e_id">the Pix id is not valid</string>
+    <string name="reason_invalid_amount">the amount is not valid</string>
+    <string name="reason_invalid_timestamp">the date is not valid</string>
+    <string name="reason_conflict">this id is already recorded with another amount or direction</string>
+    <string name="reason_holder_mismatch">the account holder on the receipt is not the owner</string>
+    <string name="error_internal">The server hit an internal error. Try again later; if it keeps happening, check the server log.</string>
+    <string name="error_admin_token_required">This server requires its admin token to create an owner. Enter it under Server admin token.</string>
+    <string name="error_payload_too_large">Too large for the server: a receipt can have at most 64 KB of text.</string>
+    <string name="reason_invalid_item">the item is malformed</string>
+    <string name="linked_title">Also seen through Open Finance</string>
+    <string name="linked_bank_id">Bank id</string>
+    <string name="action_unlink">Unlink</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_remove_entry">Remove this entry</string>
+    <string name="action_remove_side">Remove the entry in %1$s</string>
+    <string name="remove_title">Remove this entry?</string>
+    <string name="remove_body">Use this only for an entry a faulty source wrote. The entry is taken out of the history; it is not changed, and this cannot be undone. The same Pix can be added again afterwards, for example by sharing its receipt.</string>
+    <string name="bank_manual">Use ISPB %1$s (not in the list)</string>
+</resources>

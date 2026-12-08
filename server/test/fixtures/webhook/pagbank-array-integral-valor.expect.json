@@ -1,0 +1,35 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "pagbank-array-integral-valor.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E08561701202612071422aB3cD4eF5gH",
+              "status": "rejected",
+              "reason": "invalid_amount"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "Integral `valor` with a valid timestamp isolates the scale question. Evidence for reais: the list endpoint and the forum use dot decimals, and the BCB 2.1.0 shape PagBank mirrors is a reais string. Evidence for cents: the callback example's \"1200\"/\"1500\" look like cent integers and PagBank's Orders API uses cents. Neither reading is safe for an integral string, so the correct outcome is a refusal (ambiguous scale), not a 100x guess."
+}

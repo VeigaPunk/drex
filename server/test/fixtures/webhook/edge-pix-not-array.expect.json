@@ -1,0 +1,22 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-pix-not-array.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 400,
+        "error": "invalid_request"
+      }
+    ],
+    "items": []
+  },
+  "notes": "Trap: `pix` must be an array."
+}

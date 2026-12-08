@@ -1,0 +1,98 @@
+{
+  "bank": "Efí (Efí Bank)",
+  "slug": "efi",
+  "ispb": [
+    "09089356"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "both",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "callback items carry an extra gnExtras object: pagador{nome,cpf|cnpj,codigoBanco,contaBanco}, split{id,revisao}, tarifa",
+      "devolucoes[] items carry an extra natureza field (e.g. MED_FRAUDE)",
+      "a security-refused receipt uses a different envelope {\"info\":[{chave,pagador{nome,cpf,ispbOrigem},valor,status:\"RECEBIMENTO_RECUSADO\",motivo,recusadoEm}]} with no endToEndId",
+      "sent-Pix callbacks reuse pix[] with extra tipo, status and gnExtras{idEnvio,favorecido,erro}",
+      "the registered URL receives a /pix suffix (BCB standard); Efí adds ?ignorar= to suppress it",
+      "static-QR Pix without a txid is not notified",
+      "the registration test notification goes to the base URL before /pix is appended"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://dev.efipay.com.br/docs/api-pix/credenciais"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "both",
+    "docs_url": "https://dev.efipay.com.br/docs/api-pix/envio-pagamento-pix"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "yes",
+    "carries_counterparty": "yes",
+    "who": "both",
+    "docs_url": "https://dev.efipay.com.br/docs/api-pix/endpoints-exclusivos-efi"
+  },
+  "receipt": {
+    "share_formats": [
+      "pdf_text",
+      "image"
+    ],
+    "e2e_label": "ID PIX",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": [
+      "Pluggy"
+    ]
+  },
+  "best_path": {
+    "personal": "Efí Pro account + API application (pix.read, webhook.write, gn.reports.read, optional gn.receipts.read) with the mTLS webhook and GET /v2/pix backfill; fallback is the web/app Extrato export (PDF/PNG/JSON/XLS/CSV) plus Comprovantes share; no Open Finance Accounts path.",
+    "company": "Efí Empresas + API application (pix.read, gn.pix.send.read, gn.reports.read/write, gn.receipts.read, webhook.write; pix.send only if originating) with webhook + GET /v2/pix + GET /v2/gn/pix/enviados + daily reconciliation CSV; CNAB 240 only for non-Pix reconciliation."
+  },
+  "drex_work": [
+    "Accept POST {ingest}/pix (or register with ?ignorar=), return 200 to the registration test, and dedupe on (e2e_id, account_id); expect up to 9 attempts and a 60 s timeout.",
+    "Map received pix[]: endToEndId→e2e_id, valor→amount_cents, horario→occurred_at, txid, infoPagador→description; read gnExtras.pagador into counterparty (name, document, ispb from codigoBanco, bank_name from participants.json) and keep gnExtras in raw.",
+    "Map sent-Pix callbacks: create an out entry only for status REALIZADO; take gnExtras.favorecido (name/cpf/contaBanco), keep gnExtras.idEnvio and gnExtras.erro in raw; ignore NAO_REALIZADO for history.",
+    "Create refund entries keyed by rtrId (D…) with refund_of = the original E… id, amount/time from devolucoes[] or PDE/PDR rows; only status DEVOLVIDO is settled. Direction: PDE (devolução enviada)=out, PDR (devolução recebida)=in; in a callback, a refund on a received Pix is out and on a sent Pix is in. An EPE (estorno de Pix enviado) has the original E… and no D… id, so log it or add a separate reversal event.",
+    "Handle the {\"info\":[…RECEBIMENTO_RECUSADO…]} envelope as a non-Pix audit event (no e2e, no history, no unconfirmed row unless DREX adds an event type).",
+    "Backfill and poll GET /v2/pix with mandatory inicio/fim and paginacao.*; use it as the backstop for static QR without txid and for missed webhooks.",
+    "Poll GET /v2/gn/pix/enviados with mandatory inicio/fim and lookups by e2eId/idEnvio; verify pagination and array shape against a real account.",
+    "Pull the daily reconciliation CSV: POST /v2/gn/relatorios/extrato-conciliacao per dataMovimento, poll GET /v2/gn/relatorios/:id, parse CA/PR/PEC/PEB/PDE/PDR/EPE/TPR/TPE/ETPR/ETPE/SPDE/T, split on ';' before base64-decoding Info Pagador and Info Adicionais.",
+    "Optionally pull CNAB 240 via API Extratos (extratos.api.efipay.com.br, /v1/oauth/token, gn.cnab-statement.*) for non-Pix rows; it defines no e2e field, so do not use it as the Pix id source.",
+    "Proxy mTLS: trust Efi Pay Root CA (SHA-256 E4:3A:AD:AA:EB:98:AE:4B:0A:E6:38:24:06:AC:B9:7D:52:74:9C:75:FC:20:BB:64:7F:E4:94:76:E0:35:80:6D), accept the webhook.efipay.com.br client cert although it is CA:TRUE pathlen:0 with no EKU, and verify issuer+CN+fingerprint; if x-skip-mtls-checking:true is used, enforce 34.193.116.226 and the ?hmac= URL secret.",
+    "Fetch receipts with GET /v2/gn/pix/comprovantes (exactly one of e2eId, idEnvio, rtrId, txid; scope gn.receipts.read), archive the binary, and add the ID PIX label to the receipt parser; do not confuse Autenticação with the e2e.",
+    "Do not build an Efí Open Finance Accounts connector: the official directory has no accounts/consents family; Pluggy covers Efí PJ only through customer-created API credentials."
+  ],
+  "cost_notes": "Receiving Pix via API/key/webhook: 1.19%; sending Pix: free; account and app/web statements: free; CNAB 240 statement: tariffed (price in the account); Pix Automático: R$3.50 per settled Pix; 30 free app Pix/month do not cover receipts by a key registered in the API/webhook. No minimum contract or manual approval published; API app + P12 are self-service; 500 requests/s per PUT/POST.",
+  "confidence": "medium",
+  "unverified": [
+    "GET /v2/pix maximum window and retention",
+    "GET /v2/gn/pix/enviados pagination, array shape and history depth",
+    "reconciliation report retention and lower date bound",
+    "whether the CNAB/API Extratos statement is available to PF; the Pix reconciliation report is covered by the community statement that Pix APIs are available to Efí Pro",
+    "receipt binary MIME type and PDF text layer; official sample is PNG, a third-party simulator says PDF",
+    "automatic e-mail of Pix receipts (none documented; only manual share and CNAB envia_email)",
+    "x-skip-mtls-checking:true in production (docs do not restrict; community frames it as homologation)",
+    "retry count wording: 9 attempts total vs 9 new attempts",
+    "RECEBIMENTO_RECUSADO callback path (assumed same {webhookUrl}/pix)",
+    "PR record Nome semantics: payer vs account holder",
+    "effective API send limits for Efí Pro/Efí Empresas (published R$0.30/R$1.00 look like a docs error)",
+    "whether any other PF variant can create API applications; the community distinguishes only Efí para você (no API) and Efí Pro (API)",
+    "Belvo, Klavi, Celcoin and other aggregators: no public Efí listing found; Klavi/Celcoin data products are Open Finance-based and Belvo's public page is generic; authenticated institution APIs not queried",
+    "whether GET /v2/pix returns pagador.contaBanco.codigoBanco without exibirCodigoBanco=true",
+    "whether gnExtras.pagador is always present or depends on the payer PSP",
+    "certificate-chain acceptance in non-OpenSSL stacks (CA:TRUE client cert, no EKU)",
+    "whether the Pix reconciliation report (POST /v2/gn/relatorios/extrato-conciliacao) is tariffed; no price is published (CNAB is explicitly tariffed)"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E60746948202410021006bradesco3xx",
+      "txid": "B2C3D4E5F6ad486bb4052867b70d2fc2",
+      "valor": "100.00",
+      "horario": "2024-10-02T10:06:00.000Z",
+      "pagador": {
+        "cpf": "11144477735",
+        "nome": "Luís José"
+      },
+      "devolucoes": [
+        {
+          "id": "DEV123456",
+          "rtrId": "D60746948202410021007bradesco4xx",
+          "valor": "100.00",
+          "horario": {
+            "solicitacao": "2024-10-02T10:07:00.000Z",
+            "liquidacao": "2024-10-02T10:07:30.000Z"
+          },
+          "status": "DEVOLVIDO",
+          "motivo": "Devolução solicitada pelo recebedor"
+        }
+      ]
+    }
+  ]
+}

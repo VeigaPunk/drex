@@ -1,0 +1,89 @@
+{
+  "bank": "Banco do Nordeste do Brasil S.A.",
+  "slug": "bnb",
+  "ispb": [
+    "07237373"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [],
+    "sandbox": "unknown",
+    "docs_url": "https://portal.dev.bnb.gov.br/product/api-pix-cobranca"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "no",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "https://portal.dev.bnb.gov.br/product/api-pix-cobranca"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "unknown"
+  },
+  "receipt": {
+    "share_formats": [
+      "image"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Belvo",
+      "Klavi",
+      "Openi",
+      "Tecnospeed"
+    ]
+  },
+  "best_path": {
+    "personal": "Receipts (BNB app shares the Pix receipt as a PNG image, so OCR) plus Open Finance via a personal-eligible aggregator: Pluggy Meu Pluggy is the only self-service free personal option found (BNB-specific availability not separately documented); Belvo excludes personal use; Klavi/Tecnospeed/Openi personal eligibility is unverified. There is no personal API Pix or statement API.",
+    "company": "API Pix receiving only: register the per-key webhook and run a GET /pix poller with the company e-CNPJ and BNB homologation for inflows/refunds; receipts for outflows and counterparty data; Open Finance for statements. There is no sent-Pix API."
+  },
+  "drex_work": [
+    "Build a BNB API Pix puller: OAuth2 client_credentials over mTLS with the account e-CNPJ; GET /pix?inicio=&fim= with paginacao.itensPorPagina <=1000; map endToEndId->e2e_id, valor->amount_cents, horario->occurred_at, txid, infoPagador->description, direction=in; POST /v1/ingest/pix; dedupe by e2e_id.",
+    "Register the BNB webhook per Pix key with PUT /webhook/{chave} body {\"webhookUrl\":\"<DREX_PUBLIC_URL>/v1/hooks/<ingest_token>\"} and scope webhook.write; expose /v1/hooks/<ingest_token>/pix; terminate mTLS at the proxy and verify BNB's client certificate (CA/chain to be obtained from suporteapipix@bnb.gov.br).",
+    "Accept the standard {\"pix\":[...]} callback envelope unchanged; no BNB-specific extra or renamed fields are documented. Keep unknown fields in raw. Do not add an e2eId/e2edId alias unless a real BNB sample shows one.",
+    "Map devolucoes[] elements with status DEVOLVIDO to separate out/refund items keyed by rtrId, with refund_of=endToEndId and occurred_at from horario.liquidacao else horario.solicitacao; skip EM_PROCESSAMENTO and NAO_REALIZADO.",
+    "Add BNB receipt images to the OCR corpus: the app shares the Pix receipt as image/png via compartilharComprovantePix (saved as Comprovante<timestamp>.<ext> in ComprovantesPixBNB/Downloads); capture a real sample and add its endToEndId label once identified.",
+    "Map Open Finance rows from the chosen aggregator (Pluggy paymentData, Openi payer/receiver, Belvo document+COMPE, Klavi COMPE only in V1.1, Tecnospeed OF statement) into unconfirmed entries; never treat transactionId/providerId/internal_identification as an E2E; link rows to the webhook/poller/receipt E2E.",
+    "Use overlapping GET /pix windows and handle 403 AcessoNegado; BNB maximum window and retention are unknown. Respect the 100 calls/hour default plan: one paged backfill plus incremental windows, not per-account parallel polling.",
+    "Do not build a BNB sent-Pix or transfer API path; outgoing Pix comes from receipts and Open Finance unconfirmed rows. BNB's Open Finance payments-pix 5.0.0 is only for regulated payment initiators with consent.",
+    "Hold the company client_id/client_secret, e-CNPJ private key and certificate outside DREX in the puller; plan certificate rotation and re-homologation. The BNB developer portal returned 503 on 2026-12-07, so request docs and sandbox details by e-mail.",
+    "If DREX ever creates charges, use BNB's non-standard /CobPayLoad/{pixUrlAccessToken} and /CobPayLoad/cobv/{pixUrlAccessToken} paths instead of the BCB /{token} form; this does not affect inbound history.",
+    "Add BNB to the connector coverage matrix and parser fixtures; capture one real receipt PNG and one real webhook pix body; note the email-only access, e-CNPJ requirement and portal outage in the connector docs."
+  ],
+  "cost_notes": "API Pix price is not published; access requires a BNB company account, e-CNPJ public key (.cer), prior homologation and e-mail to suporteapipix@bnb.gov.br; no public sandbox was found. Portal Default Plan is 100 calls/hour with no higher tier visible. Published PJ tariffs: send Pix 0.99% (min R$1.00, max R$10.00); QR Code Pix receipt 0.99% (max R$140.00) appears in Tabela IX (export wording) and Tabela XIV, though the 2026 Tabela X no longer lists a QR receipt line; Pix Saque and Pix Troco R$2.00 each; PJ statement via internet R$3.50. PF tariff tables have no regular-Pix line; Tabela III lists PIX Saque/Troco R$2.00 from the 9th monthly transaction, and the FAQ grants 8 free per month and says PJ can be charged from the first transaction. Open Finance is free to the customer; the aggregator's fee is separate. Production lead time is not published.",
+  "confidence": "medium",
+  "unverified": [
+    "BNB's exact OAuth token URL, granted scopes and whether webhook.write/pix.read are enabled by default; whether credentials are issued in internet banking (the page's Shipay paragraph says so) or only by the homologation team.",
+    "BNB's production and homologation base URLs; whether a sandbox exists and how test credentials are issued.",
+    "BNB's webhook client-certificate CA/chain, whether it uses the API Pix certificate or a separate one, and whether any IP allowlist, header token or HMAC is enforced.",
+    "BNB's webhook retry/backoff/timeout behaviour and delivery SLA.",
+    "GET /pix maximum window and BNB's retention period for received Pix, plus live re-confirmation that the portal still lists GET /pix (the endpoint list is from indexed content).",
+    "Whether BNB's live callback schema has BNB-specific extra or renamed fields; only the standard shape is documented.",
+    "Whether BNB's API Pix is available to MEI and whether a personal account can obtain any API Pix credential.",
+    "Any BNB sent-Pix API or webhook not listed on the developer portal; none was found.",
+    "Any BNB statement API not listed on the developer portal; none was found, and BNB-specific Open Finance Accounts field fill is unpublished.",
+    "The BNB receipt endToEndId label and full layout; no official sample was found. The internet-banking receipt format (PDF/text vs the app's image) is also unverified.",
+    "Whether BNB e-mails receipts.",
+    "The API Pix contract price, minimum volume and production lead time.",
+    "Klavi/Celcoin BNB-specific field fill; both list BNB or resolve the directory dynamically, but neither publishes a BNB field table.",
+    "The current PJ QR receipt price: Tabela IX (2021) and Tabela XIV (2022) say 0.99%/max R$140, but the 2026 Tabela X no longer lists a QR receipt line."
+  ]
+}

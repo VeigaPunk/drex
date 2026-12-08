@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "santander-pixrecebidos-payer.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E90400888202612071015santanderxx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E90400888202612071015santanderxx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 7700,
+        "occurred_at": "2026-12-07T10:15:09.123Z",
+        "txid": "SAN202612071015abcdefghij12345",
+        "refund_of": null,
+        "description": "Pix recebido",
+        "counterparty": {
+          "name": "LUISA DE SOUZA",
+          "document": "52998224725",
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "pixrecebidos is the only official Santander surface that carries payer name/document. A receiver forwarding such a row must not lose it; the payer maps like Bradesco's."
+}

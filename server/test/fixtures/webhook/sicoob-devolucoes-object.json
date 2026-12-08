@@ -1,0 +1,19 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E02038232202612071100sicoob01xxx",
+      "txid": "SC202612071100abcdefghij1234",
+      "valor": "18.90",
+      "horario": "2026-12-07T11:00:02.114Z",
+      "devolucoes": {
+        "id": "123ABC",
+        "rtrId": "D12345678202009091221abcdf098765",
+        "valor": "10.00",
+        "horario": {
+          "solicitacao": "2020-09-09T20:15:00.358Z"
+        },
+        "status": "EM_PROCESSAMENTO"
+      }
+    }
+  ]
+}

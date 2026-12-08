@@ -1,0 +1,16 @@
+Comprovante de devolução Pix
+Valor: R$ 25,00
+Data da transação: 07/12/2026 15:12:03
+
+Pagador
+Nome: FULANO DE TAL
+CPF: ***.709.264-**
+Instituição: NU PAGAMENTOS - IP
+
+Recebedor
+Nome: MARIA DA SILVA
+CPF: 054.465.572-50
+Instituição: ITAÚ UNIBANCO S.A.
+
+ID da devolução: D18236120202612071812i8y5x1w7v0u
+ID da transação original: E18236120202612071812h3z8y5x1w7v

@@ -1,0 +1,16 @@
+Comprovante
+12 Jun 2021 - 18:40:00
+42,00
+Meio de pagamento: Pix
+Destino
+  Nome: XRXOZML WV GZO
+  CPF: **709.264**
+  Banco: CloudWalk instituição de pagamento
+  Chave Pix: 33333333333333333333333333333333
+Origem
+  Nome: UFOZML WV GZO
+  CPF: *709.264**
+  Banco: CloudWalk instituição de pagamento
+
+ID da transação
+EEID E1818954720220629100833637269594

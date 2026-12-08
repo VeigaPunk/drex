@@ -1,0 +1,85 @@
+{
+  "bank": "Neon Pagamentos S.A. IP",
+  "slug": "neon",
+  "ispb": [
+    "20855875"
+  ],
+  "segments": {
+    "personal": true,
+    "company": false
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [],
+    "sandbox": "no",
+    "docs_url": "unknown"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "unknown",
+    "can_list_history": "unknown",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "unknown"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "unknown"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "none - bare 32-char E... line directly below 'Comprovante de transação' (no label)",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Klavi"
+    ]
+  },
+  "best_path": {
+    "personal": "App receipt ('Comprovante de transação') for the endToEndId, plus Open Finance via Pluggy or Klavi (personal context) for bulk transactions; OF rows carry only transactionId, so they become unconfirmed entries and are confirmed by receipts. No API.",
+    "company": "None. Neon has no PJ account since 2021, and the official migration page sets August 2026 as the mandatory discontinuation date for the MEI Fácil PJ account/card (now past); a MEI CNPJ is linked to a PF account, so a CNPJ owner cannot attach it. Use another institution for company accounts."
+  },
+  "drex_work": [
+    "Add a Neon receipt parser that accepts the bare 32-char E... line directly under 'Comprovante de transação' (no label) and validates the E2E prefix/timestamp.",
+    "Support the second Neon layout ('Pix enviado'/'Pix recebido') with 'Quem pagou'/'Quem recebeu' blocks: Nome, CPF/CNPJ, Instituição; infer direction from the title; leave counterparty null on the bare-E2E card.",
+    "Parse Neon local times: 'Pago em dd/mm/yyyy às HH:MM' and 'Ocorreu em dd de <mês> de yyyy às HH:MM' in America/Sao_Paulo, converting to UTC.",
+    "Add de-identified fixtures for both receipt layouts, including a received-Pix variant once sampled.",
+    "Add a Neon Open Finance connector via Pluggy or Klavi (personal only): map transactionId to external_id, amount, date, description and counterparty; ingest as unconfirmed; confirm with receipts.",
+    "Optionally parse the app's 'Extrato_Periodo.pdf' export after obtaining a real sample; use it only for reconciliation unless each row carries the E2E.",
+    "Enforce holder_document=CPF for Neon accounts and reject CNPJ owners with holder_mismatch; document that MEI CNPJ is not a company account.",
+    "Do not build API Pix, webhook, GET /pix poller or statement API clients for Neon: no public surface exists.",
+    "Update receipt-layouts.md, bank-apis-digital.md, CONNECTORS.md section 8 and aggregators.md with the Neon findings (future work; this lane is read-only).",
+    "Add UI copy: 'Neon: no API; use the app receipt or Open Finance (personal). CNPJ/MEI owners cannot attach a Neon account.'"
+  ],
+  "cost_notes": "Account, Pix, TED and statement export are R$ 0.00 on the published tariff pages (https://site.neon.com.br/tarifas, https://site.neon.com.br/tarifas-mei). No API means no API contract, credential, sandbox or per-call fee. Open Finance consent is free; aggregator pricing is separate. MEI PJ account/card discontinued August 2026; migration is free.",
+  "confidence": "medium",
+  "unverified": [
+    "No public API Pix/developer portal is an observation, not a Neon statement; a private/partner-only API cannot be excluded.",
+    "Receipt share file format (PDF text layer vs image vs plain text) not confirmed; only the in-app screen and the 'Compartilhar' button were observed.",
+    "Whether Neon automatically e-mails receipts; the help center documents only in-app access (an older statement screen has 'enviar por email' for the statement).",
+    "Whether the statement PDF 'Extrato_Periodo.pdf' carries the endToEndId and counterparty in a text layer; no readable sample was obtained.",
+    "Received-Pix receipt layout not sampled; do not infer direction from the E2E prefix.",
+    "Full statement history depth: 3/6 months in the 2024 export UI; a 2022 secondary article claims up to 'ultimos anos'; no official maximum found.",
+    "Celcoin and Openi coverage of Neon not confirmed (no static Celcoin list; Openi connectors require an API key).",
+    "Other aggregators (Lina, Iniciador, Quanto) not checked in this lane.",
+    "Klavi's exact Neon products (accounts/transactions/credit cards/investments) not enumerated; only the PF/NATURAL institution listing confirmed.",
+    "Refund/devolucao receipts and any rtrId layout not sampled; no API/webhook available to observe them.",
+    "PJ history before 2021 / MEI Facil history: closed accounts; no API and no receipt path for historical data after the August 2026 migration (the old statement history is not transferred, per Neon's migration page).",
+    "OF history depth for Neon not confirmed; 12 months is the Open Finance regulatory minimum, not a Neon-specific retention statement.",
+    "The 'sample_published' yes refers to a public third-party tutorial video, not an official Neon-published sample.",
+    "All remaining 'unknown' values in neon.json (api_pix.who, api_pix.webhook_auth, api_pix.docs_url, sent_pix.carries_e2e, sent_pix.can_list_history, sent_pix.who, sent_pix.docs_url, statement_api.carries_e2e, statement_api.carries_counterparty, statement_api.who, statement_api.docs_url, receipt.emails_receipt, receipt.share_formats) are unknown because no public API or receipt-file sample was available; see sections 2-5."
+  ]
+}

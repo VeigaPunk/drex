@@ -1,0 +1,4187 @@
+[
+  {
+    "ispb": "00000000",
+    "name": "BCO DO BRASIL S.A.",
+    "short_name": "Banco do Brasil"
+  },
+  {
+    "ispb": "00000208",
+    "name": "BRB - BCO DE BRASILIA S.A.",
+    "short_name": "BRB"
+  },
+  {
+    "ispb": "00068987",
+    "name": "CC ARACREDI LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "00075847",
+    "name": "CC UNICRED CENTRO-SUL LTDA - UNICRED CENTRO-SUL",
+    "short_name": null
+  },
+  {
+    "ispb": "00106180",
+    "name": "CCC DOS EST DE MT, MS E MUN DE CACOAL/RO",
+    "short_name": null
+  },
+  {
+    "ispb": "00204963",
+    "name": "CCR SEARA",
+    "short_name": null
+  },
+  {
+    "ispb": "00259231",
+    "name": "CCLA SICOOB UNIMAIS METROPOLITANA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "00309024",
+    "name": "CCC ESTADO MG - CECREMGE",
+    "short_name": null
+  },
+  {
+    "ispb": "00315557",
+    "name": "UNICRED DO BRASIL",
+    "short_name": null
+  },
+  {
+    "ispb": "00360305",
+    "name": "CAIXA ECONOMICA FEDERAL",
+    "short_name": "Caixa"
+  },
+  {
+    "ispb": "00394460",
+    "name": "STN",
+    "short_name": null
+  },
+  {
+    "ispb": "00416968",
+    "name": "BANCO INTER",
+    "short_name": "Inter"
+  },
+  {
+    "ispb": "00429890",
+    "name": "CC CREDIAGRO",
+    "short_name": null
+  },
+  {
+    "ispb": "00512839",
+    "name": "CC SERV. MUN SANTO ANDRÉ SP - CECRESA",
+    "short_name": null
+  },
+  {
+    "ispb": "00517645",
+    "name": "BCO RIBEIRAO PRETO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "00556603",
+    "name": "BANCO BARI S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "00655522",
+    "name": "APE POUPEX",
+    "short_name": null
+  },
+  {
+    "ispb": "00694389",
+    "name": "CCLA SICOOB CREDICARU SC/RS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "00694877",
+    "name": "COOP SICOOB EXECUTIVO LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "00707903",
+    "name": "CC VALE DO CANOAS",
+    "short_name": null
+  },
+  {
+    "ispb": "00714671",
+    "name": "EWALLY IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "00795423",
+    "name": "BANCO SEMEAR",
+    "short_name": null
+  },
+  {
+    "ispb": "00803287",
+    "name": "CC CREDIVAZ LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "00804046",
+    "name": "COOP CREDICAPI LTDA - SICOOB CREDICAPI",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "00815319",
+    "name": "SICOOB SUL-SERRANO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "00869687",
+    "name": "CCLA BOA ESPERANÇA",
+    "short_name": null
+  },
+  {
+    "ispb": "00952415",
+    "name": "SICOOB CREDFAZ",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "00966246",
+    "name": "CC CREDICERIPA",
+    "short_name": null
+  },
+  {
+    "ispb": "00968602",
+    "name": "COOP SICOOB COOPERCRED LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "00971300",
+    "name": "COOP CRESOL PIONEIRA",
+    "short_name": null
+  },
+  {
+    "ispb": "00997185",
+    "name": "BCO B3 S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "01009908",
+    "name": "CCLA PARA DE MINAS",
+    "short_name": null
+  },
+  {
+    "ispb": "01027058",
+    "name": "CIELO IP S.A.",
+    "short_name": "Cielo"
+  },
+  {
+    "ispb": "01039011",
+    "name": "CC UNICRED DESBRAVADORA LTDA - UNICRED DESBRAVADORA",
+    "short_name": null
+  },
+  {
+    "ispb": "01060307",
+    "name": "CCLA UNIÃO DOS VALES DO PIRANGA E MATIPÓ LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "01062439",
+    "name": "CECM DOS FUNCIONARIOS DA COMIGO",
+    "short_name": null
+  },
+  {
+    "ispb": "01073966",
+    "name": "CCR DE ABELARDO LUZ",
+    "short_name": null
+  },
+  {
+    "ispb": "01152097",
+    "name": "CC CREDIMATA",
+    "short_name": null
+  },
+  {
+    "ispb": "01155801",
+    "name": "COOP CRESOL CENTRO SERRA",
+    "short_name": null
+  },
+  {
+    "ispb": "01181521",
+    "name": "BANCO COOPERATIVO SICREDI",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "01187961",
+    "name": "CC DISTRITO FEDERAL E ENTORNO",
+    "short_name": null
+  },
+  {
+    "ispb": "01205736",
+    "name": "COOP DE CRÉDITO SICOOB COSTA DO DESCOBRIMENTO LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "01259518",
+    "name": "COOP SICOOB UNIMAIS CLP",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "01286361",
+    "name": "UNIPRIME PIONEIRA CC",
+    "short_name": null
+  },
+  {
+    "ispb": "01330387",
+    "name": "COOPERATIVA DE CRÉDITO POPULAR DO BRASIL",
+    "short_name": null
+  },
+  {
+    "ispb": "01374196",
+    "name": "CC SÃO FRANCISCO DE SALES LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "01389651",
+    "name": "CCLA DO PLANALTO CATARINENSE",
+    "short_name": null
+  },
+  {
+    "ispb": "01522368",
+    "name": "BCO BNP PARIBAS BRASIL S A",
+    "short_name": null
+  },
+  {
+    "ispb": "01526924",
+    "name": "UNICRED HORIZONTES",
+    "short_name": null
+  },
+  {
+    "ispb": "01559914",
+    "name": "CCLA LESTE E NORDESTE MINEIRO",
+    "short_name": null
+  },
+  {
+    "ispb": "01572667",
+    "name": "COOP UNIPRIME SUL",
+    "short_name": null
+  },
+  {
+    "ispb": "01604998",
+    "name": "CCLA SUL MINAS-SICOOB CREDIVAS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "01608685",
+    "name": "COOP DO ESTADO DO ACRE LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "01609345",
+    "name": "CC CREDICAMPINA",
+    "short_name": null
+  },
+  {
+    "ispb": "01635462",
+    "name": "UNICRED PREMIUM CAPITAL",
+    "short_name": null
+  },
+  {
+    "ispb": "01637949",
+    "name": "CCLA VALE DO PARANAPANEMA",
+    "short_name": null
+  },
+  {
+    "ispb": "01644264",
+    "name": "CCLA SICOOB CREDIMEPI",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "01648418",
+    "name": "NSTECH IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "01658426",
+    "name": "COOP COOPERFORTE LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "01667352",
+    "name": "CCLA SICOOB CREDMISSÃO LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "01667766",
+    "name": "CCLA CREDINOVA LTDA. - SICOOB CREDINOVA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "01692448",
+    "name": "CCLA DO PLANALTO SERRANO",
+    "short_name": null
+  },
+  {
+    "ispb": "01699652",
+    "name": "CCLA REGIÃO GUAXUPÉ",
+    "short_name": null
+  },
+  {
+    "ispb": "01705236",
+    "name": "UNICRED PROSPERAR",
+    "short_name": null
+  },
+  {
+    "ispb": "01709266",
+    "name": "CCM PROF SAUDE E LIVRE ADMISSÃO TEOFILO OTONI LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "01722480",
+    "name": "QUERO-QUERO VERDECARD IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "01727929",
+    "name": "CC UNICRED EVOLUÇÃO LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "01736516",
+    "name": "CCLA REG. CTR. E OESTE MINEIRO",
+    "short_name": null
+  },
+  {
+    "ispb": "01739375",
+    "name": "CCLA LAGOA DA PRATA",
+    "short_name": null
+  },
+  {
+    "ispb": "01760242",
+    "name": "CCLA DE BH E CIDADES POLO DE MG",
+    "short_name": null
+  },
+  {
+    "ispb": "01848322",
+    "name": "UNIPRIME DO IGUAÇU - CC POUP INV",
+    "short_name": null
+  },
+  {
+    "ispb": "01852137",
+    "name": "BCO BRASILEIRO DE CRÉDITO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "01858774",
+    "name": "BCO BV S.A.",
+    "short_name": "BV"
+  },
+  {
+    "ispb": "01864151",
+    "name": "CECM SERV E EMPREG PUBL MUN BH BETIM BRUMAD CONTAG IBI NL RN",
+    "short_name": null
+  },
+  {
+    "ispb": "02000895",
+    "name": "CECM SERV POD JUD TCE ORG PUBL MUN EST FED RJ",
+    "short_name": null
+  },
+  {
+    "ispb": "02015588",
+    "name": "COOP SICOOB CREDIP",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02031139",
+    "name": "CCLA MONTES CLAROS",
+    "short_name": null
+  },
+  {
+    "ispb": "02038232",
+    "name": "BANCO SICOOB S.A.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02057584",
+    "name": "CC SICOOB SERTÃO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02090126",
+    "name": "CCLA SICOOB VALCREDI SUL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02144899",
+    "name": "CCLA DA REGIÃO CENTRAL DE RONDÔNIA",
+    "short_name": null
+  },
+  {
+    "ispb": "02173447",
+    "name": "CCLA CENTRO NORDESTE MINEIRO",
+    "short_name": null
+  },
+  {
+    "ispb": "02179673",
+    "name": "COOPERATIVA DE CRÉDITO LIVRE ADMISSÃO SICOOB OURICRED",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02197569",
+    "name": "CCLA CREDSAOPAULO",
+    "short_name": null
+  },
+  {
+    "ispb": "02217068",
+    "name": "CC CONTADORES, ADMINISTRADORES, ECONOMISTAS E CORRET SEGUROS",
+    "short_name": null
+  },
+  {
+    "ispb": "02232383",
+    "name": "CCLA CIRCUITO CAMPOS VERTENTES",
+    "short_name": null
+  },
+  {
+    "ispb": "02254376",
+    "name": "CCLA SICOOB COOPCREDI",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02275781",
+    "name": "CCM SERV FEDERAIS NA PARAÍBA - SICOOB COOPERCRET",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02282165",
+    "name": "CC SICOOB CREDICONQUISTA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02282709",
+    "name": "COOP CENTRO NORTE BRASILEIRO",
+    "short_name": null
+  },
+  {
+    "ispb": "02309070",
+    "name": "CCLA CREDISIS JICRED",
+    "short_name": null
+  },
+  {
+    "ispb": "02318507",
+    "name": "BCO KEB HANA DO BRASIL S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "02335109",
+    "name": "CCLA ZONA DA MATA LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "02338666",
+    "name": "CCLA CREDIEMBRAPA",
+    "short_name": null
+  },
+  {
+    "ispb": "02347114",
+    "name": "GREENCRED CC",
+    "short_name": null
+  },
+  {
+    "ispb": "02382755",
+    "name": "SICOOB POTIGUAR",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02398976",
+    "name": "SISPRIME DO BRASIL - COOP",
+    "short_name": null
+  },
+  {
+    "ispb": "02405189",
+    "name": "COOP ÚNILOS",
+    "short_name": null
+  },
+  {
+    "ispb": "02446089",
+    "name": "COOP CRESOL UNIAO",
+    "short_name": null
+  },
+  {
+    "ispb": "02447120",
+    "name": "CC SICOOB EXTREMO SUL LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02448310",
+    "name": "COOP CRESOL PROGRESSO",
+    "short_name": null
+  },
+  {
+    "ispb": "02448839",
+    "name": "SICOOB CREDIUNIÃO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02466552",
+    "name": "CC SICOOB VALE SUL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02480577",
+    "name": "CCLA E DOS ADV",
+    "short_name": null
+  },
+  {
+    "ispb": "02493000",
+    "name": "SICOOB LESTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02528151",
+    "name": "CC SICOOB CREDCOOP",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02587492",
+    "name": "CCLA URUBICI",
+    "short_name": null
+  },
+  {
+    "ispb": "02641969",
+    "name": "CCLAA NOVA TRENTO",
+    "short_name": null
+  },
+  {
+    "ispb": "02663426",
+    "name": "COOP CRESOL NOROESTE",
+    "short_name": null
+  },
+  {
+    "ispb": "02682287",
+    "name": "PAN FINAN",
+    "short_name": null
+  },
+  {
+    "ispb": "02766672",
+    "name": "COOP CRESOL EXCELÊNCIA",
+    "short_name": null
+  },
+  {
+    "ispb": "02794761",
+    "name": "SICOOB UFVCREDI",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02833202",
+    "name": "UNICRED SUDOESTE DA BAHIA",
+    "short_name": null
+  },
+  {
+    "ispb": "02843443",
+    "name": "COOP SICREDI NORTE SC",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "02844024",
+    "name": "COOP CRESOL EVOLUÇAO",
+    "short_name": null
+  },
+  {
+    "ispb": "02876918",
+    "name": "CC SICOOB NORTE SUL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02883398",
+    "name": "CC VALE ITAJAÍ E ITAPOCÚ",
+    "short_name": null
+  },
+  {
+    "ispb": "02904125",
+    "name": "COOP CRESOL JACUTINGA",
+    "short_name": null
+  },
+  {
+    "ispb": "02910987",
+    "name": "COOP CRESOL CENTRO SUL",
+    "short_name": null
+  },
+  {
+    "ispb": "02923389",
+    "name": "COOP SICREDI SERIGY SE/BA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "02924977",
+    "name": "COOP SICREDI MEDICRED",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "02931668",
+    "name": "SICOOB FLUMINENSE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "02934201",
+    "name": "COOP CRESOL LIDERANCA",
+    "short_name": null
+  },
+  {
+    "ispb": "02935307",
+    "name": "CC SICOOB CREDSEGURO LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03000142",
+    "name": "COOP SICREDI POL RS/SC",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03015152",
+    "name": "COOP CRESOL PROSPERAR",
+    "short_name": null
+  },
+  {
+    "ispb": "03033469",
+    "name": "CC DO PLANALTO SUL",
+    "short_name": null
+  },
+  {
+    "ispb": "03042597",
+    "name": "COOP SICREDI CAMPO GRANDE MS/GO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03046391",
+    "name": "UNIPRIME COOPCENTRAL LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "03047549",
+    "name": "CC CAP UNICIDADES",
+    "short_name": null
+  },
+  {
+    "ispb": "03065046",
+    "name": "COOP SICREDI NOROESTE SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03102185",
+    "name": "CCLA CENTRO NORDESTE - SICOOB CENTRO NORDESTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03130170",
+    "name": "BRASIL CARD IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "03212823",
+    "name": "COOP SICREDI TRADIÇÃO RS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03222753",
+    "name": "CREDISIS CREDIARI COOP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "03269540",
+    "name": "CC SERV MIL POL CIVIL SEC ED",
+    "short_name": null
+  },
+  {
+    "ispb": "03311443",
+    "name": "MEUTUDO SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "03320525",
+    "name": "COOP ARACOOP LTDA. - SICOOB ARACOOP",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03358914",
+    "name": "SICOOB CREDIROCHAS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03412878",
+    "name": "CC CREDIRAMA",
+    "short_name": null
+  },
+  {
+    "ispb": "03419786",
+    "name": "CC NOSSA SENHORA DO DESTERRO",
+    "short_name": null
+  },
+  {
+    "ispb": "03427097",
+    "name": "CCLA DO SUL CATARINENSE",
+    "short_name": null
+  },
+  {
+    "ispb": "03428338",
+    "name": "COOP SICOOB CREDUNI",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03459850",
+    "name": "CC SICOOB METROPOLITANO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03485130",
+    "name": "COOP CRESOL ENCOSTAS DA SERRA GERAL",
+    "short_name": null
+  },
+  {
+    "ispb": "03502131",
+    "name": "CCC DO NORTE DO BRASIL",
+    "short_name": null
+  },
+  {
+    "ispb": "03519240",
+    "name": "CC PODER JUD E MP MG",
+    "short_name": null
+  },
+  {
+    "ispb": "03535065",
+    "name": "CC SICOOB CREDMETAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03566655",
+    "name": "COOP SICREDI CELEIRO OESTE",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03603683",
+    "name": "COOP SICOOB COOPERPLAN CREDSEF",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03612679",
+    "name": "CCM SERV PUBLICOS - CREDI SP",
+    "short_name": null
+  },
+  {
+    "ispb": "03612764",
+    "name": "COOP FRONTEIRAS",
+    "short_name": null
+  },
+  {
+    "ispb": "03620772",
+    "name": "CCM DO CEARÁ - SICOOB CEARÁ",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03632872",
+    "name": "SICOOB CREDISUL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03645752",
+    "name": "CC CREDISG",
+    "short_name": null
+  },
+  {
+    "ispb": "03662047",
+    "name": "COOP SICREDI MP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03674133",
+    "name": "CECM EMP INST SF SÃO PAULO CAM",
+    "short_name": null
+  },
+  {
+    "ispb": "03732359",
+    "name": "CCLA DE PERNAMBUCO - SICOOB PERNAMBUCO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03750034",
+    "name": "COOP SICREDI AJURIS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03793242",
+    "name": "COOP SICREDI SUL SC",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "03816413",
+    "name": "PAGUEVELOZ IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "03817702",
+    "name": "VOLUS IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "03844699",
+    "name": "CECM DOS TRAB.PORT. DA G.VITOR",
+    "short_name": null
+  },
+  {
+    "ispb": "03862898",
+    "name": "CCLA EMPREG DOS CORREIOS - SICOOB COOPERCORREIOS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "03881423",
+    "name": "SOCINAL S.A. CFI",
+    "short_name": null
+  },
+  {
+    "ispb": "03941182",
+    "name": "CCLA CIRCUITO DAS ÁGUAS",
+    "short_name": null
+  },
+  {
+    "ispb": "03965737",
+    "name": "COOP CRESOL VANGUARDA",
+    "short_name": null
+  },
+  {
+    "ispb": "03973814",
+    "name": "SERVICOOP",
+    "short_name": null
+  },
+  {
+    "ispb": "03985375",
+    "name": "CREDISIS SUDOESTE/RO",
+    "short_name": null
+  },
+  {
+    "ispb": "04013172",
+    "name": "CC SICOOB 3 COLINAS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04079285",
+    "name": "CCLA DE ITAJUBÁ - SICOOB SUDESTE MAIS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04120633",
+    "name": "SICOOB EMPRESAS RJ",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04174720",
+    "name": "CC SICOOB COOPEMAR",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04181542",
+    "name": "CCLA DE PITANGUI E REGIAO LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "04237413",
+    "name": "COOP SICREDI NATIVA PE/BA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "04243780",
+    "name": "CENTRAL SICOOB UNI DE CC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04247370",
+    "name": "CC DE EMPRESÁRIOS",
+    "short_name": null
+  },
+  {
+    "ispb": "04261151",
+    "name": "COOP CRESOL TRANSFORMAÇÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "04306351",
+    "name": "INDEPENDÊNCIA CC",
+    "short_name": null
+  },
+  {
+    "ispb": "04307598",
+    "name": "FIDUCIA SCMEPP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "04321309",
+    "name": "CC SICOOB INOVA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04350225",
+    "name": "COOP CRESOL TRADICAO",
+    "short_name": null
+  },
+  {
+    "ispb": "04355489",
+    "name": "CC UNICRED COOMARCA",
+    "short_name": null
+  },
+  {
+    "ispb": "04388688",
+    "name": "CC SICOOB ENGECRED",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04414354",
+    "name": "CCM DO ABC - COOPER 7",
+    "short_name": null
+  },
+  {
+    "ispb": "04445917",
+    "name": "UNICRED COALIZÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "04463602",
+    "name": "COOP SICREDI CEN OEST PAULISTA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "04484490",
+    "name": "COOP SICREDI ALTA NOROESTE SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "04490531",
+    "name": "COOP CRESOL GOIAS",
+    "short_name": null
+  },
+  {
+    "ispb": "04525997",
+    "name": "COOP SICREDI EDUCAÇÃO RS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "04529074",
+    "name": "COOP SICOOB CREDICAPITAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04572960",
+    "name": "CECM MILITARES ESTADUAIS DE SC",
+    "short_name": null
+  },
+  {
+    "ispb": "04608925",
+    "name": "CREDJUST - CCM INTEGRANTES DA",
+    "short_name": null
+  },
+  {
+    "ispb": "04632856",
+    "name": "CREDISIS - CENTRAL DE COOPERATIVAS DE CRÉDITO",
+    "short_name": null
+  },
+  {
+    "ispb": "04649337",
+    "name": "COOP SICOOB BRMIL LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04663561",
+    "name": "COOP INVEST INT SOL VALE DAS ÁGUAS PR/MG",
+    "short_name": null
+  },
+  {
+    "ispb": "04715685",
+    "name": "CCM DESP TRÂNS SC E RS",
+    "short_name": null
+  },
+  {
+    "ispb": "04751713",
+    "name": "CC INV DE RONDÔNIA - SICOOB CREDJURD",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04814563",
+    "name": "BCO AFINZ S.A. - BM",
+    "short_name": null
+  },
+  {
+    "ispb": "04831810",
+    "name": "COOP CRESERV CREDISIS",
+    "short_name": null
+  },
+  {
+    "ispb": "04833655",
+    "name": "CECM SICOOB METALCRED",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04838403",
+    "name": "AVIV INSTITUICAO DE PAGAMENTO",
+    "short_name": null
+  },
+  {
+    "ispb": "04849745",
+    "name": "HBI SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "04853988",
+    "name": "COOP SICREDI BANDEIRANTES",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "04876393",
+    "name": "COOP SICOOB CONFIANÇA MAIS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "04886317",
+    "name": "COOP SICREDI CREDJURIS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "04902979",
+    "name": "BCO DA AMAZONIA S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "04913711",
+    "name": "BCO DO EST. DO PA S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "04962772",
+    "name": "FISERV DO BRASIL IP",
+    "short_name": null
+  },
+  {
+    "ispb": "04985665",
+    "name": "CREDISIS OESTE - CCI DO OESTE",
+    "short_name": null
+  },
+  {
+    "ispb": "05036532",
+    "name": "CCC UNICOOB-SICOOB CENTR UNIC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05070112",
+    "name": "COOP CRESOL INOVAÇAO",
+    "short_name": null
+  },
+  {
+    "ispb": "05097757",
+    "name": "CC SERV FIN CTBA E REG",
+    "short_name": null
+  },
+  {
+    "ispb": "05158093",
+    "name": "CCLA REG LESTE BACIA RIO DOCE",
+    "short_name": null
+  },
+  {
+    "ispb": "05203605",
+    "name": "SICOOB AMAZÔNIA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05220243",
+    "name": "COOP CRESOL ORIGENS",
+    "short_name": null
+  },
+  {
+    "ispb": "05222094",
+    "name": "COOP SICOOB CERRADO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05231945",
+    "name": "COOP CRESOL UNIAO DOS VALES",
+    "short_name": null
+  },
+  {
+    "ispb": "05241145",
+    "name": "COOP CRESOL CAMINHOS",
+    "short_name": null
+  },
+  {
+    "ispb": "05241619",
+    "name": "COOP SICOOB PRIMAVERA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05247312",
+    "name": "COOP SICOOB BURITIS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05269976",
+    "name": "COOP CRESOL MAIS",
+    "short_name": null
+  },
+  {
+    "ispb": "05276770",
+    "name": "COOP CRESOL FRONTEIRAS PR/SC/SP/ES",
+    "short_name": null
+  },
+  {
+    "ispb": "05277312",
+    "name": "COOP CRESOL HORIZONTE",
+    "short_name": null
+  },
+  {
+    "ispb": "05351887",
+    "name": "ZEMA CFI S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "05392810",
+    "name": "COOP DA REGIÃO MERIDIONAL DO BRASIL - SICOOB MERIDIONAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05410056",
+    "name": "COOP CRESOL LITORAL",
+    "short_name": null
+  },
+  {
+    "ispb": "05425526",
+    "name": "COOP CRESOL DESENVOLVIMENTO",
+    "short_name": null
+  },
+  {
+    "ispb": "05439425",
+    "name": "CREDISIS CAPITALCREDI - CCLA DO ACRE LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "05463212",
+    "name": "COOPCENTRAL AILOS",
+    "short_name": null
+  },
+  {
+    "ispb": "05463934",
+    "name": "CC CREDLIDER",
+    "short_name": null
+  },
+  {
+    "ispb": "05477038",
+    "name": "CC NO PIAUÍ - SICOOB PIAUÍ",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05494591",
+    "name": "COOP CRESOL NASCENTE",
+    "short_name": null
+  },
+  {
+    "ispb": "05545390",
+    "name": "COOP SICREDI LENÇÓIS MA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "05582619",
+    "name": "CC SICOOB OURO VERDE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05597773",
+    "name": "CC INVESTIMENTO LIVRE ADMISSÃO DO OESTE DE RONDÔNIA",
+    "short_name": null
+  },
+  {
+    "ispb": "05667301",
+    "name": "CECM COOPERSERV",
+    "short_name": null
+  },
+  {
+    "ispb": "05684234",
+    "name": "PLANNER SOCIEDADE DE CRÉDITO DIRETO",
+    "short_name": null
+  },
+  {
+    "ispb": "05856736",
+    "name": "SICOOB EMPRESARIAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "05861932",
+    "name": "CCM DA ADVOCACIA",
+    "short_name": null
+  },
+  {
+    "ispb": "05863726",
+    "name": "COOP CRESOL PLANALTO SERRA SUL",
+    "short_name": null
+  },
+  {
+    "ispb": "05888589",
+    "name": "COOP SUL",
+    "short_name": null
+  },
+  {
+    "ispb": "05938780",
+    "name": "COOPER CARD IP",
+    "short_name": null
+  },
+  {
+    "ispb": "05979692",
+    "name": "CREDCREA",
+    "short_name": null
+  },
+  {
+    "ispb": "05983995",
+    "name": "COOP CRESOL COOPERAR",
+    "short_name": null
+  },
+  {
+    "ispb": "06031727",
+    "name": "COOP CRESOL ESSENCIA",
+    "short_name": null
+  },
+  {
+    "ispb": "06078926",
+    "name": "COOP SICREDI CREDENOREG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "06126780",
+    "name": "COOP CRESOL GRANDES LAGOS PR/SP",
+    "short_name": null
+  },
+  {
+    "ispb": "06139650",
+    "name": "COOP CRESOL RIO GRANDE DO SUL",
+    "short_name": null
+  },
+  {
+    "ispb": "06174009",
+    "name": "CC SICOOB ALIANÇA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "06255692",
+    "name": "NDD",
+    "short_name": null
+  },
+  {
+    "ispb": "06324872",
+    "name": "CC CREDINOSSO",
+    "short_name": null
+  },
+  {
+    "ispb": "06332931",
+    "name": "COOP SICREDI CERRADO GO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "06910457",
+    "name": "CCLA SANTA CRUZ PALMEIRAS",
+    "short_name": null
+  },
+  {
+    "ispb": "06975532",
+    "name": "CREDISIS COOPESA",
+    "short_name": null
+  },
+  {
+    "ispb": "07026923",
+    "name": "CCLA SICOOB ARENITO PARANÁ / SÃO PAULO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "07070495",
+    "name": "COOP SICREDI EMPREENDEDORES",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "07115294",
+    "name": "BOKU NETWORK BRASIL IP",
+    "short_name": null
+  },
+  {
+    "ispb": "07122321",
+    "name": "CC INTEGRADO - SICOOB INTEGRADO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "07194313",
+    "name": "CC SICOOB HORIZONTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "07206072",
+    "name": "COOP SICREDI NOVOS HORIZONTES PR/SP/RJ",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "07237373",
+    "name": "BCO DO NORDESTE DO BRASIL S.A.",
+    "short_name": "Banco do Nordeste"
+  },
+  {
+    "ispb": "07252614",
+    "name": "COOP CRESOL CONFIANÇA",
+    "short_name": null
+  },
+  {
+    "ispb": "07268499",
+    "name": "COOP CRESOL INTEGRACAO",
+    "short_name": null
+  },
+  {
+    "ispb": "07318874",
+    "name": "COOP SICOOB MÉDIO OESTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "07320890",
+    "name": "COOP CRESOL VALE",
+    "short_name": null
+  },
+  {
+    "ispb": "07398335",
+    "name": "AUTHPAY INSTITUICAO DE PAGAMENTO LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "07412987",
+    "name": "COOP CRESOL ALIANÇA",
+    "short_name": null
+  },
+  {
+    "ispb": "07465539",
+    "name": "COOP CRESOL ALTO VALE",
+    "short_name": null
+  },
+  {
+    "ispb": "07469260",
+    "name": "CC CREDIFIEMG",
+    "short_name": null
+  },
+  {
+    "ispb": "07494300",
+    "name": "CREDISIS/CREDISUL COOPERATIVA DE CRÉDITO",
+    "short_name": null
+  },
+  {
+    "ispb": "07502031",
+    "name": "COOP EMPRECRED LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "07512780",
+    "name": "COOP CRESOL VALE EUROPEU",
+    "short_name": null
+  },
+  {
+    "ispb": "07599206",
+    "name": "CCLA DA REGIÃO METROPOLITANA DE GOIÂNIA LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "07669921",
+    "name": "CCM SICOOB CREDIACISC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "07679404",
+    "name": "BANCO TOPÁZIO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "07714057",
+    "name": "CECM PROF ÁREA NOTARIAL REGISTRAL",
+    "short_name": null
+  },
+  {
+    "ispb": "07789195",
+    "name": "CCLA TRANSPORT RODOV VEICULOS",
+    "short_name": null
+  },
+  {
+    "ispb": "07925729",
+    "name": "COOP CRESOL NORTE PARANAENSE",
+    "short_name": null
+  },
+  {
+    "ispb": "07946216",
+    "name": "CCLA SICOOB UNIÃO SUDESTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "07946451",
+    "name": "COOP CRESOL ATIVA",
+    "short_name": null
+  },
+  {
+    "ispb": "07958405",
+    "name": "COOP CRESOL SERRA MAR",
+    "short_name": null
+  },
+  {
+    "ispb": "08030602",
+    "name": "CCM CORRET SEG EST SAO PAULO",
+    "short_name": null
+  },
+  {
+    "ispb": "08041950",
+    "name": "COOP SICREDI COOPERJURIS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "08044854",
+    "name": "COOP SICOOB CENTRO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "08055016",
+    "name": "COOP CRESOL INTERAÇÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "08071414",
+    "name": "CECM SICOOB COOPERAC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "08075352",
+    "name": "COOP TRANSPOCRED",
+    "short_name": null
+  },
+  {
+    "ispb": "08240446",
+    "name": "CCR DE IBIAM",
+    "short_name": null
+  },
+  {
+    "ispb": "08253539",
+    "name": "COOP SULCREDI AMPLEA",
+    "short_name": null
+  },
+  {
+    "ispb": "08357240",
+    "name": "BCO CSF S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "08422119",
+    "name": "BULLLA IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "08488377",
+    "name": "COOP CRESOL MISSÕES FRONTEIRA RS",
+    "short_name": null
+  },
+  {
+    "ispb": "08560508",
+    "name": "COOP CRESOL TRIUNFO",
+    "short_name": null
+  },
+  {
+    "ispb": "08561701",
+    "name": "PAGSEGURO INTERNET IP S.A.",
+    "short_name": "PagBank"
+  },
+  {
+    "ispb": "08624548",
+    "name": "COOP CRESOL MINAS GERAIS",
+    "short_name": null
+  },
+  {
+    "ispb": "08673569",
+    "name": "F D GOLD DTVM LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "08742188",
+    "name": "CCLA UNIÃO E NEGÓCIOS - SICOOB INTEGRAÇÃO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "08795285",
+    "name": "CCLA SICOOB CREDIACIL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "08850613",
+    "name": "CECM EMPR CENT ELÉTRICAS/SC",
+    "short_name": null
+  },
+  {
+    "ispb": "09004796",
+    "name": "CECM SICOOB CRED-ACILPA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "09033698",
+    "name": "CCLA DE RIO VERDE E REGIÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "09089356",
+    "name": "EFÍ S.A. - IP",
+    "short_name": "Efí"
+  },
+  {
+    "ispb": "09210106",
+    "name": "SOCRED SA - SCMEPP",
+    "short_name": null
+  },
+  {
+    "ispb": "09313766",
+    "name": "CARUANA SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "09343038",
+    "name": "COOP SICREDI ALTSERTÃO PARAIBANO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "09403026",
+    "name": "CC CENTRO LESTE NORTE MARANHENSE - SICOOB CENTROLESTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "09424988",
+    "name": "CCLA DO OESTE MARANHENSE - SICOOB OESTE MARANHENSE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "09437293",
+    "name": "BRINKS PAY IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "09463721",
+    "name": "COOP CRESOL COOPERACRED",
+    "short_name": null
+  },
+  {
+    "ispb": "09464032",
+    "name": "MIDWAY S.A. - SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "09512539",
+    "name": "CC DA FOZ DO RIO ITAJAÍ AÇU",
+    "short_name": null
+  },
+  {
+    "ispb": "09516419",
+    "name": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+    "short_name": "PicPay"
+  },
+  {
+    "ispb": "09552111",
+    "name": "COOP PROF DA JUST, SERV PÚBL E ENERGIA LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "09576849",
+    "name": "CCLA CERES E RIALMA LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "09590601",
+    "name": "COOP CREDICOMIN",
+    "short_name": null
+  },
+  {
+    "ispb": "10143499",
+    "name": "CCLA JATAÍ E REGIÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "10143743",
+    "name": "CREVISC",
+    "short_name": null
+  },
+  {
+    "ispb": "10175348",
+    "name": "SICOOB ALVORE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "10209619",
+    "name": "CCLA DA GRANDE GOIÂNIA LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "10218474",
+    "name": "CIVIA COOP CRED",
+    "short_name": null
+  },
+  {
+    "ispb": "10262276",
+    "name": "CCLA DO ESTADO DE SÃO PAULO - SICOOB PAULISTA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "10311218",
+    "name": "COOP EVOLUA",
+    "short_name": null
+  },
+  {
+    "ispb": "10314753",
+    "name": "STRADA PAY IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "10319386",
+    "name": "CCLA DO CENTRO SUL DE MS",
+    "short_name": null
+  },
+  {
+    "ispb": "10348181",
+    "name": "COOP SICREDI VALE LITORAL SC",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "10398952",
+    "name": "CRESOL CONFEDERAÇÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "10506341",
+    "name": "BLU IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "10520232",
+    "name": "COOP CRESOL AMAZONIA",
+    "short_name": null
+  },
+  {
+    "ispb": "10573521",
+    "name": "MERCADO PAGO IP LTDA.",
+    "short_name": "Mercado Pago"
+  },
+  {
+    "ispb": "10664513",
+    "name": "BCO AGIBANK S.A.",
+    "short_name": "Agibank"
+  },
+  {
+    "ispb": "10736214",
+    "name": "COOP SICREDI PLAN CENTRAL",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "10789035",
+    "name": "ATTRUS IP S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "10808037",
+    "name": "CC EMPRESÁRIOS DE MANAUS",
+    "short_name": null
+  },
+  {
+    "ispb": "10868663",
+    "name": "ACG IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "11165756",
+    "name": "GLOBAL SCM LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "11275560",
+    "name": "RECARGAPAY IP LTDA.",
+    "short_name": "RecargaPay"
+  },
+  {
+    "ispb": "11351086",
+    "name": "MERCADO BITCOIN IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "11491029",
+    "name": "BSN",
+    "short_name": null
+  },
+  {
+    "ispb": "11703662",
+    "name": "BANCO TRAVELEX S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "11760553",
+    "name": "GAZINCRED S.A. SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "11907520",
+    "name": "CCLA DA PARAÍBA - SICOOB PARAÍBA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "11969853",
+    "name": "COOP CRESOL CONEXÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "11970623",
+    "name": "BCO SENFF S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "12481100",
+    "name": "BIZ IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "12815827",
+    "name": "ROADCARD IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "13009717",
+    "name": "BCO DO EST. DE SE S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "13059145",
+    "name": "EBURY BCO DE CÂMBIO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "13140088",
+    "name": "ACESSO SOLUÇÕES DE PAGAMENTO S.A. - INSTITUIÇÃO DE PAGAMENTO",
+    "short_name": null
+  },
+  {
+    "ispb": "13203354",
+    "name": "FITS IP",
+    "short_name": null
+  },
+  {
+    "ispb": "13370835",
+    "name": "DOCK IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "13720915",
+    "name": "BCO WESTERN UNION",
+    "short_name": null
+  },
+  {
+    "ispb": "13776742",
+    "name": "RENDIMENTOPAY IP S.A",
+    "short_name": null
+  },
+  {
+    "ispb": "13884775",
+    "name": "MAGALUPAY",
+    "short_name": null
+  },
+  {
+    "ispb": "13935893",
+    "name": "CELCOIN IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "13966572",
+    "name": "CAPPTA IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "14046512",
+    "name": "CCLA MARGEM ESQUERDA DO URUCUI",
+    "short_name": null
+  },
+  {
+    "ispb": "14388334",
+    "name": "PARANA BCO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "14568725",
+    "name": "COOPCENTRAL DE ECON. E CRÉDITO SICOOB UNIMAIS RIO LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "14615234",
+    "name": "TERPAN IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "14796606",
+    "name": "ADYEN DO BRASIL IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "14821124",
+    "name": "TARGET BANK",
+    "short_name": null
+  },
+  {
+    "ispb": "14913919",
+    "name": "CC MERCADO IMOBILIÁRIO - SICOOB IMOB.VC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "15111975",
+    "name": "IUGU IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "15173776",
+    "name": "SOCIAL BANK S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "16501555",
+    "name": "STONE IP S.A.",
+    "short_name": "Stone"
+  },
+  {
+    "ispb": "16564240",
+    "name": "CECM APOS PENS E IDOSOS - SICOOB COOPERNAPI",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "16651002",
+    "name": "CECM SERV MUN ITABIRA",
+    "short_name": null
+  },
+  {
+    "ispb": "16695922",
+    "name": "ID CTVM",
+    "short_name": null
+  },
+  {
+    "ispb": "16721078",
+    "name": "CECMF SECRETARIA DA FAZENDA MG E LIVRE ADMISSÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "16779741",
+    "name": "COOP V. ALTO VALE",
+    "short_name": null
+  },
+  {
+    "ispb": "16876258",
+    "name": "APTARE IP",
+    "short_name": null
+  },
+  {
+    "ispb": "17028875",
+    "name": "MAGEN IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "17079937",
+    "name": "PINBANK IP",
+    "short_name": null
+  },
+  {
+    "ispb": "17184037",
+    "name": "BCO MERCANTIL DO BRASIL S.A.",
+    "short_name": "Mercantil"
+  },
+  {
+    "ispb": "17343510",
+    "name": "COOP CRESOL RAIZ",
+    "short_name": null
+  },
+  {
+    "ispb": "17351180",
+    "name": "BCO TRIANGULO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "17361536",
+    "name": "CC REG. COLAR METROPOLITANO VALE DO AÇO LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "17768068",
+    "name": "PINPAG IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "17819084",
+    "name": "PAGCERTO IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "17826860",
+    "name": "BMS SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "18189547",
+    "name": "CLOUDWALK IP S.A.",
+    "short_name": "InfinitePay"
+  },
+  {
+    "ispb": "18236120",
+    "name": "NU PAGAMENTOS - IP",
+    "short_name": "Nubank"
+  },
+  {
+    "ispb": "18394228",
+    "name": "CDC SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "18639407",
+    "name": "E2E PAY INSTITUICAO DE PAGAMEN",
+    "short_name": null
+  },
+  {
+    "ispb": "18684408",
+    "name": "AZIMUT BRASIL DTVM LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "18966739",
+    "name": "CC COPERSUL LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "19402130",
+    "name": "CECM EMPR EST HOSP BH RM ZM",
+    "short_name": null
+  },
+  {
+    "ispb": "19449602",
+    "name": "CC CREDCOOPER LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "19468242",
+    "name": "IFOOD PAGO IP",
+    "short_name": null
+  },
+  {
+    "ispb": "19540550",
+    "name": "ASAAS IP S.A.",
+    "short_name": "Asaas"
+  },
+  {
+    "ispb": "19869338",
+    "name": "CCLA VALE DO AÇO",
+    "short_name": null
+  },
+  {
+    "ispb": "19875244",
+    "name": "CCLA SICOOB COPESITA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "19962468",
+    "name": "COOP SICREDI COOABCRED RS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "20018183",
+    "name": "STARK BANK S.A. - IP",
+    "short_name": null
+  },
+  {
+    "ispb": "20062766",
+    "name": "COOP UNIPRIME PIF PAF",
+    "short_name": null
+  },
+  {
+    "ispb": "20110153",
+    "name": "PAGHIPER IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "20155248",
+    "name": "UNIDA DTVM LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "20308187",
+    "name": "AVANCARD PROVER IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "20520298",
+    "name": "BS2 PAYMENTS IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "20757199",
+    "name": "PAY4FUN IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "20855875",
+    "name": "NEON PAGAMENTOS S.A. IP",
+    "short_name": "Neon"
+  },
+  {
+    "ispb": "21018182",
+    "name": "EBANX IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "21332862",
+    "name": "CARTOS SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "21661202",
+    "name": "CC CREDICAMPO LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "21670187",
+    "name": "CC CREDIBOM",
+    "short_name": null
+  },
+  {
+    "ispb": "21797311",
+    "name": "CCLA SERV POD LEG MG - SICOOB COFAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "21866694",
+    "name": "CC CREDINOR",
+    "short_name": null
+  },
+  {
+    "ispb": "21995256",
+    "name": "MAG IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "22181404",
+    "name": "EASY PAGO",
+    "short_name": null
+  },
+  {
+    "ispb": "22575466",
+    "name": "SRM BANK",
+    "short_name": null
+  },
+  {
+    "ispb": "22610500",
+    "name": "VORTX DTVM LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "22656789",
+    "name": "CC CREDISUDESTE LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "22724710",
+    "name": "CC CREDIVERTENTES",
+    "short_name": null
+  },
+  {
+    "ispb": "22749014",
+    "name": "CC REGIÃO CENTRAL MG",
+    "short_name": null
+  },
+  {
+    "ispb": "22753982",
+    "name": "CC CREDISETE LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "22760839",
+    "name": "CC NOSSOCREDITO",
+    "short_name": null
+  },
+  {
+    "ispb": "22896431",
+    "name": "PICPAY",
+    "short_name": "PicPay"
+  },
+  {
+    "ispb": "23114447",
+    "name": "FLAGSHIP IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "23623636",
+    "name": "CCLA NORTE DE MATO GROSSO - SICOOB NORTE MT",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "23862762",
+    "name": "WILL FINANCEIRA S.A.CFI - EM LIQUIDAÇÃO EXTRAJUDICIAL",
+    "short_name": "Will Bank"
+  },
+  {
+    "ispb": "23949522",
+    "name": "CC CREDICARPA",
+    "short_name": null
+  },
+  {
+    "ispb": "24048910",
+    "name": "CC CREDINTER",
+    "short_name": null
+  },
+  {
+    "ispb": "24313102",
+    "name": "99PAY IP S.A.",
+    "short_name": "99Pay"
+  },
+  {
+    "ispb": "24431221",
+    "name": "COOP CRESOL TRANSAMAZÔNICA",
+    "short_name": null
+  },
+  {
+    "ispb": "24610065",
+    "name": "CC SICOOB IPÊ",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "24654881",
+    "name": "COOP SICREDI UNIÃO MS/TO E OESTE DA BA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "24795049",
+    "name": "CCLA SUDOESTE GOIANO",
+    "short_name": null
+  },
+  {
+    "ispb": "24799033",
+    "name": "CCLA VALE DO PARANAÍBA",
+    "short_name": null
+  },
+  {
+    "ispb": "24830879",
+    "name": "CCLA VALE DO ARAGUAIA",
+    "short_name": null
+  },
+  {
+    "ispb": "25021356",
+    "name": "DLOCAL BRASIL IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "25104230",
+    "name": "PAGARE IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "25238191",
+    "name": "BELLUNO IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "25353939",
+    "name": "CC CREDIALP",
+    "short_name": null
+  },
+  {
+    "ispb": "25363615",
+    "name": "CCLA SICOOB COOPJUS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "25387655",
+    "name": "CC CREDIVALE LTDA. - SICOOB CREDIVALE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "25387713",
+    "name": "CCLA DA REGIÃO DE PARÁ DE MINAS",
+    "short_name": null
+  },
+  {
+    "ispb": "25395435",
+    "name": "CC CREDICAF LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "25404542",
+    "name": "CC CREDIVAG",
+    "short_name": null
+  },
+  {
+    "ispb": "25420696",
+    "name": "CC CREDINACIONAL LTDA - SICOOB CREDINACIONAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "25528753",
+    "name": "C.C CREDIVERDE",
+    "short_name": null
+  },
+  {
+    "ispb": "25536764",
+    "name": "CC CREDPLUS",
+    "short_name": null
+  },
+  {
+    "ispb": "25606237",
+    "name": "CPC VALE DO RIO DOCE",
+    "short_name": null
+  },
+  {
+    "ispb": "25683434",
+    "name": "CCC MINAS GERAIS - CREDIMINAS",
+    "short_name": null
+  },
+  {
+    "ispb": "25683475",
+    "name": "CCLA VALE DO RIO GRANDE",
+    "short_name": null
+  },
+  {
+    "ispb": "25743311",
+    "name": "CCLA CARMO DO RIO CLARO",
+    "short_name": null
+  },
+  {
+    "ispb": "25798596",
+    "name": "CC CREDIVAR",
+    "short_name": null
+  },
+  {
+    "ispb": "26014175",
+    "name": "CC GUARANICREDI",
+    "short_name": null
+  },
+  {
+    "ispb": "26178111",
+    "name": "CC UNIÃO CENTRO OESTE LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "26178533",
+    "name": "CCLA PONTAL DO TRIANGULO",
+    "short_name": null
+  },
+  {
+    "ispb": "26191078",
+    "name": "COOP SICREDI SUL DO MARANHÃO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "26264220",
+    "name": "ZERO IP",
+    "short_name": null
+  },
+  {
+    "ispb": "26408161",
+    "name": "COOP SICREDI CENTRO-SUL MS/BA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "26526166",
+    "name": "CCLA SUL MARANHENSE - SICOOB SUL MARANHENSE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "26529420",
+    "name": "COOP SICREDI OURO VERDE MT/PA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "26549311",
+    "name": "COOP SICREDI INTEGRAÇÃO MT/AP/PA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "26555235",
+    "name": "COOP SICREDI CELEIRO CENTRO NORTE",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "26563270",
+    "name": "CREDISIS PRIMACREDI CC",
+    "short_name": null
+  },
+  {
+    "ispb": "26960328",
+    "name": "CCLA DO TOCANTINS",
+    "short_name": null
+  },
+  {
+    "ispb": "27084098",
+    "name": "TRANSFEERA IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "27098060",
+    "name": "BANCO DIGIO",
+    "short_name": "Digio"
+  },
+  {
+    "ispb": "27126513",
+    "name": "ARQ IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "27214112",
+    "name": "AL5 S.A. SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "27810157",
+    "name": "IPAG PAGAMENTOS DIGITAIS",
+    "short_name": null
+  },
+  {
+    "ispb": "27842177",
+    "name": "BPY CCTVM S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "27970567",
+    "name": "HINOVA PAY IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "28127603",
+    "name": "BCO BANESTES S.A.",
+    "short_name": "Banestes"
+  },
+  {
+    "ispb": "28195667",
+    "name": "BCO ABC BRASIL S.A.",
+    "short_name": "ABC Brasil"
+  },
+  {
+    "ispb": "28220872",
+    "name": "VALEPAY BRASIL IP",
+    "short_name": null
+  },
+  {
+    "ispb": "28683892",
+    "name": "PAYMEE BRASIL IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "29408213",
+    "name": "WORK 8 INSTITUIÇÃO DE PAGAMENT",
+    "short_name": null
+  },
+  {
+    "ispb": "29477089",
+    "name": "ONLY UP",
+    "short_name": null
+  },
+  {
+    "ispb": "29759316",
+    "name": "SERVNET IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "30306294",
+    "name": "BANCO BTG PACTUAL S.A.",
+    "short_name": "BTG Pactual"
+  },
+  {
+    "ispb": "30507541",
+    "name": "BRASIL CASH IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "30723871",
+    "name": "CASAS BAHIA PAY IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "30944783",
+    "name": "PAGPRIME IP",
+    "short_name": null
+  },
+  {
+    "ispb": "30980539",
+    "name": "OKTO IP",
+    "short_name": null
+  },
+  {
+    "ispb": "31166683",
+    "name": "MOUNT PAY IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "31531997",
+    "name": "CONPAY IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "31680151",
+    "name": "SWAP IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "31804966",
+    "name": "SICOOB COOPERMAIS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "31841474",
+    "name": "ADOPAY INSTITUICAO DE PAGAMENT",
+    "short_name": null
+  },
+  {
+    "ispb": "31872495",
+    "name": "BCO C6 S.A.",
+    "short_name": "C6 Bank"
+  },
+  {
+    "ispb": "31880826",
+    "name": "BCO GUANABARA S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "31895683",
+    "name": "BCO INDUSTRIAL DO BRASIL S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "32074986",
+    "name": "BEETELLER IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "32192325",
+    "name": "UZZIPAY IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "32246162",
+    "name": "AIBR IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "32343119",
+    "name": "MÊNTORE IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "32345784",
+    "name": "C6 CTVM LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "32402502",
+    "name": "QI SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "32428294",
+    "name": "CCC DO ESP.SANTO - SICOOB ES",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "32430233",
+    "name": "SICOOB CONEXÃO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "32467086",
+    "name": "SICOOB SUL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "32474884",
+    "name": "SICOOB SUL-LITORÂNEO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "32615247",
+    "name": "CC SICOOB COOPEC LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "32906701",
+    "name": "EXPAG SOLUÇÕES EM PAGAMENTOS",
+    "short_name": null
+  },
+  {
+    "ispb": "32995755",
+    "name": "COOP SICREDI SUDOESTE ARAXINGU",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "33172537",
+    "name": "BCO J.P. MORGAN S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "33207641",
+    "name": "CARTWAVE IP",
+    "short_name": null
+  },
+  {
+    "ispb": "33264668",
+    "name": "BCO XP S.A.",
+    "short_name": "XP"
+  },
+  {
+    "ispb": "33370115",
+    "name": "FURNAS",
+    "short_name": null
+  },
+  {
+    "ispb": "33416108",
+    "name": "COOPCENTRAL SICOOB NOVA CENTRAL LTDA.",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "33423888",
+    "name": "VILLELA IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "33449007",
+    "name": "EMPRESA DE BENEFÍCIOS IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "33479023",
+    "name": "BCO CITIBANK S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "33579731",
+    "name": "CCLA CENTRO-SUL GOIANO",
+    "short_name": null
+  },
+  {
+    "ispb": "33615055",
+    "name": "CCLA ANÁPOLIS E REGIÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "33630661",
+    "name": "GOWD IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "33735811",
+    "name": "B91",
+    "short_name": null
+  },
+  {
+    "ispb": "34006497",
+    "name": "ASTROPAY",
+    "short_name": null
+  },
+  {
+    "ispb": "34088029",
+    "name": "LISTO SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "34148882",
+    "name": "CC SICOOB CENTRAL BA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "34471744",
+    "name": "PAGME IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "34678263",
+    "name": "KREDIT IP S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "34747388",
+    "name": "ISSUER IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "35136120",
+    "name": "BITSO IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "35210410",
+    "name": "ONEKEY PAYMENTS IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "35340796",
+    "name": "INCO SEP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "35523352",
+    "name": "BEES IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "35534511",
+    "name": "A27 IP S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "35542555",
+    "name": "UNLIMIT IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "35571249",
+    "name": "COOP SICREDI EVOLUÇÃO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "35713491",
+    "name": "PROTOTYPE IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "35810871",
+    "name": "Z1 IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "35977097",
+    "name": "UP.P SEP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "35990763",
+    "name": "YATO PAY",
+    "short_name": null
+  },
+  {
+    "ispb": "36266751",
+    "name": "FINVEST DTVM",
+    "short_name": null
+  },
+  {
+    "ispb": "36586946",
+    "name": "BONUSPAGO SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "36690516",
+    "name": "PAY IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "36900256",
+    "name": "UNICRED RAÍZES",
+    "short_name": null
+  },
+  {
+    "ispb": "36947229",
+    "name": "COBUCCIO S.A. SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "37076205",
+    "name": "SICOOB JUDICIÁRIO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "37079720",
+    "name": "COOP SICOOB CREDIJUSTRA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "37168145",
+    "name": "APROMS NET IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "37241230",
+    "name": "SUMUP SCFI S.A",
+    "short_name": null
+  },
+  {
+    "ispb": "37255049",
+    "name": "SICOOB CREDIGOIÁS CC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "37293930",
+    "name": "BASS PAGO",
+    "short_name": null
+  },
+  {
+    "ispb": "37395399",
+    "name": "CCLA CENTRO BRASILEIRA LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "37442605",
+    "name": "COOP SICREDI GRANDES RIOS E BIOMAS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "37511258",
+    "name": "INOVANTI IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "37554441",
+    "name": "COOP SICOOB UNI SUL MS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "37631058",
+    "name": "CCLA DE PALMEIRAS E REGIÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "37715993",
+    "name": "ACCREDITO SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "37753531",
+    "name": "PAGSMILE IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "37763847",
+    "name": "GERU SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "37839059",
+    "name": "OWEM PAY",
+    "short_name": null
+  },
+  {
+    "ispb": "37880206",
+    "name": "CORA SCFI",
+    "short_name": "Cora"
+  },
+  {
+    "ispb": "38129006",
+    "name": "NUMBRS SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "38224857",
+    "name": "DELFINANCE SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "38297374",
+    "name": "NUVENDE",
+    "short_name": null
+  },
+  {
+    "ispb": "38320462",
+    "name": "V3 IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "38372267",
+    "name": "MAREE IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "38588174",
+    "name": "CC CREDICOPE",
+    "short_name": null
+  },
+  {
+    "ispb": "39343350",
+    "name": "CC LAR CREDI",
+    "short_name": null
+  },
+  {
+    "ispb": "39519944",
+    "name": "OPEA SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "39587424",
+    "name": "UY3 SCD S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "39664698",
+    "name": "CREDSYSTEM SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "39669186",
+    "name": "HEMERA DTVM LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "39676772",
+    "name": "CREDIFIT SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "39696395",
+    "name": "CACTVS IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "39715262",
+    "name": "MASTERBARTER",
+    "short_name": null
+  },
+  {
+    "ispb": "39738065",
+    "name": "FFCRED SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "39908427",
+    "name": "STARK SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "39929224",
+    "name": "MINHA KONTA",
+    "short_name": null
+  },
+  {
+    "ispb": "40083667",
+    "name": "CAPITAL CONSIG SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "40276692",
+    "name": "PROTEGE CASH",
+    "short_name": null
+  },
+  {
+    "ispb": "40473435",
+    "name": "REPASSES FINANCEIROS E SOLUCOES TECNOLOGICAS IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "40475846",
+    "name": "J17 - SCD S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "40557732",
+    "name": "BNS CAPITAL PAGAMENTOS LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "40571694",
+    "name": "WISE BRASIL IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "40654622",
+    "name": "TRINUS SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "40710595",
+    "name": "NG CASH IP",
+    "short_name": null
+  },
+  {
+    "ispb": "40735713",
+    "name": "JRM2",
+    "short_name": null
+  },
+  {
+    "ispb": "40820176",
+    "name": "PAY BROKERS IP",
+    "short_name": null
+  },
+  {
+    "ispb": "40910463",
+    "name": "BIPA IP",
+    "short_name": null
+  },
+  {
+    "ispb": "41180092",
+    "name": "COOP SICREDI EXPANSÃO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "41255225",
+    "name": "COOP SICREDI CENTRO PERNAMBUCANA PE",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "41538335",
+    "name": "CLARA IP",
+    "short_name": null
+  },
+  {
+    "ispb": "41669227",
+    "name": "CCLA PROD RURAIS TRIÂNGULO",
+    "short_name": null
+  },
+  {
+    "ispb": "41697103",
+    "name": "CC CREDILIVRE LTDA. - SICOOB CREDILIVRE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "41707258",
+    "name": "CCLA SANTO ANTONIO DO MONTE",
+    "short_name": null
+  },
+  {
+    "ispb": "41753500",
+    "name": "CC CARLOS CHAGAS",
+    "short_name": null
+  },
+  {
+    "ispb": "41791005",
+    "name": "CECM SERV MUN POÇOS DE CALDAS",
+    "short_name": null
+  },
+  {
+    "ispb": "41805003",
+    "name": "CCLA ALTO SÃO FRANCISCO",
+    "short_name": null
+  },
+  {
+    "ispb": "41931221",
+    "name": "SICOOB CREDICOOP",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "41931445",
+    "name": "CC CREDIFOR LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "42047025",
+    "name": "UNAVANTI SCD S/A",
+    "short_name": null
+  },
+  {
+    "ispb": "42259084",
+    "name": "ARTTA SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "42873828",
+    "name": "CC AGROCREDI LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "42880617",
+    "name": "CC SICOOB CREDITIROS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "42887133",
+    "name": "CC CREDISUCESSO LTDA. - SICOOB CREDISUCESSO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "42898825",
+    "name": "CECM MEDICOS E PROFISSIONAIS AREA SAUDE DO BRASIL",
+    "short_name": null
+  },
+  {
+    "ispb": "43180355",
+    "name": "PEFISA S.A. - C.F.I.",
+    "short_name": null
+  },
+  {
+    "ispb": "43394419",
+    "name": "GOOGLE PAY BRASIL IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "43599047",
+    "name": "SUPERLÓGICA SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "43978697",
+    "name": "KIKAI SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "44292580",
+    "name": "HR DIGITAL SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "44373041",
+    "name": "COOP UNIPRIME CREDICANA",
+    "short_name": null
+  },
+  {
+    "ispb": "44469161",
+    "name": "COOP SICOOB PRO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "44478623",
+    "name": "ATICCA SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "44683140",
+    "name": "MAGNUM SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "44704839",
+    "name": "ZIMPLER BRASIL IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "44705774",
+    "name": "SOMAPAY SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "44728700",
+    "name": "ATF SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "44815065",
+    "name": "PAY2ALL IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "44921281",
+    "name": "NIXFIN SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "45246410",
+    "name": "BANCO GENIAL",
+    "short_name": null
+  },
+  {
+    "ispb": "45331622",
+    "name": "BNK DIGITAL SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "45548763",
+    "name": "MAPS IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "45756448",
+    "name": "SELECT CREDIT SCMEPP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "45860531",
+    "name": "IDEA MAKER IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "46026562",
+    "name": "MONETARIE SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "46505612",
+    "name": "MONERY IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "46642294",
+    "name": "COOP SICOOB COOPEREMB",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "47074323",
+    "name": "SICOOB CREDICONSUMO CC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "47133056",
+    "name": "TRANSFERO IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "47381104",
+    "name": "CONTAAZUL IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "47873449",
+    "name": "SER FINANCE SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "48176336",
+    "name": "PAGOL SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "48584954",
+    "name": "DGBK CREDIT S.A. - SOCIEDADE DE CRÉDITO DIRETO.",
+    "short_name": null
+  },
+  {
+    "ispb": "48703388",
+    "name": "ASA SCFI S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "49288113",
+    "name": "KANASTRA CFI",
+    "short_name": null
+  },
+  {
+    "ispb": "49389307",
+    "name": "CC COOPLIVRE",
+    "short_name": null
+  },
+  {
+    "ispb": "49931906",
+    "name": "TRIO IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "50735161",
+    "name": "COOP CRESOL MATO GROSSO",
+    "short_name": null
+  },
+  {
+    "ispb": "50871921",
+    "name": "MT IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "51118615",
+    "name": "INTEGRAÇÃO DE CRÉDITO E COBRANÇA SCD",
+    "short_name": null
+  },
+  {
+    "ispb": "51212088",
+    "name": "G5 SCD SA",
+    "short_name": null
+  },
+  {
+    "ispb": "51342763",
+    "name": "REVOLUT SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "51414521",
+    "name": "ALL IN CRED SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "51489318",
+    "name": "CECM MAGISTRADOS DE SÃO PAULO",
+    "short_name": null
+  },
+  {
+    "ispb": "52440987",
+    "name": "SANTS SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "52586293",
+    "name": "Z-ON SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "52833288",
+    "name": "LB PAY IP LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "53518684",
+    "name": "BCO HSBC S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "53575491",
+    "name": "COOP CRESOL PRIMATO CREDI",
+    "short_name": null
+  },
+  {
+    "ispb": "53623781",
+    "name": "CC COOPCRED",
+    "short_name": null
+  },
+  {
+    "ispb": "53720128",
+    "name": "CONTA SIMPLES SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "53776852",
+    "name": "COOP CREDICENTRO",
+    "short_name": null
+  },
+  {
+    "ispb": "53841911",
+    "name": "CCI UNINDÚSTRIA",
+    "short_name": null
+  },
+  {
+    "ispb": "53842122",
+    "name": "URBANO S.A. SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "53908413",
+    "name": "KIWIFY IP",
+    "short_name": null
+  },
+  {
+    "ispb": "53935029",
+    "name": "CCLA SICOOB COOCRELIVRE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "54024532",
+    "name": "MAX IP",
+    "short_name": null
+  },
+  {
+    "ispb": "54037916",
+    "name": "CC CREDICITRUS",
+    "short_name": null
+  },
+  {
+    "ispb": "54190525",
+    "name": "SICOOB CRESSEM",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "54264235",
+    "name": "VBS SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "54401286",
+    "name": "CC COCRE",
+    "short_name": null
+  },
+  {
+    "ispb": "54403563",
+    "name": "BCO ARBI S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "54811417",
+    "name": "WOOVI IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "55823094",
+    "name": "DELTA GLOBAL SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "56106523",
+    "name": "VUE IP S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "56198117",
+    "name": "ZYDI",
+    "short_name": null
+  },
+  {
+    "ispb": "57030391",
+    "name": "NDD PAY",
+    "short_name": null
+  },
+  {
+    "ispb": "57487987",
+    "name": "VIVO PAY SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "57824223",
+    "name": "WX IP LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "58160789",
+    "name": "BCO SAFRA S.A.",
+    "short_name": "Safra"
+  },
+  {
+    "ispb": "58616418",
+    "name": "BCO FIBRA S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "59118133",
+    "name": "BCO LUSO BRASILEIRO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "59285411",
+    "name": "BANCO PAN",
+    "short_name": "Banco Pan"
+  },
+  {
+    "ispb": "59396084",
+    "name": "BFC SCD S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "59588111",
+    "name": "BCO VOTORANTIM S.A.",
+    "short_name": "BV"
+  },
+  {
+    "ispb": "59869560",
+    "name": "CC NOSSO - SICOOB NOSSO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "60701190",
+    "name": "ITAÚ UNIBANCO S.A.",
+    "short_name": "Itaú"
+  },
+  {
+    "ispb": "60746948",
+    "name": "BCO BRADESCO S.A.",
+    "short_name": "Bradesco"
+  },
+  {
+    "ispb": "60779196",
+    "name": "CREFISA S.A. CFI",
+    "short_name": null
+  },
+  {
+    "ispb": "60849822",
+    "name": "COOP CREDI COOPERALFA",
+    "short_name": null
+  },
+  {
+    "ispb": "60850229",
+    "name": "OMNI BANCO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "60889128",
+    "name": "BCO SOFISA S.A.",
+    "short_name": "Sofisa"
+  },
+  {
+    "ispb": "61033106",
+    "name": "BCO CREFISA S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "61186680",
+    "name": "BCO BMG S.A.",
+    "short_name": "BMG"
+  },
+  {
+    "ispb": "61820817",
+    "name": "BCO PAULISTA S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "62073200",
+    "name": "BOFA MERRILL LYNCH BM S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "62109566",
+    "name": "CREDISAN CC",
+    "short_name": null
+  },
+  {
+    "ispb": "62144175",
+    "name": "BCO PINE S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "62232889",
+    "name": "BCO DAYCOVAL S.A",
+    "short_name": "Daycoval"
+  },
+  {
+    "ispb": "62285390",
+    "name": "QI CTVM S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "62448932",
+    "name": "MULTIPLIKE FINANCEIRA S.A. SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "62673470",
+    "name": "CC SICOOB COOPMIL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "62931522",
+    "name": "CCC ESTADO SP - CECRESP",
+    "short_name": null
+  },
+  {
+    "ispb": "63917579",
+    "name": "CCC DO ESTADO DE SÃO PAULO",
+    "short_name": null
+  },
+  {
+    "ispb": "64237530",
+    "name": "CC CREDIUNA LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "64276058",
+    "name": "CC CREDINORTE - SICOOB CREDINORTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "64480833",
+    "name": "CC CREDIMAC LTDA - SICOOB CREDIMAC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "64739121",
+    "name": "SICOOB CRED COPERCANA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "65229254",
+    "name": "CC COOPACREDI",
+    "short_name": null
+  },
+  {
+    "ispb": "65239402",
+    "name": "CC UNIÃO DO CENTRO OESTE DE MINAS",
+    "short_name": null
+  },
+  {
+    "ispb": "65697260",
+    "name": "REPOM",
+    "short_name": null
+  },
+  {
+    "ispb": "66259110",
+    "name": "CC CREDIBAM LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "66262643",
+    "name": "CCLA DE POMPEU LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "66398496",
+    "name": "CC CREDIARA LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "66402207",
+    "name": "COOPERATIVA DE CRÉDITO SAROM",
+    "short_name": null
+  },
+  {
+    "ispb": "66463407",
+    "name": "CCLA DE ITAÚNA E REGIÃO LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "67096909",
+    "name": "CC CREDICOCAPEC",
+    "short_name": null
+  },
+  {
+    "ispb": "67915868",
+    "name": "SICOOB CREDIPRODESP",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "67960229",
+    "name": "CC CREDIGUAÇU",
+    "short_name": null
+  },
+  {
+    "ispb": "68512748",
+    "name": "CC CREDIESMERALDAS LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "68757681",
+    "name": "BINANCE BRASIL",
+    "short_name": null
+  },
+  {
+    "ispb": "68900810",
+    "name": "BCO RENDIMENTO S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "68969625",
+    "name": "CECM EMP USAGRO",
+    "short_name": null
+  },
+  {
+    "ispb": "69346856",
+    "name": "COOP SICOOB CREDIMOGIANA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "70038237",
+    "name": "COOP SICREDI RIO GRANDE DO NORTE",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "70116611",
+    "name": "SICOOB CENTRAL NE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "70241658",
+    "name": "SICREDI RECIFE",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "70431630",
+    "name": "COOP SICREDI UNIVALES MT/RO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "70937271",
+    "name": "CCLA PROF SAÚDE UNICRED ALIANÇA",
+    "short_name": null
+  },
+  {
+    "ispb": "71027866",
+    "name": "BCO BS2 S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "71146450",
+    "name": "CCLA CAMPOS GERAIS E CAMPO DO",
+    "short_name": null
+  },
+  {
+    "ispb": "71154256",
+    "name": "CC SACRAMENTO",
+    "short_name": null
+  },
+  {
+    "ispb": "71154876",
+    "name": "COOP CREDIPINHO LTDA - SICOOB CREDIPINHO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71163315",
+    "name": "UNICRED AMPLA",
+    "short_name": null
+  },
+  {
+    "ispb": "71207740",
+    "name": "CCR IRAI - SICOOB CREDIMIL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71230338",
+    "name": "CCLA ARCOS",
+    "short_name": null
+  },
+  {
+    "ispb": "71237184",
+    "name": "CC CREDIBELO LTDA. - SICOOB CREDIBELO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71238232",
+    "name": "CC CENTRO SUL MINEIRO",
+    "short_name": null
+  },
+  {
+    "ispb": "71243034",
+    "name": "COOPERATIVA DE CRÉDITO CREDIJEQUITINHONHA LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "71297899",
+    "name": "CCLA OESTE MINEIRO LTDA-SICOOB",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71328769",
+    "name": "SICOOB COCRED CC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71336432",
+    "name": "SICOOB CREDIMED - CCLA DE UBERABA LTDA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71392047",
+    "name": "CC MONTECREDI LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "71418784",
+    "name": "UNICRED SUL DE MINAS",
+    "short_name": null
+  },
+  {
+    "ispb": "71419600",
+    "name": "CCLA DA REGIÃO DE FRUTAL",
+    "short_name": null
+  },
+  {
+    "ispb": "71432926",
+    "name": "CCPS E LA DO TRIANG MINEIRO E SUL DE MG LTDA",
+    "short_name": null
+  },
+  {
+    "ispb": "71441406",
+    "name": "CCLA PEDRO LEOPOLDO",
+    "short_name": null
+  },
+  {
+    "ispb": "71506513",
+    "name": "CC SICOOB ITAPAGIPE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71698674",
+    "name": "COOP SICOOB MANTIQUEIRA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "71884498",
+    "name": "UNICRED DO ESTADO DE SÃO PAULO",
+    "short_name": null
+  },
+  {
+    "ispb": "72128440",
+    "name": "COOP SICREDI RIO RJ",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "72257793",
+    "name": "COOP SICREDI VEREDAS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "73092827",
+    "name": "CCM SERV MIN EDUC SÃO PAULO",
+    "short_name": null
+  },
+  {
+    "ispb": "73113243",
+    "name": "COOP SICREDI MORADA DO SOL SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "73398646",
+    "name": "SOC CC SICOOB COOPERE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "73422792",
+    "name": "CCLA RUBIATABA REGIAO",
+    "short_name": null
+  },
+  {
+    "ispb": "73443863",
+    "name": "COOP UNICRED VALE LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "73647935",
+    "name": "COOP UNIQUE BR LTDA.",
+    "short_name": null
+  },
+  {
+    "ispb": "73750424",
+    "name": "CECM UNICRED INTEGRAÇÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "74064502",
+    "name": "CC UNICRED VALOR CAPITAL LTDA - UNICRED VALOR CAPITAL",
+    "short_name": null
+  },
+  {
+    "ispb": "74114042",
+    "name": "CC UNICRED UNIÃO LTDA - UNICRED UNIÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "74248949",
+    "name": "CCM SERV MUN S JOAO BOA VISTA",
+    "short_name": null
+  },
+  {
+    "ispb": "74828799",
+    "name": "NOVO BCO CONTINENTAL S.A. - BM",
+    "short_name": null
+  },
+  {
+    "ispb": "76059997",
+    "name": "COOP SICREDI PROGRESSO PR/SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "76461557",
+    "name": "CCR COOPAVEL",
+    "short_name": null
+  },
+  {
+    "ispb": "77984870",
+    "name": "COOP SICREDI PLANALT DAS ÁGUAS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "78414067",
+    "name": "COOP SICREDI VANGUARDA PR/SP/RJ",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "78483310",
+    "name": "CCLA ITAPIRANGA",
+    "short_name": null
+  },
+  {
+    "ispb": "78626983",
+    "name": "BCO VR S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "78632767",
+    "name": "OURIBANK S.A.",
+    "short_name": null
+  },
+  {
+    "ispb": "78825023",
+    "name": "CCLAA OESTE CATARINENSE",
+    "short_name": null
+  },
+  {
+    "ispb": "78825270",
+    "name": "CCLAA SICOOB MAXICRÉDITO",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "78834975",
+    "name": "CCLA DO VALE DO CANOINHAS",
+    "short_name": null
+  },
+  {
+    "ispb": "78840071",
+    "name": "COOP SICOOB CREDIAUC",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "78858107",
+    "name": "CCLAA AURIVERDE-SICOOB CREDIAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "78862083",
+    "name": "COOP NOVOS CAMPOS",
+    "short_name": null
+  },
+  {
+    "ispb": "78865995",
+    "name": "CCLA VALE DO RIO DO PEIXE",
+    "short_name": null
+  },
+  {
+    "ispb": "78907607",
+    "name": "COOP SICREDI CENT SUL PR/SC/RJ",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "79052122",
+    "name": "COOP SICREDI ALIANÇA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "79063574",
+    "name": "COOP SICREDI NORTE SUL",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "79086997",
+    "name": "COOP SICREDI PARANAPANEMA SERRANA PR/SP/RJ",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "79342069",
+    "name": "COOP SICREDI DEXIS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "79457883",
+    "name": "COOP SICREDI AGROEMPRESARIAL",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "80160260",
+    "name": "CCC SICOOB CENTRAL SC/RS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "80959612",
+    "name": "CC ALTO VALE DO ITAJAÍ",
+    "short_name": null
+  },
+  {
+    "ispb": "80959638",
+    "name": "CCLA MEIO OESTE CATARINENSE",
+    "short_name": null
+  },
+  {
+    "ispb": "81011686",
+    "name": "CC DO NORTE CATARINENSE E SUL PARANAENSE",
+    "short_name": null
+  },
+  {
+    "ispb": "81014060",
+    "name": "CCLAA ITAIPU SICOOB CREDITAIPU",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "81016131",
+    "name": "CCLA VALE DO VINHO",
+    "short_name": null
+  },
+  {
+    "ispb": "81054686",
+    "name": "COOP SICREDI INTEGRAÇÃO PR/SC",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "81099491",
+    "name": "COOP SICREDI VALE DO PIQUIRI",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "81115149",
+    "name": "COOP SICREDI GRANDES LAGOS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "81192106",
+    "name": "COOP SICREDI NOSSA TERRA PR/SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "81206039",
+    "name": "COOP SICREDI RIO PARANÁ",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "81292278",
+    "name": "CC ORIGINAL - SICOOB ORIGINAL",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "81367880",
+    "name": "CCLA SUL CATARINENSE",
+    "short_name": null
+  },
+  {
+    "ispb": "81466286",
+    "name": "COOP SICREDI CAMPOS GERAIS E GRANDE CURITIBA PR/SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "81607046",
+    "name": "CCLAA SAO MIGUEL DO OESTE",
+    "short_name": null
+  },
+  {
+    "ispb": "81706616",
+    "name": "COOP SICREDI VLR SUSTENT PR/SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "81723108",
+    "name": "CREDICOAMO",
+    "short_name": null
+  },
+  {
+    "ispb": "82065285",
+    "name": "COOP SICREDI SOMA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "82096447",
+    "name": "COOP CREDI&GENTE",
+    "short_name": null
+  },
+  {
+    "ispb": "82133182",
+    "name": "CC DO VALE EUROPEU - SICOOB EURO VALE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "82527557",
+    "name": "COOP SICREDI FRONTEIR PR/SC/SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "82639451",
+    "name": "COOP VIACREDI",
+    "short_name": null
+  },
+  {
+    "ispb": "82842386",
+    "name": "INFOPAGO",
+    "short_name": null
+  },
+  {
+    "ispb": "83836114",
+    "name": "CCLA DO ESTADO DO PARÁ - SICOOB COOESA",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "84156470",
+    "name": "CC INTEGRANTES MIN PUBL E PODER JUDIC AP E CE E CCLA PA",
+    "short_name": null
+  },
+  {
+    "ispb": "84974278",
+    "name": "COOP SICREDI IGUAÇU PR/SC E REGIÃO METROP. DE CAMPINAS/SP",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "85291086",
+    "name": "CC LITORÂNEA",
+    "short_name": null
+  },
+  {
+    "ispb": "86389236",
+    "name": "COOP SICOOB UNI SUDESTE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "86564051",
+    "name": "CC NOROESTE DE MINAS",
+    "short_name": null
+  },
+  {
+    "ispb": "86585049",
+    "name": "SICOOB CREDILEITE",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "86791837",
+    "name": "SICOOB VALE DOS PINHAIS",
+    "short_name": "Sicoob"
+  },
+  {
+    "ispb": "86829827",
+    "name": "CCLA DO VALE",
+    "short_name": null
+  },
+  {
+    "ispb": "87067757",
+    "name": "COOP SICREDI CENTRO SERRA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87510475",
+    "name": "COOP SICREDI ROTA DAS TERRAS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87733077",
+    "name": "COOP SICREDI ESSÊNCIA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87733770",
+    "name": "COOP. CRED. POUP. INVEST. CONEXÃO",
+    "short_name": null
+  },
+  {
+    "ispb": "87779625",
+    "name": "COOPERATIVA DE CRÉDITO COOPERAÇÃO - SICREDI COOPERAÇÃO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87780268",
+    "name": "COOP SICREDI UNIESTADOS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87780284",
+    "name": "COOP SICREDI VL JAGUA ZN MATA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87781530",
+    "name": "SICREDI INTEGRAÇÃO DE ESTADOS RS/SC/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87784088",
+    "name": "COOP SICREDI SUL MINAS RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87795639",
+    "name": "COOP SICREDI ALIANÇA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87853206",
+    "name": "COOP SICREDI OURO BRANCO RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87900411",
+    "name": "COOP SICREDI SEMENTES DO SUL",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "87900601",
+    "name": "COOP SICREDI BOTUCARAÍ RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "88038260",
+    "name": "COOP SICREDI PLANALTO RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "88099247",
+    "name": "COOP SICREDI RAIZES RS/SC/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "88471024",
+    "name": "COOP SICREDI GERAÇÕES RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "88530142",
+    "name": "COOP DE CRED E INVEST LIBERDADE - SICREDI LIBERDADE",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "88894548",
+    "name": "COOP SICREDI UNIÃO RS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "89049738",
+    "name": "COOP SICREDI CONFIANÇA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "89126130",
+    "name": "COOP SICREDI REGIÃO DOS VALES",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "89280960",
+    "name": "CECM DOS EMPR DAS EMP RANDON",
+    "short_name": null
+  },
+  {
+    "ispb": "89468565",
+    "name": "COOP SICREDI REG PROD RS/SC/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "89990501",
+    "name": "COOP SICREDI IBIRAIARAS RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "90400888",
+    "name": "BCO SANTANDER (BRASIL) S.A.",
+    "short_name": "Santander"
+  },
+  {
+    "ispb": "90497256",
+    "name": "COOP SICREDI INTERESTADOS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "90608712",
+    "name": "COOP SICREDI SERRANA",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "90729369",
+    "name": "COOP SICREDI CULTURAS RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "91159764",
+    "name": "COOP SICREDI INTEGRAÇÃO RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "91586982",
+    "name": "COOP SICREDI PIONEIRA RS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "91669747",
+    "name": "DM SCFI",
+    "short_name": null
+  },
+  {
+    "ispb": "92555150",
+    "name": "COOP SICREDI ALT SERRA RS/SC",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "92702067",
+    "name": "BCO DO ESTADO DO RS S.A.",
+    "short_name": "Banrisul"
+  },
+  {
+    "ispb": "92796564",
+    "name": "COOP SICREDI ORIGENS RS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "92894922",
+    "name": "BANCO ORIGINAL",
+    "short_name": "Original"
+  },
+  {
+    "ispb": "92934215",
+    "name": "BANRISUL PAGAMENTOS IP",
+    "short_name": "Banrisul Pagamentos"
+  },
+  {
+    "ispb": "94243839",
+    "name": "UNICRED PIONEIRA",
+    "short_name": null
+  },
+  {
+    "ispb": "94433109",
+    "name": "CECM MÉD DE PORTO ALEGRE",
+    "short_name": null
+  },
+  {
+    "ispb": "95163002",
+    "name": "UNICRED ELEVA",
+    "short_name": null
+  },
+  {
+    "ispb": "95213211",
+    "name": "COOP SICREDI CAMINHO DAS ÁGUAS RS",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "95424891",
+    "name": "COOP SICREDI VALE DO RIO PARDO",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "95594941",
+    "name": "COOP SICREDI REG CENTRO RS/MG",
+    "short_name": "Sicredi"
+  },
+  {
+    "ispb": "97259253",
+    "name": "CREDISIS CREDIPLAN - COOP DE CRÉD DE LIVRE ADMISSÃO DO PLANA",
+    "short_name": null
+  },
+  {
+    "ispb": "97489280",
+    "name": "COOP SICREDI INTEGRAÇÃO BAHIA - BA",
+    "short_name": "Sicredi"
+  }
+]

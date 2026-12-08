@@ -1,0 +1,85 @@
+{
+  "bank": "iugu (IUGU IP S.A. / IUGU INSTITUICAO DE PAGAMENTO S.A.)",
+  "slug": "iugu",
+  "ispb": ["15111975"],
+  "segments": {"personal": false, "company": true},
+  "api_pix": {
+    "offered": "no",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mixed",
+    "received_list": "yes",
+    "payload_deviations": [
+      "No BCB API Pix contract: no /cob, /cobv, /pix or PUT /webhook/{chave}; Pix receiving is proprietary via POST /v1/invoices (payable_with=pix), POST /v1/static_qr_codes/ and GET /v1/deposits.",
+      "Webhook bodies are application/x-www-form-urlencoded, one event per call with flat keys event and data[...], not a JSON {\"pix\":[...]} envelope.",
+      "Received-Pix e2e is data[pix_end_to_end_id] on invoice.status_changed / invoice.released; the deposit event exposes statement_identifier ('Identificador do extrato'), not end_to_end_id.",
+      "Amounts are integer cents (paid_cents, amount_cents, total_paid_cents), not the decimal string valor.",
+      "Times are ISO-8601 paid_at / transfered_at / accepted_at / done_at, not horario.liquidacao.",
+      "Payer identity replaces infoPagador: payer_name + payer_cpf_cnpj on invoices, sender_name + sender_cpf_cnpj + sender_ispb + sender_bank_name on deposits; no free-text infoPagador.",
+      "No txid, chave, componentesValor or devolucoes[]; refunds are separate events (invoice.refund with pix_end_to_end_refund_id, or status=refunded on a deposit).",
+      "Webhook auth is only an optional static 'authorization' Basic value configured on POST /v1/web_hooks plus the optional source-IP allowlist 98.82.243.132; no HMAC and no mTLS.",
+      "Retries: up to 40 attempts in about 30 minutes (1-5 every 2s, 6-25 every 10s, 26-40 every 2min); no fixed callback path suffix, URL is customer-supplied.",
+      "The invoice.status_changed doc example for data[pix_end_to_end_id] is a UUID (c2403281-a401-496b-af0e-53b7e16ba207), while other tables and receipt PDFs show a 32-char E... id; validate before keying."
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://dev.iugu.com/docs/realizar-cobran%C3%A7a-com-pix-por-api"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://dev.iugu.com/reference/baas-pix-ted-out"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://dev.iugu.com/reference/baas-extrato-financeiro"
+  },
+  "receipt": {
+    "share_formats": ["pdf_text"],
+    "e2e_label": "Número de controle",
+    "emails_receipt": "yes",
+    "sample_published": true
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "No direct PF iugu account or API. A PF exists only as a BaaS Subconta opened by a CNPJ master; the master holds the api_token/user_token. Practical path: share the PDF receipt (text layer, 'Número de controle') from the iugu App, or have the CNPJ platform push canonical JSON for that subaccount.",
+    "company": "Open a PJ iugu account, enable Pix in the panel, create a live api_token with RSA and admin approval. Register POST /v1/web_hooks for invoice.status_changed (filter iugu_pix + paid), deposit.pix_status_changed and transfer_request.pix_status_changed; optionally set the static authorization key and allowlist 98.82.243.132. Backfill/poll GET /v1/invoices, GET /v1/deposits and GET /v1/transfer_requests/; for deposits without an e2e, download receipt_url and read 'Número de controle' with pdftotext."
+  },
+  "drex_work": [
+    "Add a form-urlencoded webhook decoder for keys event and data[...]; do not require a JSON pix array.",
+    "Map invoice.status_changed (payment_method=iugu_pix, status=paid) to an inbound entry: data[pix_end_to_end_id] -> e2e_id, data[paid_cents]/100 -> amount_cents, data[paid_at] -> occurred_at, data[payer_name]/data[payer_cpf_cnpj] -> counterparty, description='Fatura <data[id]>', txid=null.",
+    "Map deposit.pix_status_changed to an inbound entry: amount_cents, accepted_at/transfered_at, sender_name/sender_cpf_cnpj/sender_ispb/sender_bank_name -> counterparty; use statement_identifier as e2e only after validating the 32-char E/D pattern.",
+    "Map transfer_request.pix_status_changed and transfer_request.done to an outbound entry: statement (webhook) or end_to_end_id (REST) -> e2e_id, amount_cents, done_at/created_at, receiver_name/receiver_cpf_cnpj/receiver_ispb -> counterparty.",
+    "Write pollers for GET /v1/invoices?paid_at_from=&paid_at_to=&limit=100&start=, GET /v1/deposits?limit=1000&start= and GET /v1/transfer_requests/?created_at_from=&created_at_to=&limit=100&start=&query=; dedupe on (e2e_id, account_id).",
+    "Add the label 'Número de controle' to the receipt parser; ignore 'Número de autenticação' and 'Número da transação'. Parse 'Comprovante de transação bancária', 'Nome do Depositante'/'Nome do Favorecido', CPF/CNPJ, 'Banco' (COMPE - name), 'Chave Pix', 'Valor', 'Realizado em'/'Aceito em'.",
+    "Download every receipt_url (public bearer PDF), run pdftotext, and feed the receipt parser; this is the only documented way to recover a deposit e2e from GET /v1/deposits.",
+    "Verify webhooks with the optional static authorization Basic value and/or source IP 98.82.243.132; there is no HMAC or mTLS. Make handlers idempotent for up to 40 retries over ~30 minutes.",
+    "Do not build a BCB API Pix /pix connector for iugu; model it as a canonical push (source=api), not bcb_pix_webhook.",
+    "Treat GET /v1/accounts/financial as an unconfirmed/statement-only source: it has no e2e and no counterparty document/ISPB. Do not key Pix history on it.",
+    "Exclude iugu from the Open Finance accounts connector: its directory entry has only payment families, no accounts API; no checked aggregator lists it."
+  ],
+  "cost_notes": "No public price table. Pix Out pricing is negotiated individually per client and shown in Meu Plano / Acordo de Tarifa; the contract allows a negotiated Valor Mínimo Contratado. PJ onboarding is sales-led (form -> contact), bank domicile 24-48h, Pix receiving activation immediate with no analysis, Pix Out requires security analysis + support ticket, API token requires RSA + admin approval and expires in 90 days. Night Pix cap R$ 1,000 (22:00-06:00). Sandbox supports Pix invoices only, not deposits/outbound.",
+  "confidence": "medium",
+  "unverified": [
+    "Whether data[pix_end_to_end_id] is always a valid 32-char E/D id for Pix-paid invoices; the status_changed doc example is a UUID. https://dev.iugu.com/docs/gatilhos-fatura",
+    "Whether deposit.pix_status_changed statement_identifier is the Pix endToEndId; the doc calls it 'Identificador do extrato' and its example starts with A, while the deposit receipt prints an E... id. https://dev.iugu.com/docs/gatilhos-deposito",
+    "Retention and maximum date window of GET /v1/deposits; only limit (max 1000) and start are documented. https://dev.iugu.com/reference/listar-dep%C3%B3sitos",
+    "Whether GET /v1/transfer_requests/ accepts an empty query value; the OpenAPI marks query as required and in:path. https://dev.iugu.com/reference/baas-listar-comprovantes-de-pix-ted-out",
+    "Whether a PF can be a direct iugu customer; help center says PJ-only signup, BaaS page says PF and PJ subaccounts. https://support.iugu.com/hc/pt-br/articles/201531709-O-que-%C3%A9-necess%C3%A1rio-para-come%C3%A7ar-a-usar-iugu",
+    "Whether MEI is explicitly accepted; no MEI-specific published rule. https://support.iugu.com/hc/pt-br/articles/201531709-O-que-%C3%A9-necess%C3%A1rio-para-come%C3%A7ar-a-usar-iugu",
+    "Whether iugu e-mails the Pix transfer receipt (invoice_receipt identifier exists, but the template and transfer-trigger behaviour are not public). https://dev.iugu.com/reference/listar-emails-dispon%C3%ADveis",
+    "Exact Pix fees, monthly minimum and setup; no public price table, only 'negociada individualmente' and the contract's Valor Mínimo Contratado. https://support.iugu.com/hc/pt-br/articles/8859920448283-Pix-de-Sa%C3%ADda",
+    "Production lead time for Pix Out security analysis and API-token admin approval; no SLA published. https://support.iugu.com/hc/pt-br/articles/201531709-O-que-%C3%A9-necess%C3%A1rio-para-come%C3%A7ar-a-usar-iugu",
+    "Whether GET /v1/invoices reliably returns a non-null pix.end_to_end_id for a paid Pix invoice; the published example is a pending invoice. https://dev.iugu.com/reference/listar-faturas",
+    "Whether the absence of /cob, /cobv, /pix and PUT /webhook/{chave} means iugu will never offer the BCB API Pix; this is a 2026-12-07 snapshot of the reference index. https://dev.iugu.com/llms.txt",
+    "Whether iugu will add an Open Finance accounts API later; the directory shows only payment families on 2026-12-07. https://data.directory.openbankingbrasil.org.br/participants"
+  ]
+}

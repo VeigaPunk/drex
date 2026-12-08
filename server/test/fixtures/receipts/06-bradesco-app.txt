@@ -1,0 +1,40 @@
+Comprovante de pagamento Pix
+27/01/2026 - 11:42:37
+
+
+                                                     Valor: R$ 55,05
+
+
+Dados de quem recebeu
+
+Nome: CICLANO DE TAL
+
+CPF/CNPJ: 10.536.947/3338-18
+
+Instituição: CAIXA ECONOMICA FEDERAL
+
+
+Dados do pagamento
+
+Tipo: Pix
+
+Valor: R$ 55,05
+
+Identificador: 69
+
+Data do débito: 27/01/2026 - 11:42:35
+
+Número de controle: E60746948202601271442Z3700ULyGR7
+
+
+Dados de quem pagou
+
+Nome: FULANO DE TAL
+
+CPF: ***.466.561-**
+
+
+Esta transação foi feita via App Bradesco
+
+                                                        Autenticação
+   BXCgqnrd bJksWG54 rkqmB?C* @Gh7Dzc1 KnuoQ?gg ...

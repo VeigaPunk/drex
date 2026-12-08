@@ -1,0 +1,91 @@
+{
+  "bank": "Woovi (OpenPix) — WOOVI IP LTDA. / WOOVI INSTITUIÇÃO DE PAGAMENTO LTDA.",
+  "slug": "woovi",
+  "ispb": ["54811417"],
+  "segments": {
+    "personal": false,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mixed",
+    "received_list": "yes",
+    "payload_deviations": [
+      "No BCB API Pix: Woovi's own FAQ says its API is not the Banco Central API Pix; the OpenAPI has 87 proprietary paths and no /cob, /cobv, /pix or PUT /webhook/{chave}.",
+      "No {\"pix\":[...]} envelope: received-Pix callbacks are a single object {event, charge, pix, company, account, refunds}.",
+      "e2e sits at pix.endToEndId (callback schema also allows pix.raw.endToEndId); the Transaction resource exposes both endToEndId and endToEndID.",
+      "Amounts are integer cents in value/charge.value (example 1000 = R$ 10.00), not the decimal string valor; pix.raw.valor keeps the BCB-style string.",
+      "Timestamps are ISO 8601 in time (2024-10-11T18:32:04.840Z), not horario; pix.raw.horario keeps the original value.",
+      "Payer is a structured object pix.payer {name, taxID:{taxID,type}, email, phone, correlationID, address}; infoPagador is a separate free-text string.",
+      "txid is charge.transactionID (also pix.charge.transactionID / pix.transactionID), not root txid; the key is charge.pixKey, not chave.",
+      "No devolucoes[] array: refunds arrive as a separate OPENPIX:TRANSACTION_REFUND_RECEIVED event with pix.endToEndId (D...), pix.partial, and a refunds=[] that is empty in every official example.",
+      "A second received-Pix shape exists for Pix avulso: the documented example has pix without endToEndId, only time/value/transactionID/infoPagador/customer/payer.",
+      "Sent-Pix callbacks use a third envelope {event, payment, transaction, error?} with e2e at transaction.endToEndId.",
+      "No fixed callback path suffix; the URL is fully user-defined and is test-called when the webhook is saved.",
+      "Signature headers are proprietary: x-webhook-signature (RSA-SHA256 with an environment public key) and X-OpenPix-Signature (HMAC-SHA1 with the per-webhook secret); authorization header and optional IP allowlist also exist, no mTLS.",
+      "Schema inconsistencies: callback pix.value is declared string but all examples are numbers; Transaction.status is described as a 'type' and its enum is CREATED/CONFIRMED/REFUNDED/PARTIAL_REFUND/IN_PROCESSING/REJECTED while Transaction.type is PAYMENT/WITHDRAW/REFUND/FEE/INTERNAL_TRANSFER/BALANCE_BLOCK/BALANCE_UNBLOCK/REVERSAL.",
+      "Webhook creation path is inconsistent: OpenAPI and Redoc use POST /api/v1/webhook, while the API tutorial example uses POST /api/openpix/v1/webhook."
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.openpix.com.br/api"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://developers.openpix.com.br/api#tag/payment-%28request-access%29"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://developers.openpix.com.br/api#tag/statement"
+  },
+  "receipt": {
+    "share_formats": ["unknown"],
+    "e2e_label": "ID da Transação (modal/print receipt; help center equates it with EndToEndId); endToEndId in the 2026-08 PDF technical section",
+    "emails_receipt": "yes",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "No direct path: Woovi's own onboarding requires CNPJ and the terms define the user as a pessoa jurídica; individuals exist only as customers of a BaaS partner's white-label product, where the partner's API and webhooks are the only machine access. Without a partner, the only personal-side artifact carrying the e2e is the payer's receipt (print/save PDF), and Woovi is absent from the Open Finance Brasil directory so no regulated aggregator can pull the account.",
+    "company": "Open a Woovi PJ account with CNPJ (activation up to 48h), create an API app and AppID (2FA), take charges via POST /api/v1/charge or static QR and consume OPENPIX:TRANSACTION_RECEIVED webhooks reading pix.endToEndId, backfill with GET /api/v1/transaction (100/page, start/end), request Pix Out access from support and send via POST /api/v1/payment (autoApprove) reconciling with OPENPIX:MOVEMENT_CONFIRMED transaction.endToEndId and GET /api/v1/payment, and fetch PDFs with GET /api/v1/receipt/{pix-in|pix-out|pix-refund}/{e2e}. Do not use GET /api/v1/statement for the e2e: it has no e2e and no counterparty."
+  },
+  "drex_work": [
+    "Add a Woovi received-Pix webhook adapter: accept the {event, charge, pix, company, account, refunds} envelope, branch on event, verify x-webhook-signature (RSA-SHA256, environment public key) and/or X-OpenPix-Signature (HMAC-SHA1, per-webhook secret), optionally check the Authorization header, and never require mTLS.",
+    "Map received Pix: pix.endToEndId -> e2e_id, pix.value (cents) -> amount_cents, pix.time -> occurred_at, pix.infoPagador -> info_pagador, pix.payer.name/taxID.taxID/taxID.type -> counterparty, charge.transactionID -> txid, charge.pixKey -> pix_key, company.taxID -> account_holder_doc, account.clientId -> account_ref; tolerate a missing pix.endToEndId (Pix avulso example) and fall back to GET /api/v1/transaction by transactionID.",
+    "Add a puller for GET /api/v1/transaction with start/end (RFC3339), type, hasWebhook, skip/limit<=100; accept both endToEndId and endToEndID; dedupe by e2e; ingest type PAYMENT/WITHDRAW as Pix, and keep FEE/INTERNAL_TRANSFER/BALANCE_BLOCK/BALANCE_UNBLOCK/REVERSAL as non-Pix ledger rows.",
+    "Add outgoing-Pix reconciliation: GET /api/v1/payment plus GET /api/v1/transaction?type=PAYMENT; handle OPENPIX:MOVEMENT_CONFIRMED/FAILED/REMOVED with transaction.endToEndId; do not treat POST /api/v1/transfer as a Pix Out source because its response carries only value/time/correlationID and no e2e.",
+    "Add a receipt parser for GET /api/v1/receipt/{pix-in|pix-out|pix-refund}/{endToEndId} (application/pdf): accept labels ID da Transação, ID da transação, EndToEndId, endToEndId and EndToEndID; join wrapped/truncated ID lines seen in the old refund screenshots; try the PDF text layer first and fall back to OCR; store receiptType with the e2e so D... refunds are not mistaken for E... payments.",
+    "Normalize identity on ISPB 54811417 and CNPJ 54.811.417/0001-63 with aliases WOOVI IP LTDA., WOOVI INSTITUIÇÃO DE PAGAMENTO LTDA., WOOVI INSTITUIÇÃO DE PAGAMENTO S.A., OpenPix and Woovi; bank code 694 is display-only, never a key.",
+    "Register webhooks through POST /api/v1/webhook (also try the legacy /api/openpix/v1/webhook path) with an HTTPS URL that answers a save-time test call; expect 8 delivery attempts with exponential backoff (10*2^n seconds) and a 100s timeout, and surface Transaction.webhookSent {status,isRetry} in operations.",
+    "Do not build an Open Finance or aggregator path for Woovi: it is absent from the Open Finance Brasil directory (105 participants checked) and no public aggregator listing includes it; if a BaaS partner is onboarded, integrate that partner's API separately.",
+    "Optionally evaluate the Woovi MCP at https://mcp.woovi.com/mcp (OAuth, scoped read tools for transactions/webhooks, 60 read calls/min) for human/agent troubleshooting only, not as the server-side ingestion path.",
+    "Treat GET /api/v1/statement and GET /api/v1/subaccount/{id}/statement as balance/ledger checks only: their documented fields are id/time/description/balance/value/type/transactionId (plus operationType on subaccounts) with no e2e and no counterparty."
+  ],
+  "cost_notes": "No monthly fee or setup for the standard PJ account (activation up to 48h). Receiving Pix: 0.80% per confirmed Pix under the percentage plan, floor R$ 0.50 and cap R$ 5.00, or R$ 0.85 flat under the fixed plan. Pix Out: R$ 1.00 per confirmed payment and requires manual activation via platform chat. Withdrawal: R$ 1.00, free at R$ 500.00 and above; refunds free; Pix by e-mail free. Legacy FAQ also lists R$ 0.50 for a Pix avulso sent directly to the random key. BaaS: R$ 30,000 one-time setup plus volume pricing from R$ 0.85 down to R$ 0.10 per Pix In and R$ 1.00 per Pix Out, under a sales contract.",
+  "confidence": "medium",
+  "unverified": [
+    "Maximum start/end window and retention of GET /api/v1/transaction are not documented; only the 100-per-page limit is published.",
+    "API data retention is not documented; the account contract only guarantees at least 12 months of access to transactions (extrato).",
+    "GET /api/v1/statement has no successful response example (example is null); runtime fields beyond the documented 7 cannot be excluded.",
+    "The API receipt PDF's text layer was not verified against a real sample; the platform print-to-PDF path and the 2026 component-based PDF suggest text, but no PDF file is public.",
+    "Whether e-mailed receipts carry a PDF attachment, a link or inline HTML is not documented.",
+    "Which webhook creation path is live could not be tested: production api.openpix.com.br returns a Cloudflare 403 challenge to curl; OpenAPI says /api/v1/webhook while the tutorial says /api/openpix/v1/webhook.",
+    "Whether the documented Pix avulso payload really omits endToEndId or the example was trimmed could not be verified with a real callback.",
+    "MEI eligibility is not explicitly documented; the contract only requires an active CNPJ.",
+    "Aggregator coverage (Pluggy, Belvo, Celcoin, Klavi, Openi) could not be enumerated because their institution lists sit behind authenticated APIs; only public pages/search were checked and none listed Woovi.",
+    "Woovi's Open Finance role could not be double-checked on openfinancebrasil.org.br because the site returned HTTP 403 from this network; the absence was checked only in the official directory JSON.",
+    "The mapping between COMPE bank code 694 and ISPB 54811417 is stated separately by Woovi and BCB, not in one official cross-reference.",
+    "Refund e2e formatting (D + ISPB + timestamp + random) is based on examples and was not confirmed against a BCB rule or a real refund."
+  ]
+}

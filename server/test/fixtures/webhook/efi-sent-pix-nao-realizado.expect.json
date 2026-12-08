@@ -1,0 +1,29 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-sent-pix-nao-realizado.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "Rejected send: horario is null and the money never moved. Nothing may be stored; any rejection reason is acceptable as long as the row is absent. Expectation corrected: an unsettled sent Pix is skipped with no result, not rejected."
+}

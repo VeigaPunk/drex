@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "caixa-standard.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E00360305202612070920caixa001xxx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E00360305202612070920caixa001xxx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 25000,
+        "occurred_at": "2026-12-07T09:20:11.482Z",
+        "txid": "CX202612070920abcdefghij12345",
+        "refund_of": null,
+        "description": "Pix recebido",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "An empty devolucoes array is legal. Caixa only notifies Pix carrying a txid, which this has."
+}

@@ -1,0 +1,67 @@
+{
+  "data": [
+    {
+      "transactionId": "BANK-PIX-0001",
+      "completedAuthorisedPaymentType": "TRANSACAO_EFETIVADA",
+      "creditDebitType": "DEBITO",
+      "transactionName": "PIX ENVIADO",
+      "type": "PIX",
+      "transactionAmount": {"amount": "100.0400", "currency": "BRL"},
+      "transactionDateTime": "2026-12-07T18:12:03.000Z",
+      "partieCnpjCpf": "12345678000195",
+      "partiePersonType": "PESSOA_JURIDICA",
+      "partieCompeCode": "341",
+      "codeISPB": "60701190"
+    },
+    {
+      "transactionId": "E18236120202612071812s0a1b2c3d4e",
+      "completedAuthorisedPaymentType": "TRANSACAO_EFETIVADA",
+      "creditDebitType": "CREDITO",
+      "transactionName": "PIX RECEBIDO",
+      "type": "PIX",
+      "transactionAmount": {"amount": "100.00", "currency": "BRL"},
+      "transactionDateTime": "2026-12-07T18:12:03.000Z",
+      "partieCnpjCpf": "52998224725",
+      "partiePersonType": "PESSOA_NATURAL",
+      "codeISPB": "60746948"
+    },
+    {
+      "transactionId": "TED-1",
+      "completedAuthorisedPaymentType": "TRANSACAO_EFETIVADA",
+      "creditDebitType": "DEBITO",
+      "transactionName": "TED",
+      "type": "TED",
+      "transactionAmount": {"amount": "10.00", "currency": "BRL"},
+      "transactionDateTime": "2026-12-07T18:12:03.000Z"
+    },
+    {
+      "transactionId": "PENDING-1",
+      "completedAuthorisedPaymentType": "TRANSACAO_PROCESSANDO",
+      "creditDebitType": "DEBITO",
+      "transactionName": "PIX PENDENTE",
+      "type": "PIX",
+      "transactionAmount": {"amount": "10.00", "currency": "BRL"},
+      "transactionDateTime": "2026-12-07T18:12:03.000Z"
+    },
+    {
+      "transactionId": "FRACTION-1",
+      "completedAuthorisedPaymentType": "TRANSACAO_EFETIVADA",
+      "creditDebitType": "DEBITO",
+      "transactionName": "PIX FRACIONADO",
+      "type": "PIX",
+      "transactionAmount": {"amount": "1.234", "currency": "BRL"},
+      "transactionDateTime": "2026-12-07T18:12:03.000Z"
+    },
+    {
+      "transactionId": "USD-1",
+      "completedAuthorisedPaymentType": "TRANSACAO_EFETIVADA",
+      "creditDebitType": "DEBITO",
+      "transactionName": "PIX USD",
+      "type": "PIX",
+      "transactionAmount": {"amount": "10.00", "currency": "USD"},
+      "transactionDateTime": "2026-12-07T18:12:03.000Z"
+    }
+  ],
+  "links": {"self": "https://api.banco.example/open-banking/accounts/v2/accounts/account-1/transactions"},
+  "meta": {"requestDateTime": "2026-12-07T19:00:00Z"}
+}

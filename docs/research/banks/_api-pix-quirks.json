@@ -1,0 +1,524 @@
+{
+  "psps": [
+    {
+      "name": "Banco do Brasil",
+      "callback_path_suffix": "/pix (presumed from BCB; no official field-level webhook sample could be loaded)",
+      "envelope": "{\"pix\":[...]} presumed BCB shape; official docs are login/marketing-gated and returned no sample",
+      "field_deviations": [
+        "Path prefix is /pix/v2 (community adapter: vippix/BancoDoBrasil.cs:43-49) and was reported as /v1 (psp-list-76.txt:13), not the bare /v2 of the BCB spec",
+        "Requires a non-standard developer application key: community SDK sends gw-dev-app-key (sandbox) / gw-app-key (production) as a query parameter (sdk-api-pix-bb/lib/Api/QrCodesApi.php:337; sdk-api-pix-bb/README.md:62-72), while a customer report names the header X-Developer-Application-Key (issues/435.comments.json)",
+        "Production requires mTLS per community adapter (vippix/BancoDoBrasil.cs:52); a 2021 report claimed BB had no mTLS and a 2026 report says BB imposes certificate requirements for webhooks (issue #670)",
+        "Development environment treats all accesses as a single account (psp-list-76.txt:36)"
+      ],
+      "auth_in_practice": "OAuth2 client_credentials + mTLS in production + developer application key (query param or header, generation-dependent)",
+      "registration_probe": "unknown; no public evidence of a test POST",
+      "retries": "unknown",
+      "token_endpoint": "https://oauth.bb.com.br/oauth/token (prod) / https://oauth.hm.bb.com.br/oauth/token (homolog) (vippix/BancoDoBrasil.cs:47-49); community SDK also uses https://oauth.sandbox.bb.com.br/oauth/token (sdk-api-pix-bb/README.md:68)",
+      "surprises": [
+        "Two different names/placements for the app key (gw-dev-app-key query vs X-Developer-Application-Key header)",
+        "FAPI/CIB profile (https://www.bb.com.br/site/developers/api-pix/)",
+        "Sandbox collapses tenancy"
+      ],
+      "evidence_urls": [
+        "https://www.bb.com.br/site/developers/api-pix/",
+        "https://github.com/DBSeller/sdk-api-pix-bb",
+        "https://github.com/bacen/pix-api/issues/435",
+        "https://github.com/bacen/pix-api/issues/670",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Itaú Unibanco",
+      "callback_path_suffix": "/pix appended to the registered URL (third-party adapter comment: sistem-atc/bank-sdk src/Banks/Itau/Endpoints/RecebimentosPix/WebhookMethods.php); the official OpenAPI has no callbacks object",
+      "envelope": "{\"pix\":[...]} presumed; no official callback example in the mirrored OpenAPI",
+      "field_deviations": [
+        "Every operation requires the non-standard header x-itau-apikey (UUID), in addition to OAuth2 (itau/spec.json:1, JSON pointer #/components/parameters/x-itau-apikey)",
+        "OAuth2 security scheme declares an empty scopes object and tokenUrl https://oauthd.itau/identity/connect/token (itau/spec.json#/components/securitySchemes/OAuth2), so BCB scope names cannot be requested",
+        "Legacy registration used the CNPJ as the {chave} path segment: PUT .../pix_recebimentos/v2/webhook/{CNPJ}, with one URL per application and only CNPJ keys working (https://github.com/bacen/pix-api/discussions/411, comment 2021-11-29)",
+        "Manual agency/account transfers are explicitly not notified (itau/spec.json:1, JSON pointer #/paths/~1webhook~1{chave}/put/description)",
+        "Optional x-correlationID and sandbox-only x-sandbox-token headers (itau/spec.json; vippix/Itau.cs:45)"
+      ],
+      "auth_in_practice": "OAuth2 client_credentials over mTLS in production + x-itau-apikey; sandbox has no certificate and adds x-sandbox-token (vippix/Itau.cs:43-45)",
+      "registration_probe": "unknown; no documented test POST",
+      "retries": "unknown",
+      "token_endpoint": "Spec: https://oauthd.itau/identity/connect/token (itau/spec.json); adapters: https://sts.itau.com.br/as/token.oauth2 (prod), https://devportal.itau.com.br/api/jwt (sandbox) (vippix/Itau.cs:37-39)",
+      "surprises": [
+        "API docs are visible only to registered users (psp-list-76.txt:36)",
+        "Old CA bundle URL https://developer.itau.com.br/docs/ca-cert.zip now fails TLS handshake (curl exit 35)",
+        "Registration path key vs Pix key mismatch (CNPJ historically)"
+      ],
+      "evidence_urls": [
+        "https://devportal.itau.com.br/nossas-apis/itau-ep9-gtw-pix-recebimentos-ext-v2",
+        "https://github.com/bacen/pix-api/discussions/411",
+        "https://github.com/bacen/pix-api/issues/313",
+        "https://github.com/alrope/formly-tailwind/blob/main/Api%20Itau/itau_ep9_gtw_pix_recebimentos_ext_v2_d76f11dc9d.json"
+      ]
+    },
+    {
+      "name": "Bradesco",
+      "callback_path_suffix": "{webhookUrl}/pix (explicit in the 2020 manual, bradesco-pix-200.txt:2861-2864); the 2026 manual only says the endpoint must accept POST (bradesco-111.txt:5228-5236)",
+      "envelope": "{\"pix\":[...]}; the 2026 example adds pagador{cpf|cnpj,nome} inside each item (bradesco-111.txt:5211-5225)",
+      "field_deviations": [
+        "2020 table renames endToEndId→e2edId, txid→tx_id, Horário→ capitalized, infoPagador→informacao.pagador, and devolucoes array→devolucao object (bradesco-pix-200.txt:2878,2898,1436,2960); the same PDF example uses the standard names (bradesco-pix-200.txt:2715-2755)",
+        "2026 field table uses dotted paths pix.nome.pagador, pix.cpf.pagador, pix.cnpj.pagador and marks them required (bradesco-111.txt:5244-5265)",
+        "Adds a pagador object absent from the BCB Pix schema (bradesco-111.txt:5211-5225)",
+        "2020 registration is PUT /webhook (no {chave}) and returns 201 (bradesco-pix-200.txt:2800-2820); 2026 is PUT /v2/webhook/{chave_pix} and returns 200 (bradesco-111.txt:5095-5135)"
+      ],
+      "auth_in_practice": "mTLS with an OV/EV client certificate whose CN is the callback URL, minimum 1 year, sent zipped by e-mail to governancaapis@bradesco.com.br; Bradesco's own certificate must be trusted (bradesco-111.txt:5317-5360). Issue #670 reports a CN containing razão social + CNPJ, which the 1.1.1 FAQ applies to the API certificate while the webhook certificate needs CN=URL",
+      "registration_probe": "Sandbox: fixed test dataset previously configured in the collection; it does not generate events and is only an API contract test. Production: certificate registration by e-mail, SLA up to 5 business days (bradesco-111.txt:5085-5095,5342)",
+      "retries": "unknown",
+      "token_endpoint": "Pix: POST https://qrpix.bradesco.com.br/v2/oauth/token with Basic auth; Open API: POST /auth/server-mtls/v2/token with credentials in the body (sistem-atc/bank-sdk config/banks.php, bradesco oauth section; vippix/Bradesco.cs:32-37)",
+      "surprises": [
+        "Two OAuth authorizers for different product families",
+        "Registration test is sandbox-only and fake",
+        "DV certificates are explicitly rejected",
+        "Field naming differs between the table and the example of the same PDF"
+      ],
+      "evidence_urls": [
+        "https://assets.bradesco/content/dam/portal-bradesco/gestao-api-payments/API_PIX_GERA%C3%87%C3%83O_DE_QR_CODE_INGLES_V1.1.1.pdf",
+        "https://assets.bradesco/content/dam/portal-bradesco/pix/assets/docs/api_pix_200.pdf",
+        "https://github.com/bacen/pix-api/issues/670",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Santander",
+      "callback_path_suffix": "unknown (documentation is login/JS-gated)",
+      "envelope": "unknown",
+      "field_deviations": [
+        "Homologação uses /sandbox in the URL instead of a -h hostname (psp-list-76.txt:17,32)",
+        "Requires an extra parameter in violation of either API Pix or OAuth 2.0 (psp-list-76.txt:36)"
+      ],
+      "auth_in_practice": "OAuth2 client_credentials + mTLS in production/pre-production; sandbox has no certificate. Token request puts grant_type in the query string and client_id/client_secret in the form (vippix/Santander.cs:60-71)",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "https://trust-pix.santander.com.br/oauth/token (prod), https://trust-pix-h.santander.com.br/oauth/token (pre-prod), https://pix.santander.com.br/sandbox/oauth/token (homolog) (vippix/Santander.cs:47-51)",
+      "surprises": [
+        "Three environments with different hosts and certificate requirements",
+        "grant_type in query string",
+        "Webhook trust bundle was published at bundle-pix.api.webhook.santander.com.br (repo research cite; original announcement page is a JS shell today)"
+      ],
+      "evidence_urls": [
+        "https://developer.santander.com.br/api/visao-geral/pix-visao-geral",
+        "https://developer.santander.com.br/blog/generation-qrcode-webhook",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Sicoob",
+      "callback_path_suffix": "unknown (official portal is a SPA and its API catalog returns 401)",
+      "envelope": "unknown; presumed BCB",
+      "field_deviations": [
+        "Requires an additional parameter in violation of API Pix or OAuth 2.0, parameter name not published (psp-list-76.txt:36)",
+        "Production token request has no client_secret; client identity comes from the e-CNPJ mTLS certificate (vippix/Sicoob.cs:18-24)",
+        "Sandbox uses a fixed portal token valid 24h, no token request and no certificate (vippix/Sicoob.cs:28-63)"
+      ],
+      "auth_in_practice": "Production: mTLS with e-CNPJ + Keycloak token without client_secret. Sandbox: fixed bearer token from the portal",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "https://auth.sicoob.com.br/auth/realms/cooperado/protocol/openid-connect/token (vippix/Sicoob.cs:28)",
+      "surprises": [
+        "No client_secret in production",
+        "Fixed sandbox token",
+        "Centralized API but accounts belong to individual singulares, so the ISPB is not 02038232 for every key",
+        "Public API catalog at https://api.sicoob.com.br/portal-developers/v2/apis returns 401 {\"httpMessage\":\"Unauthorized\"}"
+      ],
+      "evidence_urls": [
+        "https://developers.sicoob.com.br/portal/",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Sicredi",
+      "callback_path_suffix": "/pix (presumed from BCB; the official guide reproduces the BCB PUT /webhook/{chave} contract but gives no callback sample)",
+      "envelope": "{\"pix\":[...]} presumed BCB",
+      "field_deviations": [
+        "Token response documents expires_in as milliseconds but the example is 3599, i.e. seconds (sicredi-pix.txt:348)",
+        "Cobrança imediata moved to /api/v3 while Pix, refund and webhook remain /api/v2 (vippix/Sicredi.cs:48-55)",
+        "The guide is issued under the Sicredi Matriz CNPJ but accounts belong to cooperadas (psp-list-76.txt:36)"
+      ],
+      "auth_in_practice": "OAuth2 client_credentials + mTLS; TLS 1.2+ on port 443 with a public-CA server certificate, CN recommended to equal the domain; the receiver must trust Sicredi's full chain and may optionally validate webhook-sicredi.CER (sicredi-pix.txt:478-492)",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "https://api-pix.sicredi.com.br/oauth/token (prod) / https://api-pix-h.sicredi.com.br/oauth/token (homolog); Basic auth, form body, scopes separated by space or + (sicredi-pix.txt:305-348)",
+      "surprises": [
+        "expires_in unit is documented wrong",
+        "Client certificate is delivered as .CER plus the full chain plus .KEY, not P12",
+        "ISPB mismatch between head office and cooperadas"
+      ],
+      "evidence_urls": [
+        "https://www.sicredi.com.br/media/produtos/filer_public/2024/12/23/guia-tecnico-integracoes-api-pix-sicredi.pdf",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Banco Inter",
+      "callback_path_suffix": "exact registered URL, no /pix suffix (phpay/inter.md:165-176)",
+      "envelope": "bare JSON array at the root, e.g. [{\"endToEndId\":...}] — not {\"pix\":[...]} (phpay/inter.md:191-205; phpay/webhooks.md:132)",
+      "field_deviations": [
+        "Root is an array, so a spec-shaped parser silently returns zero events (phpay/inter.md:191-205)",
+        "devolucoes is an object, not an array (phpay/inter.md:207-215)",
+        "componentesValor.original.valor is a number 100 while valor is the string \"110.00\" in Inter's own example (phpay/inter.md:191-215)",
+        "x-conta-corrente header is required only when the application is linked to more than one account (phpay/inter.md:230-240)",
+        "Inter does not list Pix received by key with txid and does not fire the webhook for them (psp-list-76.txt:36)"
+      ],
+      "auth_in_practice": "mTLS on every request, including the token request; certificate is a .crt + .key pair (phpay/inter.md:33-45). No webhook signature",
+      "registration_probe": "unknown; no test POST documented",
+      "retries": "4 automatic retries at 20, 30, 60 and 120 minutes; then only retryCallbacks (up to 50 txids per call); delivery log exposes sucesso, httpStatus, mensagemErro, numeroTentativa (phpay/inter.md:169-183)",
+      "token_endpoint": "https://cdpj.partners.bancointer.com.br/oauth/v2/token (prod) / https://cdpj-sandbox.partners.uatinter.co/oauth/v2/token (sandbox); credentials in form body; scope mandatory; 5 token calls per minute; ~1h validity (vippix/Inter.cs:33-49; phpay/inter.md:60-72)",
+      "surprises": [
+        "Bare array body",
+        "devolucoes as object",
+        "No /pix suffix despite the BCB callback expression",
+        "GET /webhook is listed in the error taxonomy but not served",
+        "Token is scope-specific and rate-limited to 5/min"
+      ],
+      "evidence_urls": [
+        "https://developers.inter.co/references/pix",
+        "https://developers.inter.co/docs/webhooks/callback-webhook",
+        "https://github.com/phpay-io/phpay/blob/develop/docs/inter.md",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Efí",
+      "callback_path_suffix": "/pix is appended to the registered URL; a ?ignorar= parameter disables the append (efi-webhooks.txt:935-940)",
+      "envelope": "{\"pix\":[...]} for receipts or {\"devolucoes\":[...]} for refunds; no event name; devolucoes may be an object or an array (phpay/webhooks.md:130,147)",
+      "field_deviations": [
+        "Registration returns 201, not BCB 200 (efi-webhooks.txt:940-960)",
+        "GET /webhook requires inicio and fim, which BCB marks optional (efi-webhooks.txt:1100-1120)",
+        "One URL may serve several keys, but one key may have only one URL (efi-webhooks.txt:930-934)",
+        "Refund-only notifications lack the parent Pix object (phpay/webhooks.md:130)",
+        "devolucoes may be a single object in the official pixWebhook1 example (docs/research/bcb-pix-api.md:781)"
+      ],
+      "auth_in_practice": "mTLS is the only normative auth; additionally an IP allowlist 34.193.116.226 and an optional HMAC placed in the registered URL query string are documented (efi-webhooks.txt:903-929). No signature header",
+      "registration_probe": "Yes: a test notification is sent on registration; Efí first sends a request WITHOUT a client certificate and expects the server to reject it, then performs the mTLS handshake; TLS 1.2 minimum; errors include 'A autenticação de TLS mútuo não está configurada na URL informada', 'A URL informada está inacessível', timeout and errno strings (efi-webhooks.txt:20-35,935-975)",
+      "retries": "unknown; error catalogue only reports connection-level failures",
+      "token_endpoint": "https://pix.api.efipay.com.br/oauth/token (prod) / https://pix-h.api.efipay.com.br/oauth/token (homolog); token request sends credentials as JSON, not form-urlencoded (vippix/Efi.cs:35-49)",
+      "surprises": [
+        "Registration probe uses a certificate-less request",
+        "?ignorar= is a URL-level hack to suppress /pix",
+        "201 on create",
+        "GET /webhook requires dates",
+        "HMAC lives in the URL, not in a header"
+      ],
+      "evidence_urls": [
+        "https://dev.efipay.com.br/docs/api-pix/webhooks",
+        "https://certificados.efipay.com.br/webhooks/certificate-chain-prod.crt",
+        "https://github.com/phpay-io/phpay/blob/develop/docs/webhooks.md",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "PagBank / PagSeguro",
+      "callback_path_suffix": "exact URL per order via notification_urls; no /webhook/{chave} and no suffix (pagbank-webhooks.md:17)",
+      "envelope": "full order object with id, reference_id, charges[] and qr_code[]; no event field; the event type must be inferred from charges[].status (pagbank-webhooks.md:20-90; phpay/webhooks.md:131)",
+      "field_deviations": [
+        "No top-level event/type field (pagbank-webhooks.md:20-90)",
+        "endToEndId is nested as charges[].payment_method.pix.end_to_end_id, with underscores (pagbank-webhooks.md:80-90)",
+        "amounts are integer cents (e.g. 500), not decimal strings (pagbank-webhooks.md:20-90)",
+        "timestamps carry a -03:00 offset, not Z (pagbank-webhooks.md:20-90)",
+        "Webhook is per order, configured at order creation, not per Pix key (pagbank-webhooks.md:17)"
+      ],
+      "auth_in_practice": "x-authenticity-token = SHA-256 of account token + '-' + raw request body; the body must not be reformatted (pagbank-auth.md:20-36,80-84). No mTLS",
+      "registration_probe": "none; saving notification_urls is enough (pagbank-webhooks.md:17)",
+      "retries": "unknown",
+      "token_endpoint": "PagBank platform token (Orders API); the same account token is used for the webhook hash (pagbank-auth.md:20-36)",
+      "surprises": [
+        "No event name",
+        "Cents",
+        "Deep e2e path",
+        "The BCB-compatible PagSeguro API Pix and the proprietary Orders webhook are different products"
+      ],
+      "evidence_urls": [
+        "https://developer.pagbank.com.br/reference/webhooks",
+        "https://developer.pagbank.com.br/reference/confirmar-autenticidade-da-notificacao",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Mercado Pago",
+      "callback_path_suffix": "exact application URL or per-payment notification_url; no suffix",
+      "envelope": "thin event {\"id\",\"live_mode\",\"type\",\"action\",\"data\":{\"id\"}}; the resource must be fetched again (mp-webhooks.md, 'Validate notification origin')",
+      "field_deviations": [
+        "Only data.id is delivered; no payment status and no e2e (mp-webhooks.md; https://www.mercadopago.com.br/developers/pt/docs/your-integrations/notifications/webhooks)",
+        "data.id must be read from the URL query string for signature validation (mp-webhooks.md; https://www.mercadopago.com.br/developers/pt/docs/your-integrations/notifications/webhooks)",
+        "Pix payment response exposes point_of_interaction.transaction_data.qr_code/qr_code_base64 and transaction_details.transaction_id=null, but no endToEndId or txid (mp-pix.md:366)",
+        "No BCB API Pix at all: no control over txid and no E2EID (issues/76.comments.json, comment 2021-05-28; https://github.com/bacen/pix-api/issues/76)"
+      ],
+      "auth_in_practice": "x-signature: ts=...,v1=..., HMAC-SHA256 over the manifest 'id:[data.id];request-id:[x-request-id];ts:[ts]'; QR Code notifications cannot be verified with x-signature at all (mp-webhooks.md; mp-addinfo QR Code section)",
+      "registration_probe": "none documented",
+      "retries": "General topics retry; special topics such as stop_delivery_op_wh are lost unless answered 200/201, with no retry (mp-addinfo, 'Fraud alerts')",
+      "token_endpoint": "Platform OAuth bearer token; no per-PSP BCB token endpoint",
+      "surprises": [
+        "Thin event requires a second API call",
+        "QR notifications cannot be signature-verified",
+        "Pix has no e2e id",
+        "Special topics have no retry"
+      ],
+      "evidence_urls": [
+        "https://www.mercadopago.com.br/developers/pt/docs/your-integrations/notifications/webhooks",
+        "https://www.mercadopago.com.br/developers/pt/docs/checkout-api-payments/integration-configuration/integrate-pix",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Asaas",
+      "callback_path_suffix": "exact configured URL; no suffix",
+      "envelope": "{\"id\",\"event\",\"dateCreated\",\"account\",\"payment\":{...}}; e.g. PAYMENT_RECEIVED (asaas/docs_receba-eventos-do-asaas-no-seu-endpoint-de-webhook.md:17-40; asaas/webhook-para-cobrancas.md:88-121)",
+      "field_deviations": [
+        "payment.pixTransaction is a string identifier, not the Pix endToEndId (asaas/p-retrieve-a-single-payment.md:534)",
+        "pixQrCodeId identifies the static QR code, not the payment (asaas/p-retrieve-a-single-payment.md:543)",
+        "Only payouts expose endToEndIdentifier (asaas/docs_webhook-para-transferencias.md:83)",
+        "dateCreated uses 'YYYY-MM-DD HH:MM:SS' with no timezone (asaas/docs_receba-eventos...md:17-40)",
+        "value is a decimal number in reais, not a string (asaas/webhook-para-cobrancas.md:88-121)"
+      ],
+      "auth_in_practice": "Static header asaas-access-token equal to the customer-defined authToken (returned only once at creation). The API itself uses an access_token header, not Bearer (asaas/criar-novo-webhook-pela-api.md:73-95; asaas/docs_autenticação-1.md:15)",
+      "registration_probe": "none; POST /v3/webhooks (or panel) stores the URL and authToken (asaas/criar-novo-webhook-pela-api.md)",
+      "retries": "Retries until delivered; after 15 consecutive failures the webhook queue may be interrupted (asaas/docs_receba-eventos...md:209)",
+      "token_endpoint": "No OAuth; API key in access_token header (asaas/docs_autenticação-1.md:15)",
+      "surprises": [
+        "No e2e id on received Pix",
+        "No timezone in dateCreated",
+        "authToken is shown only once",
+        "sendType SEQUENTIALLY / NON_SEQUENTIALLY controls ordering (asaas/criar-novo-webhook-pela-api.md:68-69)"
+      ],
+      "evidence_urls": [
+        "https://docs.asaas.com/docs/receba-eventos-do-asaas-no-seu-endpoint-de-webhook",
+        "https://docs.asaas.com/docs/webhook-para-cobrancas",
+        "https://docs.asaas.com/reference/criar-novo-webhook-pela-api",
+        "https://github.com/bacen/pix-api/issues/560"
+      ]
+    },
+    {
+      "name": "Banrisul",
+      "callback_path_suffix": "/pix (official page renders the BCB 2.10.0 spec, including POST {webhookUrl}/pix)",
+      "envelope": "{\"pix\":[...]} (BCB spec as rendered by Banrisul)",
+      "field_deviations": [
+        "No documented route or field deviation; the official page is the BCB API Pix 2.10.0 spec with Banrisul hosts (banrisul-pix2.txt:1-30,1637)",
+        "Token credentials placement conflicts: official docs say Authorization: Basic (banrisul-pix2.txt:197-210), while the community adapter sends client_id/client_secret in the form body (vippix/Banrisul.cs:36-40)"
+      ],
+      "auth_in_practice": "mTLS hosts (mtls-api.banrisul.com.br); OAuth2 client_credentials with the full BCB scope list including webhook.read/webhook.write",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "https://mtls-api.banrisul.com.br/auth/oauth/v2/token (prod) / https://mtls-api-h.banrisul.com.br/auth/oauth/v2/token (homolog) (banrisul-pix2.txt:187-196)",
+      "surprises": [
+        "The 'Banrisul API Pix' page is literally the BCB spec, not a Banrisul field dictionary",
+        "Token host equals API host (mtls-api), unlike the usual oauth.* pattern",
+        "Bank ISPB is not in server/data/participants.json (only BANRISUL PAGAMENTOS IP 92934215)"
+      ],
+      "evidence_urls": [
+        "https://developers.banrisul.com.br/pages/docs/clientes-banrisul/api-pix-v2.10.0.html",
+        "https://developers.banrisul.com.br/BPI/link/catalogo-apis.html"
+      ]
+    },
+    {
+      "name": "Caixa Econômica Federal",
+      "callback_path_suffix": "unknown",
+      "envelope": "unknown",
+      "field_deviations": [
+        "GET /pix and /webhook/{chave} appear only in the error catalogue of the Pix Automático manual; the body only documents /rec, /solicrec, /cob, /cobv and /cobr (docs/research/bank-apis-incumbents.md:232,248)",
+        "Authentication is OIDC/OAuth2 + an apikey header; mTLS is not documented (docs/research/bank-apis-incumbents.md:232)"
+      ],
+      "auth_in_practice": "OIDC/OAuth2 + apikey header (repository research); no mTLS documented",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "unknown",
+      "surprises": [
+        "Official manual PDF now fails after 50 redirects (curl exit 47)",
+        "No self-service developer portal found"
+      ],
+      "evidence_urls": [
+        "https://www.caixa.gov.br/empresa/pagamentos-recebimentos/recebimentos/pix-automatico/Documents/api-pix-automatico-manual-tecnico.pdf",
+        "https://www.caixa.gov.br/empresa/pagamentos-recebimentos/recebimentos/pix-automatico/Paginas/default.aspx"
+      ]
+    },
+    {
+      "name": "C6 Bank",
+      "callback_path_suffix": "unknown",
+      "envelope": "unknown; presumed BCB {\"pix\":[...]}",
+      "field_deviations": [
+        "Developer portal https://developers.c6bank.com.br/apis/pix returns 403 Cloudflare (4549 bytes) to non-browser clients",
+        "Community adapter uses /v2/pix base and /v1/auth token, with no scope (vippix/C6Bank.cs:25-34)",
+        "Repository research reports /v2/pix and PUT /webhook/{chave}, OAuth2 + mTLS, C6 Empresas only (vippix/C6Bank.cs:25-34; docs/research/bank-apis-incumbents.md C6 section)"
+      ],
+      "auth_in_practice": "OAuth2 client_credentials + mTLS (repository research); community adapter omits scope (vippix/C6Bank.cs:33-34)",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "https://baas-api.c6bank.info/v1/auth (prod) / https://baas-api-sandbox.c6bank.info/v1/auth (sandbox) (vippix/C6Bank.cs:29-31)",
+      "surprises": [
+        "Portal blocks curl with 403",
+        "Token path is /v1/auth while the API is /v2/pix"
+      ],
+      "evidence_urls": [
+        "https://developers.c6bank.com.br/apis/pix",
+        "https://developers.c6bank.com.br/apis/auth"
+      ]
+    },
+    {
+      "name": "BTG Pactual",
+      "callback_path_suffix": "unknown",
+      "envelope": "unknown",
+      "field_deviations": [
+        "Requires v2.x instead of v2 in the API version, a versioning deviation (psp-list-76.txt:11,31)",
+        "Developer portal URL returns 404 (https://developer.btgpactual.com/portal/docpm#tag/PixCobV2.x)"
+      ],
+      "auth_in_practice": "unknown",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "unknown",
+      "surprises": [
+        "v2.x version requirement",
+        "Portal unavailable"
+      ],
+      "evidence_urls": [
+        "https://developer.btgpactual.com/portal/docpm#tag/PixCobV2.x",
+        "https://github.com/bacen/pix-api/issues/76"
+      ]
+    },
+    {
+      "name": "Stone",
+      "callback_path_suffix": "unknown",
+      "envelope": "unknown",
+      "field_deviations": [
+        "Offers a proprietary API Pix rather than the BCB API (issues/560.json:1; https://github.com/bacen/pix-api/issues/560)",
+        "Developer docs host docs.openbank.stone.com.br no longer resolves (DNS NXDOMAIN); docs.stone.com.br is an investor-relations site (https://docs.openbank.stone.com.br/docs/referencia-da-api/pix/)"
+      ],
+      "auth_in_practice": "unknown",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "unknown",
+      "surprises": [
+        "Documentation host retired",
+        "Listed as non-compliant with the BCB API Pix by issue #560"
+      ],
+      "evidence_urls": [
+        "https://github.com/bacen/pix-api/issues/560",
+        "https://docs.openbank.stone.com.br/docs/referencia-da-api/pix/"
+      ]
+    },
+    {
+      "name": "Cora",
+      "callback_path_suffix": "exact endpoint URL; no suffix",
+      "envelope": "POST with no body, content-length 0; all data in headers: user-agent Cora-Webhook, webhook-event-id, webhook-event-type, webhook-resource-id (cora-notif.md:46-70)",
+      "field_deviations": [
+        "No JSON body at all (cora-notif.md:46)",
+        "Event type is in the webhook-event-type header, e.g. invoice.PAID (cora-notif.md:51-55)",
+        "Trigger is lowercase at registration but uppercase at delivery; compare case-insensitively (cora-notif.md:56-60)",
+        "Only a resource id is delivered; the resource must be fetched again (cora-notif.md:62-70)"
+      ],
+      "auth_in_practice": "No signature; the recommendation is to validate the endpoint and treat headers as the only signal (cora-notif.md)",
+      "registration_probe": "Endpoint registration includes connectionTimeout (default 1000 ms) and readTimeout (default 2000 ms); internal addresses are not delivered (cora-notif.md:95-110)",
+      "retries": "2xx = delivered; 404 or 410 = permanent failure, no retry; any other error/timeout = up to 3 attempts; same URL on multiple endpoints delivers only to the most recent registration (cora-notif.md:95-110)",
+      "token_endpoint": "Platform OAuth / private-key certificate for Integração Direta (cora-llms.txt)",
+      "surprises": [
+        "Header-only notification",
+        "Trigger case mismatch",
+        "404/410 semantics",
+        "1s/2s default timeouts",
+        "No public 'Pix received' webhook; only boleto/transfer/payment events"
+      ],
+      "evidence_urls": [
+        "https://developers.cora.com.br/reference/exemplo-de-post-da-notificação",
+        "https://developers.cora.com.br/reference/qr-code-pix-v2"
+      ]
+    },
+    {
+      "name": "Nubank",
+      "callback_path_suffix": "unknown",
+      "envelope": "unknown",
+      "field_deviations": [
+        "https://nubank.com.br/developers/ returns 404; no public API Pix documentation found"
+      ],
+      "auth_in_practice": "unknown",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "unknown",
+      "surprises": [
+        "No public developer portal for Pix"
+      ],
+      "evidence_urls": [
+        "https://nubank.com.br/developers/"
+      ]
+    },
+    {
+      "name": "Neon",
+      "callback_path_suffix": "unknown",
+      "envelope": "unknown",
+      "field_deviations": [
+        "https://developer.neon.com.br/ does not resolve (DNS failure on 2026-12-07)"
+      ],
+      "auth_in_practice": "unknown",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "unknown",
+      "surprises": [
+        "Developer host unavailable"
+      ],
+      "evidence_urls": [
+        "https://developer.neon.com.br/"
+      ]
+    },
+    {
+      "name": "CloudWalk / InfinitePay",
+      "callback_path_suffix": "unknown",
+      "envelope": "unknown",
+      "field_deviations": [
+        "https://developers.cloudwalk.com/ does not resolve (DNS failure on 2026-12-07)"
+      ],
+      "auth_in_practice": "unknown",
+      "registration_probe": "unknown",
+      "retries": "unknown",
+      "token_endpoint": "unknown",
+      "surprises": [
+        "Developer host unavailable"
+      ],
+      "evidence_urls": [
+        "https://developers.cloudwalk.com/"
+      ]
+    }
+  ],
+  "adapter_requirements": [
+    "Route match must accept exact path, path + '/pix' and path + '/pix/' for every registered URL, strip query only for comparison, keep the raw query for Efí's ?hmac= validation, and never 301/302 a POST.",
+    "Every (psp, account) connection must carry an explicit profile: envelope_kind, path_suffix_mode, auth_mode, token_style, cert_kind, scope_mode and retry_hint; never infer the PSP from the payload.",
+    "Implement at least eight envelope decoders: bcb ({\"pix\":[]}), bcb_or_devolucoes (Efí), bare_array (Inter), order (PagBank), thin_event (Mercado Pago/Asaas), header_only (Cora), probe (empty body) and unknown (store raw and return 202).",
+    "Normalize field aliases endToEndId|e2edId|e2eId|end_to_end_id|endToEndIdentifier, txid|txId|tx_id, infoPagador|informacao.pagador, devolucoes array-or-object, pagador{cpf|cnpj|nome} into counterparty, and valor string-or-number; keep unknown fields in raw.",
+    "Declare amount_unit per profile (reais_string, reais_number or cents_integer): BCB/Efí/Inter/Bradesco use reais strings, PagBank uses integer cents, Asaas value is a decimal number in reais; never guess cents globally.",
+    "Accept timestamps with Z, with ±HH:MM, without timezone (interpret as America/Sao_Paulo and set tz_assumed=true) and with a space separator (Asaas 'YYYY-MM-DD HH:MM:SS'); preserve the original string.",
+    "Use endToEndId as the primary key; when absent synthesize a stable psp:resource_id key (Mercado Pago data.id, Asaas payment.id, PagBank charges[].id, Cora webhook-resource-id); never mint an e2e id; accept txid only when it is 26-35 alphanumerics.",
+    "Auth plugins must include: mtls (verify client certificate at TLS/reverse-proxy layer, per-PSP trust store); header_token (constant-time compare of asaas-access-token); hmac_mp (manifest id:[data.id];request-id:[x-request-id];ts:[ts]); sha256_token_payload (PagBank); url_hmac (Efí); none only when mTLS already verified.",
+    "Treat a POST with an empty body or a status-only body arriving shortly after registration as a probe: answer 200, write to a probe table and never ingest it; Efí may send the probe to the URL without /pix and Bradesco's sandbox probe uses a fixed dataset. For Efí the certificate-less probe must be rejected at the TLS layer (ssl_verify_client optional plus a location-level 403), not accepted at TLS and then answered 401.",
+    "Registration strategies as plugins: bcb_put_chave, itau_cnpj_legacy, efi_put_chave (optional ?ignorar=), pagbank_order_notification_urls, mp_app_or_payment_url, asaas_webhook_create, cora_endpoint_create and manual_email (Bradesco production); each implements register/verify/unregister.",
+    "Answer inbound webhooks quickly and process asynchronously: return 200 for any authenticated, parseable event (PagBank and Mercado Pago accept 200/201; Cora accepts any 2xx; Asaas accepts 2xx), with a P99 under 1 second because Cora's default readTimeout is 2 seconds.",
+    "Idempotency must use two indexes: (psp, event_id) and (psp, e2e_id); event_id comes from Mercado Pago id, Asaas id, Cora webhook-event-id, PagBank charges[].id + status, and hash(body) when Inter supplies none; duplicates return 200 and are logged.",
+    "Process each element of pix[] independently: one invalid item must not 500 the whole batch; cap at 1000 items per request (DREX contract) and record rejected items separately.",
+    "Refunds: accept devolucoes as array or single object; record only DEVOLVIDO as an out entry keyed by rtrId; skip EM_PROCESSAMENTO and NAO_REALIZADO; a malformed refund element must not invalidate its parent Pix.",
+    "Token client styles: basic_form (Sicredi, Banrisul, Inter, Itaú), body_form (Banrisul/Inter community implementation), json (Efí), query_grant (Santander), keycloak_no_secret (Sicoob production) and fixed_token (Sicoob sandbox); treat expires_in as seconds (Sicredi's 'milliseconds' label is a doc bug), refresh at 80% and retry a 401 only once.",
+    "Certificate management must support P12, PEM cert+key, and .CER + .KEY; one trust store per PSP; store not_before/not_after, CN and fingerprint; warn 30 days before expiry; enforce Bradesco's CN=callback-URL rule and Itaú/Sicredi peer-CN checks.",
+    "Account routing must be key-based: Account -> keys[]; one URL may serve several keys (Efí), but one key may have only one URL; route by path token first, then payload chave, then the most recently registered key and set routing_inferred=true.",
+    "Never hardcode a bank ISPB: Sicredi accounts belong to cooperadas and Sicoob accounts to singulares; use the key -> account map, not the head-office ISPB.",
+    "Unknown PSP, envelope or field must be stored raw, answered 200 and flagged needs_review; a new PSP's first notification must never be dropped.",
+    "Log psp, path_variant, envelope_kind, item_count, auth_mode, ack_code and parse_ms; expose counters unknown_envelope_total, unknown_field_total, duplicate_total and probe_total.",
+    "Security: the URL ingest token is only the second factor; bind the mTLS identity to the PSP profile; if chave is present it must belong to the account's key set (log key_mismatch but still store raw); cap body size and JSON depth.",
+    "Maintain per-PSP fixtures: one documented sample from this catalogue, one minimal valid sample and one missing-field sample; table-drive tests across the eight envelopes and the six auth modes."
+  ],
+  "unverified": [
+    "Banco do Brasil: callback path suffix, envelope and field names; whether gw-dev-app-key query or X-Developer-Application-Key header is the current production requirement.",
+    "Itaú: real callback body; difference between /webhook and /webhook/{chave}; whether CNPJ is still accepted as the path key in 2026; whether oauthd.itau is the public token host.",
+    "Bradesco: whether 1.1.1 still appends /pix (it only says POST); whether pagador is always sent; whether e2edId/tx_id still appear in production.",
+    "Santander: callback path, envelope and certificate chain (the original announcement page is a CSP/JS shell today); current status of /sandbox versus the -h hostname.",
+    "Sicoob: the name of the additional required parameter; whether production tokens never carry client_secret; any callback sample.",
+    "Sicredi: callback sample; expires_in unit; mapping between the head-office ISPB and cooperada ISBPs.",
+    "Inter: original official docs text (all doc pages return the same SPA shell); whether GET /webhook really does not exist; whether devolucoes is still an object.",
+    "Efí: exact body of the registration test notification; whether ?ignorar= is still supported; whether 201 is still the create status.",
+    "PagBank: whether the BCB-compatible PagSeguro API Pix is still available and whether its webhook is {\"pix\":[]}.",
+    "Mercado Pago: general retry count/backoff; whether any Pix field ever exposes the e2e id (current docs do not).",
+    "Asaas: retry interval/backoff; whether payment.pixTransaction can be mapped to an e2e id.",
+    "Caixa: whether GET /pix and /webhook/{chave} are open to customers at all; the actual combination of apikey and mTLS.",
+    "C6, BTG and Stone: callback path, envelope and certificate requirements; BTG's exact v2.x paths.",
+    "Banrisul: whether token credentials go in Basic auth or in the form body; the bank's own ISPB.",
+    "Cora: whether a 'Pix received' webhook exists; public docs only cover boleto, transfer and payment events.",
+    "Any PSP's normalization of a double slash in //pix (repo already lists this as unconfirmed and this survey found no new evidence).",
+    "Per-PSP maximum batch size for pix[] and whether any PSP sends more than one Pix per call (the spec only says 'one or more'; DREX caps at 1000)."
+  ]
+}

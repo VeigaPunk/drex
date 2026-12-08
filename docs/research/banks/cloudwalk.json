@@ -1,0 +1,98 @@
+{
+  "bank": "CLOUDWALK IP S.A. (InfinitePay)",
+  "slug": "cloudwalk",
+  "ispb": [
+    "18189547"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "yes",
+    "webhook_auth": "none",
+    "received_list": "no",
+    "payload_deviations": [
+      "Not a BCB API Pix callback: the only webhook is Checkout Integrado, a flat event object {invoice_slug, amount, paid_amount, installments, capture_method, transaction_nsu, order_nsu, receipt_url, items}.",
+      "No pix[] array; no endToEndId, txid, chave, infoPagador or devolucoes; capture_method identifies pix.",
+      "Webhook is configured per checkout link (webhook_url or webhook{url,events}), not per Pix key; no PUT /webhook/{chave}.",
+      "Posted to the merchant URL as-is; no /pix path suffix.",
+      "No signature, no mTLS and no IP allowlist documented; verify each event with POST /payment_check.",
+      "Non-2xx responses are retried; retry count/backoff and batching are undocumented; no event timestamp."
+    ],
+    "sandbox": "no",
+    "docs_url": "https://www.infinitepay.io/checkout-documentacao"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "unknown",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "both",
+    "docs_url": "https://ajuda.infinitepay.io/pt-BR/articles/6085608-como-fazer-um-pix-usando-o-app-infinitepay"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "both",
+    "docs_url": "https://ajuda.infinitepay.io/pt-BR/articles/8092260-como-gerar-um-extrato-de-movimentacoes"
+  },
+  "receipt": {
+    "share_formats": [
+      "image",
+      "text"
+    ],
+    "e2e_label": "EEID",
+    "emails_receipt": "yes",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Klavi"
+    ]
+  },
+  "best_path": {
+    "personal": "Owner-shared app receipts (EEID) are the only free e2e-bearing path; for automation, Open Finance via the Pluggy Dados plan (the zero-cost MeuPluggy proxy is optional but Pluggy's FAQ says it lacks PIX, so verify it returns Pix rows) or Klavi, ingested as unconfirmed entries; PDF/CSV/OFX/XLS statement export as reconciliation/fallback. No public BCB API Pix.",
+    "company": "Same Open Finance path via Pluggy Business/Klavi, plus Checkout Integrado webhook for online Pix sales (flat payload, no e2e, no signature) used to fetch receipt_url and request the app receipt; app/e-mail receipts (EEID) confirm entries. No public BCB API Pix."
+  },
+  "drex_work": [
+    "Add a CloudWalk Open Finance profile: base https://qrcode.openfinance.banking.infinitepay.io/open-banking, OIDC issuer https://qrcode.openfinance.banking.infinitepay.io, authorisation server https://auth.infinitepay.io, accounts v2.5.1, scopes accounts/consents/resources; handle FamilyComplete=false and 404/501 on missing endpoints.",
+    "Implement the OF puller: GET /accounts/v2/accounts, /accounts/{accountId}/balances, /transactions (12 months) and /transactions-current (D-6); always send fromBookingDate/toBookingDate; page with page/page-size and follow links.next; post to POST /v1/ingest/open-finance.",
+    "Map OF fields: transactionId -> external_id; type=PIX; completedAuthorisedPaymentType=TRANSACAO_EFETIVADA; creditDebitType -> direction; transactionAmount.amount/currency -> amount_cents; transactionDateTime -> occurred_at; partieCnpjCpf -> counterparty.document; codeISPB -> counterparty.ispb; transactionName -> description. Never mint e2e.",
+    "Add receipt labels EEID (app) and ID da transação/NSU (web); accept the value on the same or next line; validate with ^[ED][0-9A-Z]{8}[0-9]{12}[A-Za-z0-9]{11}$; do not capture the literal EEID token as the id.",
+    "Ingest the app receipt: try PDF text (pdftotext -layout) when a PDF is shared, else OCR with ocr:true; extract EEID, amount, date and Origem/Destino blocks (Nome, CPF/CNPJ, Banco, Chave Pix); the app strings show image/png, application/pdf and recibo.pdf.",
+    "Add a Checkout Integrado webhook receiver: accept the flat JSON, filter capture_method=pix, store transaction_nsu/order_nsu, verify with POST https://api.checkout.infinitepay.io/payment_check, and fetch receipt_url; never create a confirmed entry from the webhook alone (no signature, no e2e, no timestamp).",
+    "Add a statement-export importer for PDF/CSV/OFX/XLS as reconciliation/backfill; only promote rows to history if a real sample shows a 32-char e2e; do not scrape the internal /api/statements or /api/statements/{id}/receipt-url.",
+    "Add identity aliases: CLOUDWALK IP S.A., CLOUDWALK INSTITUIÇÃO DE PAGAMENTO E SERVICOS S.A., CLOUDWALK INSTITUIÇÃO DE PAGAMENTO E SERVIÇOS LTDA., CLOUDWALK INSTITUICAO DE PAGAMENTO E SERVICOS LTDA, InfinitePay; ISPB 18189547; COMPE 542.",
+    "Add Open Finance consent lifecycle via Pluggy/Klavi: store consent id/expiry, refresh, and stop/purge on consent end; OF history is 12 months and D-6 for transactions-current; older history comes from receipts or already-ingested data.",
+    "Do not build a public BCB API Pix connector for CloudWalk: no public /pix poller, no PUT /webhook/{chave}, no OAuth/mTLS/scopes, no sandbox; document 'no public API Pix; receipt + Open Finance only' in the bank matrix and re-evaluate only if a private/enterprise API Pix is found.",
+    "Add a UX confirmation loop: when an OF unconfirmed row or checkout event appears, prompt the owner to share the app receipt; propose candidates by amount, civil day and counterparty; the EEID is the only reliable e2e.",
+    "Field-test with one CPF seller account and one CNPJ account: send/receive a Pix, make one Checkout Integrado Pix sale, share/download the receipt, export CSV/OFX/XLS, and compare the web receipt NSU with the app receipt EEID."
+  ],
+  "cost_notes": "Account and Checkout Integrado are free; Pix is 0.0%; card fees from 0.75% debit / 2.69% credit / 8.99% 12x; no published minimum or manual approval for Checkout; API key self-service (max 5, shown once); no sandbox (real R$1 purchase); no official plugins. Open Finance: Pluggy Dados from R$2,500/month (500 connections, 15-day trial); MeuPluggy free personal proxy (5 connections, no SLA; Pluggy FAQ says it lacks PIX); Klavi quote-only. No public BCB API Pix is offered.",
+  "confidence": "medium",
+  "unverified": [
+    "App receipt PDF text layer: recibo.pdf/application/pdf exist in the APK and the web receipt has a /download route, but no valid Pix receipt PDF was obtained; text layer vs image-only is unverified.",
+    "Web receipt NSU vs e2e: the web template prints ID da transação -> NSU for pix/pix_transfer; whether NSU is the Pix endToEndId or an internal NSU is unverified.",
+    "Statement export columns: whether CSV/OFX/XLS/PDF carries EEID, counterparty name/document/ISPB and bank name is unverified; no public sample was found.",
+    "Statement export window: UI has last-year/six-month/three-month filters; the maximum custom range and whether the e-mailed report is capped are unverified.",
+    "Checkout webhook retry schedule: non-2xx is retried, but count, backoff, timeout and batching are undocumented.",
+    "Checkout webhook network controls: no signature is documented; whether an undocumented IP allowlist, mTLS or header token exists is unverified.",
+    "Belvo/Celcoin/Openi coverage: Belvo and Celcoin did not list InfinitePay in the public pages fetched; Openi lists it only as an acquirer for reconciliation; account-data coverage is unverified.",
+    "Open Finance personal-account coverage: accounts family is FamilyComplete=false and the certification URI names custumerbusiness; whether personal transactions are complete and which endpoint is missing are unverified.",
+    "Pure personal (non-seller) Checkout Integrado: the CPF article lists Checkout Integrado for CPF seller accounts; whether a purely personal account can use it without becoming a seller is unverified.",
+    "Private/enterprise API Pix: no public API Pix is documented; whether CloudWalk offers one under a private contract (or via Lina) is unverified.",
+    "E-mailed Pix transfer receipt: the checkout e-mail receipt is documented; an e-mailed receipt for a Pix sent/received in the app is not documented.",
+    "App receipt EEID always full: the official sample shows a full 32-char value; truncation/masking in other layouts or older versions is unverified.",
+    "Open Finance transactionId == e2e: no InfinitePay documentation says its transactionId is the Pix e2e; validate by shape per row, do not rely on it as a convention.",
+    "Receipt retention: no numeric retention period for receipts was found; the Terms cover the statement, not the receipt artifact.",
+    "API Pix who: no public BCB API Pix exists, so the segment is not applicable; Checkout Integrado is available to both CPF and CNPJ seller accounts but is not API Pix.",
+    "Sent-Pix e2e API field: no sent-Pix API exists; the app receipt carries EEID but no API field carries it.",
+    "Whether MeuPluggy returns Pix transactions; Pluggy's own FAQ says it lacks PIX, so the free personal path may not serve DREX."
+  ]
+}

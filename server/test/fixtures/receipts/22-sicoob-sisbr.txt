@@ -1,0 +1,29 @@
+                                SICOOB
+              SISTEMA DE COOPERATIVAS DE CRÉDITO DO BRASIL
+           PLATAFORMA DE SERVIÇOS FINANCEIROS DO SICOOB - SISBR
+
+
+01/11/2024             Pix - Comprovante de pagamento                    17:57:56
+
+                                ID/Transação
+                     E04079285202411012037HVmysaVQSN8
+
+Valor:                                                                 R$ 1.592,99
+Data/hora:                                                     01/11/2024 17:41:55
+                                        PG a Prefeitura de Itajuba ref a devolucao
+Descrição:
+                                                              prestacao natal 5351
+
+Pagador
+                                        CCLA DE ITAJUBÁ - SICOOB SUDESTE
+Instituição:
+                                                                         MAIS
+                                       XZNZIZ WV WRIRTVMGVH OLQRHGZH WV
+Nome:
+                                                                     RGZQFYZ
+CPF/CNPJ:                                                   **.**5.423/3338-**
+
+Destinatário
+Instituição:                                              BCO DO BRASIL S.A.
+Nome:                                                   NFMRXRKRL WV RGZQFYZ
+CPF/CNPJ:                                                    **.**0.473/3338-**

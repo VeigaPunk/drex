@@ -1,0 +1,76 @@
+{
+  "bank": "Will Bank (Will Financeira S.A. CFI, em liquidação extrajudicial)",
+  "slug": "will-bank",
+  "ispb": [
+    "23862762",
+    "36272465"
+  ],
+  "segments": {
+    "personal": true,
+    "company": false
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [],
+    "sandbox": "no",
+    "docs_url": "https://www.willbank.com.br/"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "personal",
+    "docs_url": "https://www.youtube.com/watch?v=gCVlPtEcclc"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "personal",
+    "docs_url": "https://www.youtube.com/watch?v=EgNxSxEL6DI"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "Autenticação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "unknown",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "无在线路径：机构已于 2026-01-21 法外清算，Pix 与 App 交易全部停止；只能抢救历史数据——让持有人提供清算前保存的单笔 Pix 回单（截图/分享文件）转文本后 POST /v1/ingest/receipt，或用 App 导出的月度 PDF 对账单做人工作业；Open Finance 与 webhook 均不可用。",
+    "company": "不存在企业账户：Will 只有个人数字账户（BCB 数据 2026-11-30 为 PF 6,051,704 个 key、PJ 1 个），无 PJ/MEI 产品，也没有企业 API。"
+  },
+  "drex_work": [
+    "银行目录：把 ISPB 23862762 标记为 closed/liquidation，禁止新建账户，但保留历史账户绑定；UI 显示官方名“WILL FINANCEIRA S.A.CFI - EM LIQUIDAÇÃO EXTRAJUDICIAL”，提示不可新开。",
+    "回单解析器（Will 版式）：E2E 在“Autenticação”标题下一行、单独成行 32 字符，按形状定位，不依赖 ID/endToEndId 字样；方向来自“Pix enviado”/“Recebimento de Pix”，否则按 owner 姓名/文档匹配 De/Para。",
+    "回单字段映射：Para/De 姓名 → counterparty.name；打码 CPF/CNPJ → counterparty.document；Instituição → counterparty.bank_name 并用名称反查 participants.json 得 ispb（查不到则 null）；金额 R$ 1.234,56 → amount_cents；dd/mm/yyyy · HH:MM:SS（America/Sao_Paulo）→ occurred_at；txid/chave/infoPagador 保持 null。",
+    "不要把 E2E 前缀 E36272465… 当作账户行：前缀是付款方 PSP（当时的支付机构 36272465），账户行应是 23862762。",
+    "对账单 PDF（客户端）：文件名 extrato_YYYY-MM-DD-YYYY-MM-DD.pdf；忽略与“Pix enviado”同日同额相邻的“Uso de limite do cartão”行（Pix no crédito 的额度镜像，不是第二笔）；列表行没有 E2E，若 PDF 文本层无 E2E 则不得构造，只能引导用户点开单笔回单再 ingest。",
+    "不要实现 bcb_pix_webhook / open_finance / 专有 API 连接器：无端点、无凭证、无客户群；Open Finance 目录与 Pluggy/Belvo/Klavi/Celcoin/Openi 名单均无 Will。"
+  ],
+  "cost_notes": "无任何可购买的 API 或产品：机构在清算，不能开新账户、签 API 合同或申请生产凭证。客户侧：CDB 等由 FGC 在 R$250,000/CPF 或 CNPJ 内赔付（2026-02-13 起先垫付 ≤ R$1,000，经 Will App；2026-04-07 起第二阶段约 R$6.06 bi、约 312k 人，经 FGC App）；支付账户余额不走 FGC，由清算人用 Will 在 BCB 的备付金退还，无每客户上限（官网称余额约 R$2,500 万）。对 DREX 部署者成本为零，因为没有接口可接。",
+  "confidence": "high",
+  "unverified": [
+    "Will 在清算前是否曾向 PJ/MEI 提供过 API Pix（无开发者文档、无企业产品）。",
+    "回单分享出来的文件格式是 PDF 文字层、图片还是纯文本；只看到 Android 分享面板的 1 item 与页面缩略图，未取得文件本体。",
+    "回单是否通过电子邮件发送；无官方说明、无样本。",
+    "对账单 PDF 内部是否包含 endToEndId、对手方文档或 ISPB；只看到 App 列表行，未取得 PDF 文本层。",
+    "对账单可导出的历史深度；月份选择器只显示部分月份。",
+    "Pix 钥匙失效的精确日期与机制：BCB 存量 2026-01 为 11,035,711、2026-02 降至 6,037,674（CPF/手机/e-mail 归零），但 604 万 Aleatória 仍留在 DICT 至 2026-11。",
+    "Will Financeira 是否曾正式作为 Open Finance 数据持有方/transmissor 上架；证书日志只证明有 openfinance/mtls.openfinance 主机，当前目录无它。",
+    "清算人是否在 2026-02 被更换：有媒体标题称 BCB troca liquidante，但原文 404，无法读取。",
+    "支付账户余额是否到 2026-12-07 已全部退还；只有“通过 App 办理”的公告。",
+    "ISPB 36272465 从 REAG IP 改名为 HUBSERV S.A 的时间与法律关系。",
+    "Will Bank 是否有过官方 API 文档站点；历史子域无 DNS、Wayback 抓取超时，不能据此断言历史上从未存在。"
+  ]
+}

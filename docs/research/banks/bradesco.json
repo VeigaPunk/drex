@@ -1,0 +1,96 @@
+{
+  "bank": "Bradesco (Banco Bradesco S.A.; brands Next and Digio)",
+  "slug": "bradesco",
+  "ispb": ["60746948", "27098060"],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "Current JSON example sends endToEndId and a nested pagador object {cpf|cnpj,nome}; the reference table instead writes pix.nome.pagador / pix.cpf.pagador / pix.cnpj.pagador, so the parser must accept both nested and dotted shapes.",
+      "The current webhook overview table spells pix.endToendId (lowercase t) while the example and OAS3 use endToEndId; the 2020 manual table used e2edId. Accept endToEndId, endToendId and e2edId, but treat endToEndId as primary.",
+      "The body adds pagador and componentesValor relative to the task's simplified standard body; componentesValor is standard in BCB 2.x, pagador is not in the BCB Pix webhook schema. txid is mandatory for Bradesco; chave is absent from the webhook example.",
+      "Legacy 2.0.0 manual documented POST {webhookUrl}/pix; current 1.1.1/overview only says POST to the registered webhookUrl and shows a URL ending in /webhook/, so the /pix suffix is no longer documented.",
+      "infoPagador is marked mandatory in the webhook overview table but optional in manual 1.1.1 and in the BCB schema."
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.bradesco.com.br/productDetails/8a2e88539549335b01954e36ab14699b/version/87757755b0f34076add6c7b9e72f9399"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "unknown",
+    "webhook": "unknown",
+    "who": "company",
+    "docs_url": "https://developers.bradesco.com.br/productDetails/8a2e97a5954934d101954e3b25bb36c2/version/19500611fe26477ea91db073bfafe499"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://assets.bradesco/content/dam/portal-bradesco/gestao-api-payments/Manual_API_Saldos_Extratos_Portal_Ingles_V2.2.2.pdf"
+  },
+  "receipt": {
+    "share_formats": ["pdf_text"],
+    "e2e_label": "Número de Controle: / Número de controle: (App and BRADESCO CELULAR); Identificação: only on Confirmação de Operação, where N° de controle is a 21-digit id and NOT the E2E; Identificador is the TxId",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Belvo", "Klavi"]
+  },
+  "best_path": {
+    "personal": "No public Bradesco/Next/Digio PF API Pix. Use Open Finance via Pluggy, Belvo or Klavi (separate Bradesco, Next and Digio connectors) for accounts and transactions, plus receipt ingest on the Bradesco App/Celular PDF text layer for the real endToEndId. Next uses Bradesco's ISPB 60746948; Digio has its own ISPB 27098060.",
+    "company": "Bradesco PJ: API Pix QR Code for receiving (PUT /v2/webhook/{chave_pix} plus GET /v2/pix polling), Pix Transfers API for outgoing Pix initiated by the company (lookup by known id/e2e only), and Balance and Statement API for reconciliation without endToEndId."
+  },
+  "drex_work": [
+    "Implement OAuth2 client_credentials plus mTLS for Bradesco; cache the 1-hour bearer token; send an empty scope; try /auth/server/oauth/token first and fall back to the OAS3 /v2/oauth/token if needed.",
+    "Build a webhook receiver that accepts {\"pix\":[...]}, parses endToEndId/endToendId/e2edId, nested pagador and dotted nome.pagador/cpf.pagador/cnpj.pagador, valor, horario, txid, componentesValor and optional devolucoes; deduplicate on endToEndId.",
+    "Register one webhook per Pix key with PUT /v2/webhook/{chave_pix}; store key-to-account mapping; accept both the exact webhookUrl and webhookUrl+/pix until a real callback confirms the suffix.",
+    "Provision an EV/OV SSL callback certificate with CN equal to the webhook URL; email the public certificate to governancaapis@bradesco.com.br; trust the Bradesco webhook certificate chain (HML bspi.webhook.prebanco.com.br, PRD qrpix.webhook.bradesco.com.br, expiring 2027-01-16).",
+    "Add a GET /v2/pix poller with inicio/fim and paginacao.paginaAtual/itensPorPagina; start with 24-hour windows because the maximum window and retention are not documented; use it to backfill receipts without txid.",
+    "Add a PJ statement puller for GET /v1/fornecimento-extratos-contas/extratos mapping dataLancamento, valorLancamento, sinalLancamento, segundaLinhalLancamento, numeroDocumento and descritivoLancamentoCompleto; keep it in a reconciliation table, never as Pix E2E.",
+    "Record idtransacao when calling POST /v1/spi/solicitar-transferencia and persist e2e, idTransacao, pagador, recebedor, status, valor, dataCriacao, dataEfetivacao; query with GET /v1/spi/consulta/transferencia/{id} or /{id}/{e2e}; do not claim full sent-Pix history.",
+    "Extend the receipt parser with Bradesco labels Número de Controle: and Número de controle:; reject Identificador, the 21-digit N° de controle and Identificação as E2E; parse the PDF text layer directly.",
+    "Add Open Finance mappings for Bradesco PF/PJ, Next and Digio as separate brands; map transactionId, transactionName, partieCnpjCpf, codeISPB/partieCompeCode, transactionAmount, creditDebitType and transactionDateTime; extract E2E only when the regex matches.",
+    "Keep Next (ISPB 60746948) and Digio (ISPB 27098060) accounts, connectors and certificates isolated from Bradesco PJ; collect real Next and Digio receipt samples before reusing any Bradesco label.",
+    "Add certificate-expiry monitoring for Bradesco Pix API/webhook certificates (2027-01-16) and Open API certificates (2027-04-04/04-29), with 30/14/7-day alerts."
+  ],
+  "cost_notes": "Developer usage plans for Pix QR Code generation and Pix transfers both show 'Starting at 0.00' for Sandbox and Production. Sandbox subscription is auto-approved; Production is sent to the API Manager and takes about 2 business days. Organization activation email can take up to 24 hours; credential creation takes about 10 minutes and the Client Secret is visible for only 3 days. A formal Pix contract is required. Webhook certificate registration is by email to governancaapis@bradesco.com.br with an SLA of up to 5 business days. The 0.00 usage plan does not imply free Pix transaction tariffs; PJ Pix/API transaction pricing is not published on the API product pages.",
+  "confidence": "medium",
+  "unverified": [
+    "MEI eligibility for Bradesco API Pix: the manual says corporate account holder (legal entity) but does not name MEI.",
+    "GET /pix maximum query window: not documented; examples use 1-day and 34-hour windows.",
+    "GET /pix data retention period: not documented; cannot infer 10 years from the statement API.",
+    "Webhook retry policy, timeout and idempotency key: not documented.",
+    "Webhook callback path suffix: legacy manual documents {webhookUrl}/pix; current manual/overview do not state a suffix.",
+    "Webhook payer shape: example uses nested pagador; overview table uses dotted pix.nome.pagador / pix.cpf.pagador / pix.cnpj.pagador.",
+    "Current production spelling endToEndId vs endToendId: docs conflict; parser accepts both.",
+    "Webhook certificate validity: overview says 4 months to 3 years; manual 1.1.1 says minimum 1 year.",
+    "Production API certificate validity: First steps says minimum 2 months; Token manual 2.0.0 says 4 months to 3 years.",
+    "Token endpoint: Token manual uses /auth/server/oauth/token; OAS3 resource metadata lists /v2/oauth/token.",
+    "OAuth scope catalog: current Token manual leaves scope empty; legacy manual only shows webhook.write/webhook.read.",
+    "Sent-Pix status webhook: prerequisites mention webhook but no URL, payload, subscription or trigger is published.",
+    "Sent-Pix date-range list: OAS3 has only two GET-by-id endpoints; an error-table row mentions a 31-day date query with no path or parameters.",
+    "Authentication for the Balance and Statement API: the PDF has no auth chapter; platform-wide OAuth2+mTLS is assumed but not worded for this API.",
+    "Structured counterparty in the statement API: only the 32-character free-text segundaLinhalLancamento exists; no name/document/ISPB fields.",
+    "Bradesco automatic emailing of Pix receipts: no official statement found.",
+    "Bradesco receipt share formats other than PDF with a text layer: image/plain text not confirmed.",
+    "Next Pix receipt layout and E2E label: no public sample found.",
+    "Digio Pix receipt layout and E2E label: no public sample found.",
+    "Next PJ account: Next is presented as a personal digital account; Pluggy lists a Business context, which conflicts.",
+    "Digio PJ account: no official PJ account page found; Klavi/Belvo/Pluggy classify Digio as personal.",
+    "Celcoin and Openi support for Bradesco data connections: public docs do not provide an explicit supported-institution list.",
+    "Bradesco PJ Pix transaction tariff, minimum contract and production onboarding end-to-end time: not published on the API pages.",
+    "Bradesco's exact Open Finance transmitter role per brand: the official directory lists brands but does not label roles per brand.",
+    "Next ISPB in every Pix scenario: inferred from Banco Bradesco S.A. ownership/CNPJ; no Next-specific ISPB statement found."
+  ]
+}

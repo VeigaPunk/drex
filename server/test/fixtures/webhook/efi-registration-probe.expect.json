@@ -1,0 +1,29 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-registration-probe.bin",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "Efí POSTs a test notification to the registered URL itself and rejects registration on a non-2xx ('configure uma rota POST com uma resposta padrao como uma string 200'). The test body is undocumented; this fixture uses an empty body. Correct: 2xx, nothing stored. Also documented: Efí first connects WITHOUT a client certificate expecting the server to refuse, then handshakes with its CA (TLS >= 1.2) - that part lives at the proxy, not in the app."
+}

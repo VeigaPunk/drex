@@ -1,0 +1,19 @@
+Comprovante de Pagamento Pix
+Data: 31/03/2025    Hora: 19:23:46
+
+Dados da Conta Origem                     Dados de Destino do Pix
+Nome do Titular: UFOZML WV GZO            Chave: 98444444444
+Conta Origem: 8517092643                  Nome do Titular: XRXOZML WV GZO
+CPF/CNPJ: ***.851.709-**                  CPF/CNPJ: ***.907.158-**
+Tipo de Conta: Conta Corrente             Valor: 100,00
+Canal de Atendimento: Mobile              PSP Recebedor: NU PAGAMENTOS - IP
+PSP Pagador: Banco de Brasília S.A.
+
+ID EDDODO?LY53503118555134898 043050
+Data do Pagamento: 31/03/2025
+Hora do Pagamento: 19:23:46
+NSU da Transação: 9886408441
+Autenticação Eletrônica: 246572235Y
+Telefones
+BRB TELEBANCO 1155-8080 · SAC BRB 3633-976-9898 · OUVIDORIA 3633-975-8830
+PESSOAS COM DEFICIÊNCIA 3633-976-9895

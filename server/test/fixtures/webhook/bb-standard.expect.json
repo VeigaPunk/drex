@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "bb-standard.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E00000000202612070915bb0000001xx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E00000000202612070915bb0000001xx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 64000,
+        "occurred_at": "2026-12-07T09:15:44.271Z",
+        "txid": "BB202612070915abcdefghij12",
+        "refund_of": null,
+        "description": "Pix recebido",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "BB delivers over mTLS from 170.66.0.0/16 (prod) on ports 443/3001/4431/8111/8443/8483/9093/44300/50900/59360, retries up to 3 times in 10 s, and treats a duplicate as 409. The body itself is the standard envelope."
+}

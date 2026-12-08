@@ -1,0 +1,90 @@
+{
+  "bank": "Stone (Stone Pagamentos / Conta Stone / Ton)",
+  "slug": "stone",
+  "ispb": [
+    "16501555"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "sem mudança de envelope ou de nomes: callback {\"pix\":[...]} igual ao BCB; apenas subconjunto de campos opcionais (sem chave, componentesValor, tributo, valorLiquido)",
+      "sandbox: contadores de paginação em GET /v2/pix vêm como string",
+      "sandbox: GET /v2/pix devolve horario sem milissegundos",
+      "GET /v2/pix pode incluir Pix de cobranças que o parceiro não criou"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://devcenter.stone.com.br/pix-api-para-tef-houses"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://github.com/stone-co/stone-api-docs/blob/master/content/pt/docs/referencia-da-api/pix/apis-stone/pagamento/listar-pagamentos/_index.md"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "company",
+    "docs_url": "https://devcenter.stone.com.br/banking-statement"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Klavi",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Sem API pública para PF/Ton. Melhor caminho: Open Finance via agregador (Pluggy, Klavi ou Openi) para extrato/transações da Conta Ton, gravando como unconfirmed (sem e2e); complementar o e2e com o comprovante compartilhado no app Ton/Stone (formato e rótulo do e2e ainda não confirmados).",
+    "company": "Conta Stone: GET /v1/accounts/statement (todos os movimentos, com contraparte e sem e2e) + CSV diário de conciliação PIX (pix_transaction__e2e_id) para vendas Pix + POST /api/v1/exports/receipts (PDF) quando houver onboarding. Para e2e de todo Pix da conta, a API OpenBank legada (GET /api/v1/pix/{account_id}/pix_payments) se a empresa conseguir acesso de parceiro."
+  },
+  "drex_work": [
+    "Adaptar o adapter bcb_pix_webhook ao callback do TEF House: POST {webhookUrl}/pix, envelope {\"pix\":[...]}, campos endToEndId/valor/horario/txid/infoPagador/devolucoes; sem assinatura nem token, mTLS opcional; idempotência por endToEndId e tratamento de até 3 retentativas.",
+    "Escrever um puller para GET /v1/accounts/statement (Basic API key; api.stone.com.br e sdx.api.stone.com.br) mapeando amount (centavos), operation (debit=out/credit=in; direção só por operation), type (inbound_pix/pix_payment/outbound_pix/pix_payment_pos = kind pix, sem inferir direção de type), created_at, counterparty_agent.entity.{name,document,document_type}, counterparty_agent.institution.{ispb,compe,name} e account.*; como não há e2e, gravar como unconfirmed guardando operation_id e id.",
+    "Criar um resolver de e2e por CSV de conciliação: POST https://conciliation.stone.com.br/v2/merchant/{document}/conciliation-file/pix/{YYYY-MM-DD}; aguardar webhook {\"type\":\"pix\",\"url\",\"document\",\"referenceDate\"}; baixar o CSV e casar pix_transaction__e2e_id com as linhas do extrato por documento do lojista, created_at, paid_amount e documento do pagador.",
+    "Criar um resolver alternativo via OpenBank legado: GET /api/v1/pix/{account_id}/pix_payments (filtros end_to_end_ids, transaction_ids, keys; cursor limit/before/after) e GET /api/v1/pix/outbound_pix_payments/{id}; mapear outbound_pix_payment/inbound_pix_payment/refund_for_* e usar return_id (D…) como e2e de devolução e outbound_pix_payment_id como refund_of.",
+    "Adicionar suporte a POST /api/v1/exports/receipts (resource_type pix_payment/outbound_pix_payment/refund_*; resource_id UUID; resposta application/pdf): extrair texto com pdftotext e, se vazio, OCR com source=receipt_ocr; só fixar o rótulo do e2e depois de obter um comprovante real do Stone/Ton.",
+    "Escrever um puller de Open Finance (Pluggy/Klavi/Openi) para contas PF (Ton) e PJ: mapear transactionId, type=PIX, creditDebitType, transactionDateTime, partieCnpjCpf, partieCompeCode e codeISPB para unconfirmed, sem inventar e2e e sem nome de contraparte (a Accounts API não expõe nenhum dos dois).",
+    "Atualizar docs/CONNECTORS.md e docs/research/receipt-layouts.md: registrar que o Extrato atual não tem e2e, que o OpenBank legado tem e2e mas é gated, que o TEF House API Pix é beta/Sandbox e que o CSV de conciliação tem pix_transaction__e2e_id; não usar os comprovantes de outros bancos que apenas citam STONE IP S.A. como layout do Stone."
+  ],
+  "cost_notes": "Conta Stone/Ton: abertura e manutenção R$ 0; transferência Pix R$ 0; 20 TEDs grátis por mês e R$ 2,00 a partir da 21ª; extrato de 30 dias R$ 0; saque Banco24Horas R$ 6,50. Preço de API não publicado. Onboarding: Extrato via API Key do Dashboard (revisão de produção declarada em até 24h úteis); TEF House exige contrato de parceria e CSR para certificado, produção 'em breve'; OpenBank exige formulário comercial, Sandbox → Homologação → Produção, sem autoatendimento; Conciliação não tem ambiente de teste.",
+  "confidence": "medium",
+  "unverified": [
+    "Profundidade histórica e retenção do GET /v1/accounts/statement: o OpenAPI não declara limite de start_datetime nem prazo de retenção.",
+    "Se o GET /v1/accounts/statement está disponível para contas PF/Ton: a documentação fala apenas em Conta Stone (PJ).",
+    "Formato do comprovante do app/Internet Banking (PDF com texto, imagem ou texto), rótulo do e2e no comprovante e se a Stone envia comprovante por e-mail; nenhum exemplar público foi encontrado.",
+    "Disponibilidade da API OpenBank legada para novos clientes: docs.openbank.stone.com.br está NXDOMAIN, o repositório oficial parou em 2023-11-10 e o DevCenter não a lista; o host responde 401 para qualquer /api/v1/*, o que não prova que as rotas existam.",
+    "Se o operation_id de uma linha outbound_pix_payment do Extrato atual ainda é o id do recurso Pix do OpenBank (o join só está exemplificado na documentação antiga).",
+    "Data de lançamento em produção da API Pix para TEF Houses: a documentação diz apenas 'em breve'.",
+    "Intervalo/backoff das 3 tentativas de callback do TEF House e existência de IP allowlist: não documentados.",
+    "CA, cadeia, validade e rotação do certificado cliente emitido pela Stone para mTLS do TEF House: a documentação só diz 'emitido pela Stone'.",
+    "Suporte de Belvo e Celcoin ao Stone: Belvo retorna 403 e seu domínio de docs não resolve; a página de instituições do Celcoin não lista Stone.",
+    "Janela máxima de consulta e retenção do GET /v2/pix: nem a Stone nem o OpenAPI do BCB 2.11.0 definem.",
+    "Payload e assinatura do evento pix.received da API Unificada: foundations-webhooks só lista o nome do evento e não documenta o corpo.",
+    "O endpoint /v1/pix/{e2e}/refunds anunciado no changelog: retornou 404 'no Route matched' em 2026-12-07 e não tem página de documentação.",
+    "Preço de chamadas de API da Stone: não há tabela pública.",
+    "Se o CSV de conciliação PIX cobre Pix P2P (transferência entre contas) ou apenas vendas Pix com payment_method=pix: os exemplos oficiais são todos de vendas.",
+    "Codificação exata do Basic Auth do Extrato (username = API key com password vazio?) não está documentada; a analogia vem da API de Conciliação.",
+    "Onde/como o cliente cria a API Key do Extrato (autoatendimento no Portal/Dashboard ou contrato) não está documentado na página do Extrato; a única menção genérica é Dashboard → Aplicações."
+  ]
+}

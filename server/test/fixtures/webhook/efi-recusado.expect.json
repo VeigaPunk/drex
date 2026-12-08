@@ -1,0 +1,29 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-recusado.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "Different envelope, no endToEndId and no txid. There is nothing DREX can key; the correct answer is 2xx (acknowledge, store nothing) rather than a 400 that triggers nine retries and still loses it."
+}

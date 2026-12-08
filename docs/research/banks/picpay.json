@@ -1,0 +1,111 @@
+{
+  "bank": "PicPay (PicPay Instituição de Pagamento S.A.; PicPay Bank Banco Múltiplo S.A.; Banco Original)",
+  "slug": "picpay",
+  "ispb": [
+    "22896431",
+    "09516419",
+    "92894922"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "header_token",
+    "received_list": "no",
+    "payload_deviations": [
+      "this is PicPay's proprietary e-commerce charge API (/charge/pix), not the BCB API Pix contract (/cob, /cobv, /pix, /webhook/{chave})",
+      "envelope is a charge event {type,eventDate,merchantDocument,merchantCode,id,data}, not {\"pix\":[...]}",
+      "endToEndId is nested at data.transactions[].pix.endToEndId, not at item root",
+      "amount/originalAmount/refundedAmount are integer cents, not the decimal string valor",
+      "timestamps are ISO createdAt/updatedAt and eventDate, not horario",
+      "payer identity is in pix.payer (name, masked documentNumber, bankIspb, bankName, branchNumber, accountNumber), replacing infoPagador free text",
+      "no txid, chave, infoPagador, componentesValor or devolucoes; refunds appear separately as refunds[] with refundId (no rtrId) on GET /charge/{merchantChargeId}",
+      "event also carries CREDIT and WALLET transactions; filter paymentType == PIX",
+      "webhook auth is a static Authorization token plus event_type/event-type header, not mTLS or HMAC",
+      "no fixed callback path suffix; the URL is configured in Painel Lojista and must be HTTPS, without query parameters and not an IPv4 address"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers-business.picpay.com/pix/docs/introduction"
+  },
+  "sent_pix": {
+    "api": "unknown",
+    "carries_e2e": "unknown",
+    "can_list_history": "no",
+    "webhook": "unknown",
+    "who": "company",
+    "docs_url": "https://developers-business.picpay.com/pix/docs/next/api/pix-out"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "no",
+    "who": "personal",
+    "docs_url": "https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html"
+  },
+  "receipt": {
+    "share_formats": [
+      "pdf_text"
+    ],
+    "e2e_label": "ID da transação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Belvo",
+      "Klavi",
+      "Openi",
+      "Organizze"
+    ]
+  },
+  "best_path": {
+    "personal": "Receipts (PDF text layer, label 'ID da transação', value split across lines) are the only source with the e2e; Open Finance via Pluggy/Belvo/Klavi/Openi/Organizze supplies statement and counterparty but no e2e (unconfirmed entries only); PicPay MCP statements_list gives 90 days of read-only movements without e2e. No API Pix exists for personal accounts.",
+    "company": "Released: create Pix charges with POST /charge/pix, take the e2e from the charge webhook, and reconcile with GET /charge/{merchantChargeId}; this covers only charges the company created, with no list endpoint or documented retention. Beta/unreleased: Pix Out POST /pix/transfer/async plus mTLS webhook for sent Pix (certs 'Em breve'). Open Finance (PicPay Negócios), app exports and the daily SFTP extract are statement sources; none is documented to carry the e2e."
+  },
+  "drex_work": [
+    "Add a PicPay charge-webhook relay: verify the static Authorization token and event-type/event_type header; iterate data.transactions[]; keep paymentType == 'PIX'; map pix.endToEndId to e2e_id, amount cents to amount_cents, createdAt/updatedAt to occurred_at, pix.payer to counterparty, and merchantChargeId/transactionId/qrCode to raw.",
+    "Add a per-charge poller GET /charge/{merchantChargeId} to reconcile missed webhooks; treat endToEndId as optional (schema omits it, examples show it) and never treat refunds[].refundId as a D… id.",
+    "Keep released-API refunds unlinked/raw: refunds[] has no rtrId/status/natureza; the beta async refund's refund_id is labelled BACEN endToEndId but its example starts with E…, not D….",
+    "Add a feature-flagged Pix Out adapter for the beta product: POST /pix/transfer/async, GET /pix/transfer/{transferId}, PROCESSED/FAILED/REFUNDED webhook; map endToEndId, receiver, amount and endToEndOriginalId; only lookup by transferId; enable only when mTLS certificates are actually available.",
+    "Extend the receipt parser: label 'ID da transação'; join the next line; accept 28+4 and 24+8 splits; parse dd/mmm/yyyy and '- HH MM SS'; recognise footer CNPJ 22.896.431/0001-10 and PDF Creator 'PicPay Bank S.A.'; reject PDFs without a text layer.",
+    "Add PicPay/PicPay Negócios Open Finance mappings: use transactionId as external_id for unconfirmed entries, never as an e2e; map OF counterparty fields so a later receipt can confirm the entry.",
+    "Add ISPB aliases 22896431 (PicPay IP), 09516419 (PicPay Bank) and 92894922 (Banco Original); never infer the account ISPB from the E… prefix; keep Original separate from PicPay.",
+    "Document retention in the UI: receipts 18 months, personal statements from 2025-01-01, MCP statements 90 days; older data needs support.",
+    "Add an optional PicPay MCP statements_list puller (max 90 days, limite default 15, tipo RECENTE/FUTURO) that writes unconfirmed entries only.",
+    "Obtain and map the daily PicPay Empresas SFTP extract layout; verify whether it carries endToEndId and counterparty before building the job.",
+    "Document onboarding gates: commercial Checkout approval, PCI DSS certification, self-service credentials after approval, fees only in the panel, and no personal Pix API."
+  ],
+  "cost_notes": "Pix by key/QR in the Pix area is free; 0.99% per receipt applies to Link de Pagamento, plaquinha QR, printed QR via app and PicPay Maquininha. Checkout E-commerce fees are not public and are shown only in the PicPay Empresas app/panel under Taxas e Parcelamento. Checkout onboarding is a commercial form and any Checkout integration requires PCI DSS certification. Reconciliation file, consumer MCP and Open Finance are free. No minimum contract, SLA or time to production credentials is published.",
+  "confidence": "medium",
+  "unverified": [
+    "Pix Out / balance / mTLS are in the explicitly unreleased beta docs; certificates and the mTLS flow are 'Em breve'; production availability is unknown",
+    "Pix Out authentication composition: mTLS only or mTLS plus OAuth2 bearer is not stated",
+    "Pix Out endToEndId examples (EN3192310) are not 32-character Pix ids; no real Pix Out payload was observed",
+    "Charge/Pix IN webhook retry schedule and delivery guarantee are not documented",
+    "Webhook event header is event_type in prose and event-type in the curl example; the actual header was not observed",
+    "Charge API retention and historical window are not documented",
+    "GET /charge/{merchantChargeId} schema omits endToEndId while examples show it; presence after payment is unverified",
+    "Whether a Pix received outside a PicPay charge appears in any API or webhook is inferred from the endpoint set and not stated",
+    "MEI eligibility for Checkout/API Pix is not published",
+    "Automatic e-mail delivery of a Pix receipt is not documented",
+    "Receipt share MIME beyond PDF text layer (image or plain text) is unverified",
+    "Company SFTP extract layout and whether it carries endToEndId/counterparty are unknown",
+    "Whether MCP statements_list description contains the counterparty name is unknown",
+    "Whether a non-Claude MCP client can authenticate to mcp.svc.picpay.com and pull statements_list is unknown",
+    "Banco Original current Open Finance participation/API and any remaining retail accounts are unverified; official list shows no Original brand while Openi lists it",
+    "Which PicPay ISPB (22896431 or 09516419) receives a Pix to a given key/account is not published",
+    "The full OAuth scope list is not published beyond the example ecommerce.checkout.transactional credential.client_secret.rotate",
+    "mTLS CA/subject and any webhook IP allowlist are not published",
+    "Celcoin support for PicPay is not confirmed by a PicPay-specific connector page",
+    "Minimum contract, SLA and time to production credentials are not published",
+    "Whether the PicPay MCP endpoint serves company accounts as well as personal accounts; the tool doc says Client ID da loja while the help article is personal",
+    "PicPay refund receipt layout (labels and whether it prints both the refund id and the original e2e) was not sampled",
+    "Whether Pix Out returns a usable 32-character endToEndId in production; documented signatures name it but examples are not valid ids"
+  ]
+}

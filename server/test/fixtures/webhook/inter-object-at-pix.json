@@ -1,0 +1,21 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E00416968202612071812a1B2c3D4e5F",
+      "chave": "b93e1bd0-7dbe-43b2-c6e5-5276527566757845",
+      "componentesValor": {
+        "original": {
+          "valor": 150
+        }
+      },
+      "txid": "971122d8f37211eaadc10242ac120002",
+      "valor": "150.00",
+      "horario": "2026-12-07T18:12:00.358Z",
+      "infoPagador": "PEDIDO 1234",
+      "pagador": {
+        "nome": "LUISA DE SOUZA",
+        "cpfCnpj": "***123456**"
+      }
+    }
+  ]
+}

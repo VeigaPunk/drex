@@ -1,0 +1,22 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-empty-object.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 400,
+        "error": "invalid_request"
+      }
+    ],
+    "items": []
+  },
+  "notes": "Trap: a body with no `pix` array is an unusable envelope -> 400 invalid_request."
+}

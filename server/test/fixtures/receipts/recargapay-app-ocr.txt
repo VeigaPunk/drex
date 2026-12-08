@@ -1,0 +1,17 @@
+Comprovante de transação PIX
+NSU: E112755602025 040719037KpaK VenMNI
+ID da Ordem: 8373633333
+ID da Transação: 8373633333
+Valor: R$20,00
+Data/hora: 2025-04-07 - 16:06:07
+Informações do destinatário
+Instituição: CELCOIN IP S.A.
+CPF: ***.697.583-**
+Nome: XRXOZML WV GZO
+Informações do pagador
+Instituição: RECARGAPAY IP LTDA.
+Nome: UFOZML WV GZO
+CPF: ***.205.184-**
+Acesse a qualquer momento no seu histórico da sua conta RecargaPay.
+Se precisar de ajuda, acesse nossa Central de ajuda.
+SAC: https://recargapay.com.br/contato  Ouvidoria: 3633 535 3384

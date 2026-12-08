@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found · DREX</title>
+<meta name="description" content="This page does not exist. DREX keeps one owner's Pix history in a single SQLite file.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171a'/%3E%3Cpath d='M16 4v24' stroke='%23e8eaed' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23f2b95c'/%3E%3Ccircle cx='16' cy='16.5' r='3.2' fill='%2315171a' stroke='%23e8eaed' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='24.5' r='3.2' fill='%2315171a' stroke='%23e8eaed' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f7f7f4;--surface:#fff;--ink:#15171a;--muted:#565c63;--line:#deded8;--accent:#0b6e66;--sha:#8a5300;--mono:"IBM Plex Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1013;--surface:#14171b;--ink:#e8eaed;--muted:#9aa1ac;--line:#272b31;--accent:#5fd4c4;--sha:#f2b95c}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans);padding:1.5rem}
+main{width:min(36rem,100%)}
+a{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.term{background:#121418;color:#e6e8eb;border:1px solid #262a31;border-radius:14px;padding:1.1rem 1.2rem;font:.9rem/1.7 var(--mono);margin:0 0 1.75rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .dim{color:#8f97a3}.term .err{color:#f2b95c}
+h1{font:700 clamp(2.2rem,1.6rem + 3vw,3.2rem)/1 var(--mono);letter-spacing:.02em;margin:0 0 .75rem}
+p{margin:0 0 1rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:500;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.note{font-size:.85rem;border-left:3px solid var(--sha);padding-left:.8rem;margin-top:2rem}
+</style>
+</head>
+<body>
+<main>
+  <pre class="term"><span class="dim">GET</span> <span id="path">/this-page</span>
+<span class="err">404</span> not_found <span class="dim">Page not found</span></pre>
+  <h1>Not found</h1>
+  <p>This page is not part of the DREX site. The history only keeps what was pushed into it, and nothing was pushed here.</p>
+  <div class="links">
+    <a class="btn primary" id="home" href="./">Back to the start</a>
+    <a class="btn" href="https://github.com/VeigaPunk/drex">Source on GitHub</a>
+  </div>
+  <p class="note">DREX is independent software. It is not Banco Central do Brasil's Drex or the digital real, and has no affiliation with Banco Central do Brasil or any bank.</p>
+</main>
+<script>
+// Served for any missing path at any depth, so the start page is found from the path itself.
+document.getElementById("home").href = location.pathname.startsWith("/drex/") ? "/drex/" : "/";
+document.getElementById("path").textContent = location.pathname;
+</script>
+</body>
+</html>

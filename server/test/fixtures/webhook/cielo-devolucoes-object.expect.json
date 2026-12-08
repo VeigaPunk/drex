@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "cielo-devolucoes-object.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E12345678202009091221kkkkkkkkkkk",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E12345678202009091221kkkkkkkkkkk",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 11000,
+        "occurred_at": "2020-09-09T20:15:00.358Z",
+        "txid": "c3e0e7a4e7f1469a9f782d3d4999343c",
+        "refund_of": null,
+        "description": "0123456789",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Cielo's own example uses the object form, so this is the shape a Cielo integration will actually receive. Parent stored, EM_PROCESSAMENTO refund skipped."
+}

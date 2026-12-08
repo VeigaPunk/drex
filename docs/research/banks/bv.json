@@ -1,0 +1,94 @@
+{
+  "bank": "Banco BV",
+  "slug": "bv",
+  "ispb": [
+    "01858774",
+    "59588111"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "Pix.txid is typed as TxId and BV's own example is a UUID (cd1fe328-c875-4812-85a6-f233ae41b662), outside BCB's [A-Za-z0-9]{26,35}; do not reject UUID txid",
+      "Pix.devolucoes[].horario may be an object with only solicitacao (no liquidacao), so a refund's occurred_at must fall back to solicitacao",
+      "Several receiving calls need an extra taxIdNumber header (CPF/CNPJ do recebedor) — GET /pix, GET/PATCH /cob/{txid}, GET /cob, GET/PATCH /cobv/{txid}, GET /cobv — while POST /cob, PUT /cob/{txid}, GET /pix/{e2eid} and the devolucao calls do not; BCB has no such header anywhere",
+      "The spec's CPF schema is the broken string /^\\d{11}$/ and CNPJ is ^[A-Z0-9]{12}d{2}$ (literal d), so filter validation cannot trust them",
+      "The BV-only notification body (protocolo, evento, mensagem as a JSON string, hashMensagem, dataHora) is a second, non-BCB event channel for both cash-in and cash-out, acknowledged with {codigoRetorno, descricaoMensagemRetorno}; it carries many payer/payee fields the BCB Pix object lacks",
+      "BCB-style callback path is {webhookUrl}/pix and the spec documents no ack body and no retry schedule; only a manual resend endpoint (POST /pix/operacional/reenvio-notificacao-detalhes-operacao/obter) exists"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.bvopen.com.br/s/publicapis"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://developers.bvopen.com.br/s/publicapis"
+  },
+  "statement_api": {
+    "offered": "no",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "unknown",
+    "docs_url": "https://www.bv.com.br/empresas/cash-management"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Belvo",
+      "Klavi",
+      "Tecnospeed PlugBank"
+    ]
+  },
+  "best_path": {
+    "personal": "Shared Pix receipt only: owner downloads the receipt in the Conta BV app and shares it to the DREX Android app (PDF text layer or OCR), which posts POST /v1/ingest/receipt; there is no personal API Pix and BV does not e-mail receipts",
+    "company": "Shared receipt plus Open Finance aggregation (Pluggy/Belvo/Klavi; rows carry amount, date, counterparty document and ISPB but no e2e, so they become unconfirmed entries); a BV Open partnership contract is required to use API Pix (PUT /webhook/{chave}, GET /pix, GET /payments/{id}/details), and FEBRABAN 240/MT940 files cover reconciliation without documented e2e"
+  },
+  "drex_work": [
+    "Add a receipt parser profile 'bv' driven by shape: locate the 32-char id, accept the label 'ID da transação', tolerate a dotted 8-group duplicate (strip dots and re-match) and reject Autenticação Eletrônica, Número de Controle, Código de autenticação and boleto barcode as look-alikes; verify against a genuine BV-issued Pix receipt, which is still missing",
+    "Infer receipt direction by comparing the owner document against the payer and receiver blocks instead of the title, since the published BV-named sample is a received Pix with the BV account as payee",
+    "Do not register bcb_pix_webhook accounts for Conta BV or BV Empresas holders: PUT /webhook/{chave} is partner-only and requires taxIdNumber-scoped credentials",
+    "If a BaaS/partner contract exists, add a bv_pix_webhook decoder for the BCB envelope at {webhookUrl}/pix mapping endToEndId, valor, horario, infoPagador, txid, chave and devolucoes[].rtrId, tolerating UUID txid and devolucoes[].horario.solicitacao",
+    "Add a decoder for BV's proprietary notification body (protocolo, evento, mensagem as a JSON string, hashMensagem, dataHora) mapping endToendId, valorOperacao (decimal string to centavos), dataHoraLiquidacao, pagadorISPB, ispbUsuarioRecebedor, nomeUsuarioPagador/Recebedor and cpfCnpjUsuarioPagador/Recebedor, and answer codigoRetorno/descricaoMensagemRetorno",
+    "Write a GET /pix puller: required inicio/fim, paginacao.itensPorPagina up to 1000, map endToEndId, valor, horario, infoPagador, txid, chave and devolucoes; use a rolling 24-48 h overlap because no maximum window or retention is documented",
+    "Write a sent-Pix poller against GET /notification with action_type ENVIAR-*-NOTIFICACAO-PIX (partner_document, start_date, end_date) because there is no /payments list endpoint; fall back to GET /payments/{id} and GET /payments/{id}/details for ids already held",
+    "Map Open Finance rows from the BV connectors (creditDebitType, transactionAmount.amount, transactionDateTime, partieCnpjCpf, codeISPB) into unconfirmed entries; never map transactionId to e2e_id unless it matches ^[ED][0-9A-Z]{8}[0-9]{12}[A-Za-z0-9]{11}$",
+    "Optional company importer for FEBRABAN 240 / MT940 from BV Cash Management, producing unconfirmed entries only (no documented e2e)",
+    "Accept both ISPB 01858774 and 59588111 as BV when labelling the counterparty bank, and never require the e2e agent segment to match either"
+  ],
+  "cost_notes": "Personal Pix is published as free (receipt and send lines 'Não cobra'/'Gratuito' in the PF fee table). The corporate PJ table charges R$ 2,00 per transaction for Pix cash-in, cash-out and instructions plus R$ 50,00/month account maintenance and R$ 8,00 per MT940 statement, while the conta digital PJ table marks Pix as isento, so the applicable table depends on the product. API pricing is not published; Sandbox is free but production needs a partnership contract with negotiated pricing, and BV publishes no turnaround time.",
+  "confidence": "medium",
+  "unverified": [
+    "BV's own Pix receipt layout (label, line breaks, text layer vs image): no BV-issued Pix receipt was found, only a Sicredi-issued receipt naming BV as beneficiary and BV-issued boleto receipts",
+    "Whether BV e-mails Pix receipts automatically; the only documented e-mail service is E-mail banking for positions and reports",
+    "Whether the app's Salvar Extrato / receipt download produces a PDF with a text layer or an image",
+    "Maximum inicio/fim window and retention period of GET /pix (BV documents neither)",
+    "Webhook retry schedule and dead-letter behaviour",
+    "The real OAuth2 scope catalogue (published spec has placeholder read/write/admin, an empty scope on GET /pix, and webhook.write on GET /webhook/{chave})",
+    "Certificate requirements (CA, key size, CSR, subject) for the mTLS client certificate",
+    "Whether BV issues API credentials to an individual account holder or an ordinary non-partner company",
+    "Which PJ fee table governs which product (corporate table charges R$ 2,00 per Pix; conta digital PJ table marks Pix as isento)",
+    "Whether a BV-issued FEBRABAN 240/MT940 row carries the Pix e2e, counterparty name, document and bank",
+    "Whether POST /payments/request (labelled unreleased) is usable in production",
+    "The exact identity split between 01858774 (retail deposit accounts, per the Conta BV contract) and 59588111 (contracting and Open Finance bank): no BV page states the division of roles explicitly",
+    "Whether a private BV Open Data catalogue exposes additional BV-specific APIs beyond the public Pix spec"
+  ]
+}

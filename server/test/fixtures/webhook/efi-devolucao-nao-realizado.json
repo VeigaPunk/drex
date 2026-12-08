@@ -1,0 +1,22 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E090893562026120718120a1B2c3D4eF",
+      "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+      "valor": "110.00",
+      "horario": "2026-12-07T18:12:00.358Z",
+      "devolucoes": [
+        {
+          "id": "123ABC",
+          "rtrId": "D09089356202612071815r9Xk2LmQ7pZ",
+          "valor": "110.00",
+          "horario": {
+            "solicitacao": "2026-12-07T18:15:00.358Z"
+          },
+          "status": "NAO_REALIZADO",
+          "motivo": "Saldo insuficiente para realizar a devolução."
+        }
+      ]
+    }
+  ]
+}

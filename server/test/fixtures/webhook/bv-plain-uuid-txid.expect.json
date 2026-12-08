@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "bv-plain-uuid-txid.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E59588111202612070805bv0000001xx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E59588111202612070805bv0000001xx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 9990,
+        "occurred_at": "2026-12-07T08:05:00.512Z",
+        "txid": "cd1fe328-c875-4812-85a6-f233ae41b662",
+        "refund_of": null,
+        "description": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "txid is opaque: DREX must not validate it against the BCB TxId pattern (26-35 alnum), because BV forwards UUID-shaped ids. Stored verbatim."
+}

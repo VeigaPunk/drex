@@ -1,0 +1,24 @@
+Comprovante de Transferência
+
+dados do pagador
+                nome do pagador: FULANO DE TAL
+       CPF / CNPJ do pagador: 36.444.977/3338-72
+                     agência/conta: 1877/67607 - 3
+dados do recebedor
+              nome do recebedor: CICLANO DE TAL
+                                chave: 83873930207
+     CPF / CNPJ do recebedor: ***.739.302-**
+                          instituição: BCO BANESTES S A
+dados da transação
+                                 valor: R$ 5.000,00
+            data da transferência: 27/09/2024
+               tipo de pagamento: PIX TRANSFERENCIA
+      mensagem ao recebedor:
+identificação no comprovante: jeton
+         identificação no extrato:
+autenticação no comprovante:
+U3527W0YX43384V20Z0V9W00310W24Y6UU44U7XZ
+ID da transação: E60701190202409271919WB0473B5FG2
+controle:
+33333336827437357
+transação efetuada em 27/09/2024 às 16:19:13 via Sispag.

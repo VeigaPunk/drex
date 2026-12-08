@@ -1,0 +1,90 @@
+{
+  "bank": "Maree (Maree Instituição de Pagamento Ltda. / MAREE IP LTDA.)",
+  "slug": "maree",
+  "ispb": [
+    "38372267"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [
+      "No BCB API Pix at all: no /cob, /cobv, /pix, /pix/{e2eid} or /webhook/{chave}; Pix is available only inside the Maree app",
+      "No webhook callback exists, so there is no {pix:[{endToEndId,valor,horario,...}]} envelope and no callback authentication (mTLS, IP allowlist, header token or HMAC)",
+      "No OAuth scopes, client credentials, mTLS certificate programme or sandbox are published for a Pix API",
+      "developers.maree.com.br, api.maree.com.br, dev.maree.com.br and docs.maree.com.br are NXDOMAIN; /developers and /api serve the marketing SPA",
+      "The only machine interface is Open Finance (accounts and payments APIs under openbanking.shopee.com.br), not customer-facing API Pix"
+    ],
+    "sandbox": "no",
+    "docs_url": "https://help.shopee.com.br/portal/4/article/224229"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "no",
+    "can_list_history": "yes",
+    "webhook": "no",
+    "who": "both",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "both",
+    "docs_url": "https://data.directory.openbankingbrasil.org.br/participants"
+  },
+  "receipt": {
+    "share_formats": [
+      "unknown"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Klavi"
+    ]
+  },
+  "best_path": {
+    "personal": "Open Finance Accounts through an aggregator that lists the Maree (Shopee) brand (Klavi is the only vendor found) to list 12 months of transactions in both directions, plus the in-app receipt to recover the endToEndId; rows without an e2e become unconfirmed entries keyed by transactionId.",
+    "company": "Same Open Finance path against the Shopee Vendedor authorisation server (seller-openbanking.shopee.com.br), for which no aggregator coverage was found; in practice receipt-first, with OF only if a vendor onboards the seller brand."
+  },
+  "drex_work": [
+    "Do not build an api or bcb_pix_webhook connector for Maree: there is no BCB API Pix, webhook, OAuth scope, mTLS certificate or sandbox",
+    "Register maree-pf Open Finance connector for brand Maree (Shopee), issuer auth.open.shopee.com.br, scopes ACCOUNTS_READ, ACCOUNTS_TRANSACTIONS_READ, RESOURCES_READ",
+    "Register maree-pj Open Finance connector for brand Shopee Vendedor, issuer seller-auth.open.shopee.com.br, same scopes, only if an aggregator onboards it",
+    "Write a puller against GET /open-banking/accounts/v2/accounts then /{accountId}/transactions (12-month backfill) and /transactions-current (daily 7-day window) on openbanking.shopee.com.br and seller-openbanking.shopee.com.br",
+    "Map type=PIX, creditDebitType CREDITO/DEBITO, transactionAmount.amount string (2-4 decimals) to centavos, transactionDateTime, partieCnpjCpf, codeISPB, partieCompeCode and transactionName; keep txid and refund_of null",
+    "Create unconfirmed entries keyed by transactionId and retain the full Open Finance row in raw, because the API has no endToEndId",
+    "Add a promotion rule that replaces an unconfirmed row when a receipt supplies the E... endToEndId for the same amount, time, direction and counterparty",
+    "Add a Maree receipt parser accepting 'ID da transação', 'ID/Transação' and an unlabelled isolated 32-char id, joining a wrapped id across lines, accepting dd/MM/yyyy HH:mm:ss and R$ 1.234,56, and treating the receipt as image-or-PDF until a real sample settles it",
+    "Obtain one real Maree receipt from a PF and a PJ test account to learn the exact label, share format and whether an e-mail copy exists before finalising the parser",
+    "Handle consent expiry/revocation (401/403 -> reconnect), aggregator rate limits and the 12-month retention horizon; the app keeps 3 years but exports 12 months per document",
+    "Label Maree as Open Finance only, PF+PJ but aggregator-dependent, e2e-unavailable in the UI; show an unconfirmed state instead of inventing an id",
+    "Do not implement GET /pix polling or mTLS callback verification for Maree: there is nothing to poll and no callback"
+  ],
+  "cost_notes": "Account use is free; the only contract fee is R$ 15.00/month inactivity after 90 days without movement (termos clause 8.2), and Pix by key, QR and Copia & Cola is free to send and receive (help article 146239). The BCB PJ tariff frame shows 'Esta instituição não informou as tarifas praticadas'; the PF frame redirected to the BCB legacy page and was not read. Opening is app-only with document validation up to 3 business days (help article 118803). There is no API contract, minimum, manual approval, sandbox or production credential timeline because no customer-facing Pix/statement API is sold. Open Finance is aggregator-side: Klavi is sales-led with no published price; market comparators start at R$ 279.90/month (Openi), R$ 1,500/month (Belvo Launch) and R$ 2,500/month (Pluggy data).",
+  "confidence": "medium",
+  "unverified": [
+    "Exact endToEndId label and receipt layout: no official sample, screenshot or help article shows the printed receipt, and the app's share format was not observed; the label could be 'ID da transação', 'ID/Transação' or something else",
+    "Whether the shared receipt is a PDF with a text layer, an image or plain text, and which format the app uses by default",
+    "Whether Maree e-mails a receipt: only in-app delivery is documented",
+    "Whether Maree's Open Finance transactionId ever equals the Pix endToEndId: the 2.5.1 spec never authorises that mapping and no production response was tested",
+    "Whether Maree offers API Pix to a private/partner segment: absence of evidence (no portal, docs, DNS, contract clause, help article or sandbox), not a formal Maree statement",
+    "Renaming date and legal-name transition: the OF directory still says SHPP Brasil Instituicao de Pagamento e Servicos de Pagamentos Ltda. while the BCB list and contract say Maree Instituição de Pagamento Ltda.; same CNPJ 38372267000182",
+    "Klavi's 'Shopee' row (code 999, NATURAL) mapping to Maree: the table does not name Maree or the CNPJ",
+    "Aggregator coverage of the PJ 'Shopee Vendedor' brand: none of Pluggy, Belvo, Klavi, Tecnospeed or Openi lists it; Celcoin resolves the directory at runtime",
+    "Whether the OF accounts family being FamilyComplete=false means some account types are omitted, and whether the PJ server returns the same fields as the PF server",
+    "Whether the 3-year app history includes a downloadable file or only on-screen rows",
+    "The CA/certificate profile accepted by openbanking.shopee.com.br: the endpoint returns '400 No required SSL certificate was sent' and Maree publishes no certificate programme",
+    "Real account approval time, refusal rate and PJ onboarding friction: only the 'up to 3 business days' document-validation claim"
+  ]
+}

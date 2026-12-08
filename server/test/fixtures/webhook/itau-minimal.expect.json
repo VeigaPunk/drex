@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "itau-minimal.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E60701190202612071430itau0001xxx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E60701190202612071430itau0001xxx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 4250,
+        "occurred_at": "2026-12-07T14:30:00Z",
+        "txid": null,
+        "refund_of": null,
+        "description": "Pix recebido",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Itaú publishes callbacks: null, so no callback body exists. Its Pix schema is the only documented shape; a body with exactly those fields must be stored."
+}

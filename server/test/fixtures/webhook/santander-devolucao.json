@@ -1,0 +1,24 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E9040088820250521172500024102236",
+      "txid": "PCMNR68BEC928B7D7B106604D18880E18B",
+      "valor": "1.10",
+      "horario": "2025-05-21T14:25:16.5Z",
+      "infoPagador": "Cobrança imediata criada em 21/05/2025 às 14:25:13.",
+      "devolucoes": [
+        {
+          "rtrId": "D9040088820250521172500024104270",
+          "id": "PCM2E50AE085811A495F0B93761B6",
+          "valor": "0.01",
+          "horario": {
+            "solicitacao": "2025-05-21T14:25:17.41Z",
+            "liquidacao": "2025-05-21T14:25:17.41Z"
+          },
+          "status": "DEVOLVIDO",
+          "motivo": "Return of funds requested by end customer"
+        }
+      ]
+    }
+  ]
+}

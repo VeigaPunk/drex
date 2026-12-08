@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "drex-route-token-only.json",
+        "suffix": "",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E87654321202009091221dfghi123456",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E87654321202009091221dfghi123456",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 11000,
+        "occurred_at": "2020-09-09T20:15:00.358Z",
+        "txid": "971122d8f37211eaadc10242ac120002",
+        "refund_of": null,
+        "description": "0123456789",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "A PSP that posts to the registered URL without appending /pix. CONTRACT.md says the PSP appends /pix, so this path is outside the contract; route-not-found is correct. Expectation corrected: the registered URL without /pix is now accepted."
+}

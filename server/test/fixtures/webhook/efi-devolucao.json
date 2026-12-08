@@ -1,0 +1,25 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E090893562026120718120a1B2c3D4eF",
+      "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+      "chave": "db28af8a-e09b-4717-ca26-65a02ef5e42e",
+      "valor": "110.00",
+      "horario": "2026-12-07T18:12:00.358Z",
+      "infoPagador": "PEDIDO 99",
+      "devolucoes": [
+        {
+          "id": "123ABC",
+          "rtrId": "D09089356202612071815r9Xk2LmQ7pZ",
+          "valor": "110.00",
+          "natureza": "MED_FRAUDE",
+          "horario": {
+            "solicitacao": "2026-12-07T18:15:00.358Z",
+            "liquidacao": "2026-12-07T18:16:09.000Z"
+          },
+          "status": "DEVOLVIDO"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "sicredi-plain.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E01181521202612071345sicredi1xxx",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E01181521202612071345sicredi1xxx",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 32000,
+        "occurred_at": "2026-12-07T13:45:10.907Z",
+        "txid": "SD202612071345abcdefghij1234",
+        "refund_of": null,
+        "description": "Pix recebido",
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Sicredi may add extra payer fields for cooperatives with 'conciliação avançada'; their names are unpublished, so no fixture asserts them (recorded as no_sample)."
+}

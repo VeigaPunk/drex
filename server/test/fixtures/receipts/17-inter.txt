@@ -1,0 +1,30 @@
+ainter
+
+Pix enviado
+
+R$ 58,00
+
+Sobre a transação
+Data do pagamento    Terça, 03/06/2025
+Horário              19h51
+
+ID da transação
+E00416968202506032251MQ87991s33v
+
+Quem recebeu
+
+Nome
+CICLANO DE TAL
+CPF/CNPJ
+***.853.461-**
+Instituição
+Nu Pagamentos - IP
+
+Quem pagou
+
+Nome
+FULANO DE TAL
+CPF/CNPJ
+***.420.171-**
+Instituição
+Banco Inter S.A.

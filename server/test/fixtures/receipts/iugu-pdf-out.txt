@@ -1,0 +1,40 @@
+                 Comprovante de transação bancária
+
+Situação
+Efetivado
+
+Realizado em
+15 de Fevereiro de 2023, 21:50
+
+Valor
+R$ 0,02
+
+Tipo de Transferência
+Pix
+
+Nome do Depositante
+Gvxs Gvhg
+
+CNPJ
+80.888.420/3338-36
+
+Banco
+738 - IUGU IP S.A.
+
+Nome do Favorecido
+XRXOZML WV ZONVRWZ ILWIRTFVH MRXLOVGGR
+
+CPF
+***.344.656-**
+
+Banco
+151 - Mercado Pago
+
+Chave Pix
+58462907158
+
+Número de controle
+E1511197520230216005056xw86x9w1w
+
+Número de autenticação
+3158z542-2v2w-7x84-4zu5-9zv0x27553vz-v1374z

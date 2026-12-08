@@ -1,0 +1,22 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E00416968202612071930b2C3d4E5f6G",
+      "chave": "b93e1bd0-7dbe-43b2-c6e5-5276527566757845",
+      "txid": "b2c4d6e8f0a13579bdf02468ace13579",
+      "valor": "42.50",
+      "horario": "2026-12-07T19:30:00.000Z",
+      "infoPagador": "almoço",
+      "devolucoes": {
+        "id": "123ABC",
+        "rtrId": "D00416968202612071945r9Xk2LmQ7pZ",
+        "valor": "42.50",
+        "horario": {
+          "solicitacao": "2026-12-07T19:45:00.000Z",
+          "liquidacao": "2026-12-07T19:45:09.000Z"
+        },
+        "status": "DEVOLVIDO"
+      }
+    }
+  ]
+}

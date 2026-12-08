@@ -1,0 +1,49 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "pagbank-array-decimal.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E08561701202612071422aB3cD4eF5gH",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E08561701202612071422aB3cD4eF5gH",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 110,
+        "occurred_at": "2026-12-07T17:22:00.690Z",
+        "txid": "123456789012345678901234567890003",
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "A dot-decimal `valor` is unambiguous (reais, two decimals) and the same collection's list endpoint uses \"1.02\"/\"1.10\". Time rebuilt with PagBank's documented -03:00 offset form so the fixture isolates the amount reading. `txId` must become txid."
+}

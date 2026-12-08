@@ -1,0 +1,24 @@
+mercado pago
+
+Comprovante de transferência
+
+Quarta-feira, 15 de Maio de 2024 as 12:00:20
+
+R$ 0,01
+
+De
+FULANO DE TAL
+CPF: ***.647.840-**
+
+Para
+CICLANO DE TAL
+CPF/CNPJ: ***.907.158-**
+Banco C9 S.A.
+Agência: 3338
+Conta: 8517092-6
+
+ID da transação Pix
+E10573521202405151500z8y5x1w7v0u
+
+Código de autenticação
+64W1W8UZ7YVV57U18221509

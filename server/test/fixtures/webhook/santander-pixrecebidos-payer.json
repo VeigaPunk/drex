@@ -1,0 +1,15 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E90400888202612071015santanderxx",
+      "txid": "SAN202612071015abcdefghij12345",
+      "valor": "77.00",
+      "horario": "2026-12-07T10:15:09.123Z",
+      "infoPagador": "Pix recebido",
+      "pagador": {
+        "nome": "LUISA DE SOUZA",
+        "cpf": "52998224725"
+      }
+    }
+  ]
+}

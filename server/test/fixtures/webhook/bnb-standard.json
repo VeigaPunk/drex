@@ -1,0 +1,23 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E07237373202612071620bnb000001xx",
+      "valor": "150.00",
+      "horario": "2026-12-07T16:20:11.003Z",
+      "txid": "BN202612071620abcdefghij1234",
+      "chave": "teste@exemplo.com.br",
+      "infoPagador": "Pix recebido",
+      "devolucoes": [
+        {
+          "id": "BNBDEV01",
+          "rtrId": "D07237373202612071621bnbdev001xx",
+          "valor": "10.00",
+          "horario": {
+            "liquidacao": "2026-12-07T16:21:05.221Z"
+          },
+          "status": "DEVOLVIDO"
+        }
+      ]
+    }
+  ]
+}

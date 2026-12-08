@@ -1,0 +1,35 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "pagbank-array-exact.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E08561701202012281237WMNRYKHXAYB",
+              "status": "rejected",
+              "reason": "invalid_amount"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "The published callback example verbatim: bare array, `txId` (capital I), zoneless `horario`, and `valor` \"1200\" whose scale is undocumented. Correct outcome: accept the array envelope, refuse the item: no-zone time cannot be placed on the timeline, and \"1200\" is either R$ 1,200.00 or R$ 12.00 (100x apart). Storing either reading would be a guess."
+}

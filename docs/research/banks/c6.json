@@ -1,0 +1,87 @@
+{
+  "bank": "C6 Bank (BANCO C6 S.A.)",
+  "slug": "c6",
+  "ispb": ["31872495"],
+  "segments": {"personal": true, "company": true},
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "unknown",
+    "received_list": "yes",
+    "payload_deviations": [
+      "Outer envelope {date_time,status,service,key,tax_id,information} instead of the standard root {\"pix\":[...]}",
+      "information is a JSON-encoded string containing {\"pix\":[...]}, not a JSON object/array",
+      "Extra outer fields status=PAID, service=PIX, key (not chave), tax_id (example is a CNPJ, not the e2e)",
+      "Inner Pix example only carries endToEndId, valor, chave, horario; txid/infoPagador/devolucoes omitted",
+      "Callback URL is the registered webhookUrl as-is; no /pix suffix is documented (BCB appends /pix)",
+      "No signature, auth header, shared secret or IP allowlist documented; callback is trigger-only",
+      "Only PIX PAID events documented; no devolucao final-status callback",
+      "Pix OpenAPI examples pixWebhook1/pixWebhook2 show a contradictory flat Pix object instead of the envelope"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.c6bank.com.br/apis/pix"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "no",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "company",
+    "docs_url": "https://developers.c6bank.com.br/yamls/schedule-payments.yaml"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "yes",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://developers.c6bank.com.br/apis/statement"
+  },
+  "receipt": {
+    "share_formats": ["unknown"],
+    "e2e_label": "E2E ID",
+    "emails_receipt": "unknown",
+    "sample_published": "no"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Belvo", "Klavi", "Openi"]
+  },
+  "best_path": {
+    "personal": "No direct C6 API (PJ-only): share the Pix receipt from the app (label 'E2E ID'), optionally enrich with Open Finance via Pluggy/Belvo/Klavi/Openi or OFX/PDF export; Open Finance has no endToEndId, so the receipt remains the key source.",
+    "company": "C6 Empresas API Pix (OAuth2 client-credentials + mTLS, webhook per chave, GET /pix polling) for received Pix, plus GET /v1/statement/ in 30-day windows for outgoing Pix and reconciliation (optional end_to_end_id, reference for dedupe, counterparty null); schedule-payments only to initiate payments under human Web Banking approval."
+  },
+  "drex_work": [
+    "Add C6 auth adapter: POST /v1/auth/ (form-urlencoded client_id/client_secret/grant_type=client_credentials) with mTLS .crt/.key, cache access_token (expires_in 600 s), respect 60 req/min per key.",
+    "Add C6 webhook receiver accepting the envelope {date_time,status,service,key,tax_id,information}, JSON.parse(information), require service=PIX, and also accept the flat pixWebhook1/pixWebhook2 shape; dedupe by endToEndId, return 2xx fast, treat as trigger only.",
+    "Add webhook lifecycle against PUT/GET/DELETE /v2/pix/webhook/{chave} and GET /webhook; register a URL that works without the /pix suffix and optionally accept both.",
+    "Write a GET /v2/pix puller with required inicio/fim, optional txid/txIdPresente/devolucaoPresente/cpf/cnpj and pagination (max 1000); map endToEndId, txid, valor, horario, chave, infoPagador, devolucoes; measure max window/retention in sandbox.",
+    "Write a statement puller: GET /v1/statement/?start_date&end_date in <=30-day windows; map reference (dedupe), end_to_end_id (optional), operation_type, transaction_type (DEBIT_PIX_PAYMENT_REALIZED, CREDIT_PIX_PAYMENT_RECEIVED, DEBIT_OPEN_BANKING_PIX_REALIZED, CREDIT_PIX_DEVOLUTION_RECEIVED, DEBIT_PIX_DEVOLUTION_SENT), amount, entry_date, created_at, title, description; counterparty null.",
+    "Do not expect e2e from schedule-payments: POST /v1/schedule_payments/decode and GET /{group_id}/items expose only group_id, item id, status, product_type, transaction_date, error_message; no sent-Pix webhook and no lookup by e2e.",
+    "Add receipt label 'E2E ID' to the C6 parser; do not map 'ID da transação' to e2e because C6 distinguishes E2E ID from TXID; accept PDF text, image/OCR or text since the share format is undocumented.",
+    "Add a personal-account fallback: require the owner to share the app receipt (the only documented PF artifact with E2E ID), optionally pull Open Finance through one aggregator and OFX/PDF exports; reconcile to receipt e2e.",
+    "Gate onboarding: active PJ C6 account, create-access form (CNPJ, Razão Social, Nome Fantasia, monthly volume, responsible, products PIX + Saldo & Extrato), up to 5 business days for contact, sandbox weekdays 07:00-22:00, homologation script to homologacaoapi@c6bank.com, production keys in Web Banking.",
+    "Contract/data-model: allow statement rows without e2e (skip or keep as non-Pix context, never mint an id), allow null counterparty for C6 rows, use reference only for dedupe and never as the Pix e2e."
+  ],
+  "cost_notes": "C6's product page advertises free ERP integration with no per-call price or minimum contract; Pix is stated free for PJ at C6. Real cost is a PJ account, mTLS certificate operations, manual registration/homologation, and the 60 req/min per-key rate limit. No published per-call price or total time to production; first contact up to 5 business days.",
+  "confidence": "medium",
+  "unverified": [
+    "MEI account eligibility for API Pix (all API docs say PJ only; the form accepts a CNPJ; no explicit MEI statement)",
+    "Actual production callback shape (envelope vs flat examples contradict each other; no sandbox callback captured)",
+    "Callback transport security: no signature/header/secret/IP allowlist documented, and callback mTLS/CA is not documented even though BCB standard says mTLS",
+    "Webhook retry count, backoff, ordering, timeout and dedupe policy (none documented)",
+    "GET /pix maximum query window and retention (not stated in the OpenAPI)",
+    "Whether end_to_end_id is populated on every Pix row of GET /v1/statement/ (field is optional; no sample found)",
+    "Whether statement title/description reliably contain counterparty name and document (free text, no structured counterparty)",
+    "C6 receipt share format (PDF text/image/text) and whether Web Banking can share Pix receipts (only the app flow is documented)",
+    "Whether C6 e-mails Pix receipts (no documented e-mail delivery)",
+    "A genuine C6-generated receipt sample (Scribd 'C6' samples are BB/Santander receipts with C6 as receiver)",
+    "Certificate authority/issuer for the mTLS .crt/.key supplied by C6",
+    "Token lifetime: auth OpenAPI example says expires_in 600, homologation guide expected response says 300, docs say 10 minutes of inactivity",
+    "Whether webhook.read/webhook.write are provisioned (Pix OpenAPI requires them; homologation guide's scope list omits them)",
+    "Whether the homologation guide ever exercises a real Pix callback (it tests only webhook registration/consultation/deletion; inbound tests exist for Checkout)",
+    "Schedule-payments documentation page returns 404 (NoSuchKey) while the OpenAPI and portal index exist",
+    "Whether the Pix webhook fires for incoming Pix without txid (spec says only txid-associated Pix are notified)",
+    "Whether a 'Cliente Final' company that is not an ERP/software house is accepted for API Pix"
+  ]
+}

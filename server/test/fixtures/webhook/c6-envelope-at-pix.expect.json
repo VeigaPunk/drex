@@ -1,0 +1,49 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "c6-envelope-at-pix.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E31872495202512011643tabwNhezy94",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E31872495202512011643tabwNhezy94",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 10000,
+        "occurred_at": "2025-12-01T19:43:48.944Z",
+        "txid": null,
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "Same envelope posted with the BCB /pix suffix, in case the integration registers {url}/pix. The receiver should accept the envelope at either path."
+}

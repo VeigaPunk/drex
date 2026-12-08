@@ -1,0 +1,50 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-unknown-fields.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E1823612020261207181200000000014",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E1823612020261207181200000000014",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 15000,
+        "occurred_at": "2026-12-07T18:12:03Z",
+        "txid": "abc123",
+        "refund_of": null,
+        "counterparty": {
+          "name": "LUISA DE SOUZA",
+          "document": "***.987.654-**",
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Unknown fields survive in raw; txid and infoPagador are the documented ones. The payer block is not a document to compare with the owner. Expectation corrected: pagador is now mapped while all other unknown fields still survive only in raw."
+}

@@ -1,0 +1,98 @@
+{
+  "bank": "BTG Pactual (BTG Empresas) + Banco Pan",
+  "slug": "btg",
+  "ispb": [
+    "30306294",
+    "59285411"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mixed",
+    "received_list": "yes",
+    "payload_deviations": [
+      "BTG Empresas webhooks use {webhookId,event,data}, not the BCB {\"pix\":[...]} callback body",
+      "BTG Empresas instant-collection.paid omits endToEndId entirely (only id/txId/paidAt/paidAmount/payee/paidBy); e2e must be read from GET .../instant-collections paymentInfo.endToEndId",
+      "BTG Empresas payments.* carries Pix e2e at data.detail.endToEndId, not top-level",
+      "BTG Empresas transactions.credit/debit nests e2e at data.payload.endToEndId and counterparty at data.relatedParty (name/taxId/bankCode)",
+      "No devolucoes array in BTG Empresas events; refunds surface as payments.reverted or instant-collection.unlinked",
+      "The gated PIX Merchant Client is BCB-shaped (/pm/pix-api/v2.x/cob, /pix; pix[] with endToEndId/devolucoes) per an unofficial SDK; BTG Empresas has no GET /pix"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.empresas.btgpactual.com/docs/api-specs-target/Banking%20-%20PixCashin/banking-pixcashin"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "yes",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://developers.empresas.btgpactual.com/docs/api-specs-target/Banking%20-%20Payments/banking-payments"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "yes",
+    "carries_counterparty": "no",
+    "who": "company",
+    "docs_url": "https://developers.empresas.btgpactual.com/docs/api-specs-target/Banking%20-%20Accounts/consultar-extratos"
+  },
+  "receipt": {
+    "share_formats": [
+      "image",
+      "unknown"
+    ],
+    "e2e_label": "ID da transação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": [
+      "Pluggy",
+      "Belvo",
+      "Klavi",
+      "Openi"
+    ]
+  },
+  "best_path": {
+    "personal": "Open Finance via Pluggy/Belvo/Klavi/Openi (BTG PF connector) for statement/counterparty; e2e only from the app receipt (image OCR). No public PF Pix API.",
+    "company": "BTG Empresas API with Plano Avançado: OAuth2 Authorization Code (BTG Id) + account transaction webhooks (transactions.credit/debit) for e2e+counterparty; poll /banking/accounts/statements and /pix-cash-in/instant-collections for backfill. The gated PIX Merchant Client is the BCB-shaped alternative for merchants/PSPs."
+  },
+  "drex_work": [
+    "Build BTG Empresas OAuth2 Authorization Code connector (BTG Id), scopes openid + brn:btg:empresas:banking:accounts + brn:btg:empresas:banking:payments; access token 24h, refresh 10d",
+    "Implement webhook receiver for envelope {webhookId,event,data}; validate Authorization: Bearer <webhook secret>; dedupe by x-correlation-id + event + transactionId/paymentId; answer 200 in <10s",
+    "Map transactions.credit/debit: data.payload.endToEndId to e2e; data.relatedParty.{name,taxId,bankCode} to counterparty (bankCode is COMPE, map to ISPB via participants); data.amount (unit not documented; validate) to value; data.date/dateHour to timestamp",
+    "Map payments.created/confirmed: data.detail.endToEndId to e2e; data.detail.creditParty.{name,taxId,account.ispb} to counterparty; data.paymentId to external id; data.authenticationCode as alias/check",
+    "Handle instant-collection.paid without e2e: use data.id/txId, then GET /v1/companies/{companyId}/pix-cash-in/instant-collections?initialDate&finalDate and read paymentInfo.endToEndId, with retry for the webhook/poll race",
+    "Pull statements: GET /{companyId}/banking/accounts/statements?date:gt&date:lt&accountId:in&cursor; map endToEndId, type, amount, dateHour, description, descriptionDetails, details.originId, openFinanceStatus",
+    "Parse counterparty from statement free text: descriptionDetails 'Banco <COMPE> | CPF ***...-**' and description 'Pix recebido de <NAME> <txid>'; prefer relatedParty when the account webhook is available",
+    "Receipt parser: accept label ID da transação with value on the next line, skip Código de autenticação, correct OCR ES... to E..., validate the 32-char e2e regex; support image and PDF",
+    "Decode statements PDF (GET .../statements/pdf, pdf base64) and test pdftotext before claiming a text layer; fall back to client-side OCR",
+    "Sandbox: api.sandbox.empresas.btgpactual.com, fixed companyId 30306294000145, header x-response: success; webhooks are unavailable in sandbox",
+    "Gate the PJ connector on Plano Avançado (R$ 200/month, 200 transactions/month, QR Code excess R$ 1.50); show the 7-business-day app verification",
+    "Banco Pan: no bank/Pix API found; use Open Finance (Pluggy/Belvo/Klavi/Openi) plus app receipt OCR; Pan PJ unconfirmed"
+  ],
+  "cost_notes": "Plano Avançado R$ 200/month is the only BTG Empresas plan with API connectivity; Básico is free and Intermediário R$ 75/month but neither includes API. Sandbox is free and mock-only; production app verification takes up to 7 business days after the plan is contracted. Pix transfers are free/unlimited; QR Code settlement counts against 200 transactions/month then R$ 1.50. The legacy PIX Merchant Client/indirect participant requires a commercial contract and has no public price.",
+  "confidence": "medium",
+  "unverified": [
+    "Legacy merchant/PIX Merchant Client docs are login-gated (developer.btgpactual.com/dochub shows 'Documentation Access Restricted'); endpoint/payload evidence comes from an unofficial SDK and 403 probes, not BTG docs",
+    "Maximum window and retention of GET /pix (merchant), GET .../instant-collections and GET .../statements are not published",
+    "Text layer of BTG Empresas receipt/statement PDFs was not tested (no credentials)",
+    "Whether BTG e-mails Pix receipts: no official page found",
+    "PF receipt sharing format (image vs PDF) and internet-banking PF behaviour: help center only describes viewing in the app",
+    "MEI eligibility for BTG Empresas: CNPJ/PJ is required, but MEI is not explicitly mentioned",
+    "Banco Pan PJ account and any unpublished Pan Pix/statement API: no public PJ account; the developer portal lists only credit APIs",
+    "Celcoin support for BTG/Pan: no public nominal institution list",
+    "Legacy merchant mTLS: the bundle shows isMtls and HMAC-SHA256, but the header name, CA and certificate requirements are not public; Lerian's indirect-Pix docs describe X-Client-Cert + BTG_CERTIFICATE_URL",
+    "Coverage of payments.* webhooks for every Pix type and plan: examples cover PIX_KEY; no public type x event matrix",
+    "relatedParty behaviour for Pix without CPF/CNPJ (random key etc.): schema does not say; validate in sandbox/production",
+    "Banco Pan's position in the Open Finance Brasil transmitter ranking and whether it transmits account data or is only a receiver",
+    "Role of PAN FINAN (ISPB 02682287): related to Pan, not the current-account bank; exact role unconfirmed",
+    "Legacy merchant/PSP pricing: not published; only 'contact us'"
+  ]
+}

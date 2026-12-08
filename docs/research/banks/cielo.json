@@ -1,0 +1,83 @@
+{
+  "bank": "Cielo (BCB participant: CIELO IP S.A.; contracts: Cielo S.A. - Instituição de Pagamento)",
+  "slug": "cielo",
+  "ispb": ["01027058"],
+  "segments": {"personal": false, "company": true},
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": [
+      "GET /pix adds optional detalhesPagador{nomePagador, documentoPagador, bancoPagador} per item; the field does not exist in BCB API Pix 2.10.0",
+      "the same detalhesPagador also appears inside GET /cob (cobs[].pix[]) and GET /cob/{txid} (pix[])",
+      "the webhook Pix schema declares 'pagador' in required but defines no pagador property; both published webhook examples omit pagador and detalhesPagador",
+      "the webhook txid schema is [a-zA-Z0-9]{26,35}, narrower than BCB's Pix.txid [a-zA-Z0-9]{1,35}",
+      "the pixWebhook1 example writes devolucoes as a single object, while the schema says array",
+      "componentesValor is typed as anyOf of seven value sub-schemas instead of an object with named optional properties (wire format unchanged)",
+      "no tributo/valorLiquido (BCB 2.11.0-rc1 fields) in Cielo's 1.0.4 spec",
+      "endToEndId is not renamed; the envelope stays {\"pix\":[...]} and the callback path is {webhookUrl}/pix"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://docs.cielo.com.br/pix-can-cbk/"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "no",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "https://docs.cielo.com.br/pix-can-cbk/"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "yes",
+    "carries_counterparty": "yes",
+    "who": "company",
+    "docs_url": "https://docs.cielo.com.br/pix-can-cbk/reference/consultar-pix-recebidos"
+  },
+  "receipt": {
+    "share_formats": ["unknown"],
+    "e2e_label": "ID Pix",
+    "emails_receipt": "yes",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Klavi", "Tecnospeed PlugBank"]
+  },
+  "best_path": {
+    "personal": "not possible at Cielo: no PF Pix account, no PF API Pix and CPF is not an accepted Conta Pix key type; a personal Pix history must come from receipts or Open Finance at the person's own bank",
+    "company": "Cielo API Pix for a PJ merchant with Pix enabled: register PUT /webhook/{chave} against POST /v1/hooks/{ingest_token}/pix and poll GET /pix (OAuth2 client-credentials + mTLS), using the extra detalhesPagador for payer name/document/bank; optionally add the E-commerce Post de Notificação + GET /1/sales/{PaymentId} (Payment.EndToEndId) and the Split Extrato Eletrônico for bulk history"
+  },
+  "drex_work": [
+    "keep POST /v1/hooks/{ingest_token}/pix; accept devolucoes as object or array",
+    "tolerate an optional pagador object in the callback and map it to counterparty if present",
+    "do not reject callbacks whose txid is shorter than 26 characters",
+    "write a GET /pix puller: POST /oauth/access-token (Basic), inicio/fim with overlap, itensPorPagina<=1000, follow quantidadeDePaginas, map endToEndId/valor/horario/txid/infoPagador and DEVOLVIDO devolucoes (rtrId) to POST /v1/ingest/pix",
+    "map detalhesPagador.nomePagador/documentoPagador/bancoPagador to counterparty name/document and resolve ISPB by bank name",
+    "register the webhook per Pix key with PUT /webhook/{chave}; get keys from the Cielo site (no key-list API)",
+    "terminate mTLS for the callback at the reverse proxy; Cielo publishes no CA bundle, so log the presented certificate",
+    "receipt parser: treat label 'ID Pix' as the e2e and 'Identificador (TxID)' as txid in the 'Detalhes da transação' layout",
+    "optional e-commerce connector: Post de Notificação (PaymentId + custom headers) then GET /1/sales/{PaymentId} for Payment.EndToEndId",
+    "optional Split Extrato Eletrônico puller: GET /schedule-api/v2/electronic-statement, parse Registro 2 pos. 34 EndToEnd and Registro 6 transfers, dedupe against webhook rows",
+    "confirm OAuth scope names with Cielo support; 403 AcessoNegado means the feature is outside the contract",
+    "if Open Finance is used instead, contract Pluggy (Business) or Klavi (LEGAL) and treat rows as unconfirmed entries (no E2E)"
+  ],
+  "cost_notes": "Published: Pix on the maquininha 0% for 30 days then 0.99% on the Pix ZERO plan, 0.99% elsewhere and 'Negociável' on the custom plan (cielo.com.br/planos); the Conta Pix is a free payment account; API Pix has no published price and follows the CNPJ's contracted Pix rate; Extrato Eletrônico price only by commercial contact edi@cielo.com.br. No published SLA for production credentials; sandbox credentials and homologation go through apipix.suporte@cielo.com.br.",
+  "confidence": "high",
+  "unverified": [
+    "retention and maximum inicio-fim window of GET /pix are not published (the 90-day figure is about the site's Pix tab)",
+    "whether Cielo enforces mTLS on the webhook callback and which CA signs the callback certificate; no CA bundle, IP range or header token is published",
+    "whether a live callback ever contains the 'pagador' object the schema declares required (examples omit it)",
+    "whether 'Baixar comprovante' produces a text-layer PDF, an image or plain text; the printed terminal receipt layout is not published",
+    "OAuth scope names per credential (Cielo says scopes exist but publishes no list and the Swagger defines none)",
+    "whether MEI is accepted as PJ (docs say PJ of any size, MEI is not named)",
+    "time to production credentials and homologation duration; whether a paid plan is required beyond Pix being enabled",
+    "whether the Split Extrato Eletrônico EndToEnd column is populated for all Pix products and applies to non-Split merchants",
+    "the corporate-name discrepancy CIELO IP S.A. (BCB) vs CIELO S.A. - INSTITUICAO DE PAGAMENTO (Receita) on the same CNPJ 01.027.058/0001-91",
+    "whether GET /pix reflects refunds initiated from the app and whether horario is settlement or submission time",
+    "aggregator coverage read from public lists only; authenticated connector APIs were not queried"
+  ]
+}

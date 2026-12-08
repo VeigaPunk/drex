@@ -1,0 +1,23 @@
+Recomendamos a impressão desse Comprovante
+Para tanto, utilize a opção da impressão de seu dispositivo
+bradesco
+Data e Hora: 01/10/2025 - 17:12:47
+Pix concluído
+Número de Controle: E60746948202510012012Z03947vC7Dd
+Dados de quem pagou
+Nome: FULANO DE TAL
+***
+CPF: *.227.790-**
+Instituição: Bradesco S/A
+Dados da Transação
+Valor: R$ 3700,00
+Data e Hora: 01/10/2025 17:12:40
+Debitar da: Conta-Corrente
+Dados de quem recebeu
+Nome: CICLANO DE TAL
+CNPJ 13363534333789
+Instituição: STONE IP S.A.
+Chave: krc@vcvnkol.xln
+Transação concluída pelo BRADESCO CELULAR
+AUTENTICAÇÃO
+QzsXH8S6 fAhPP5bP ...

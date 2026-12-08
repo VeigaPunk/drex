@@ -1,0 +1,10 @@
+{
+  "participants": {
+    "source": "https://www.bcb.gov.br/content/estabilidadefinanceira/participantes_pix/lista-participantes-instituicoes-em-adesao-pix-20261207.csv",
+    "human_readable_source": "https://www.bcb.gov.br/content/estabilidadefinanceira/participantes_pix_pdf/lista-participantes-instituicoes-em-adesao-pix-20261207.pdf",
+    "published": "2026-12-07",
+    "active_participants": 837,
+    "source_csv_sha256": "c5ae73bbdc60460d52d9b883d2c98211eb206e6a9dfa06b4d313c753dad1215e",
+    "json_sha256": "5c609b4932f93aede114b5f86954d22f8f387ef02eefcd0303e3ba94bcff66b6"
+  }
+}

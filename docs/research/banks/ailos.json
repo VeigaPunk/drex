@@ -1,0 +1,105 @@
+{
+  "bank": "Ailos (Sistema Ailos, including Viacredi)",
+  "slug": "ailos",
+  "ispb": [
+    "05463212",
+    "03427097",
+    "10218474",
+    "08850613",
+    "09590601",
+    "09512539",
+    "10143743",
+    "10311218",
+    "02405189",
+    "05979692",
+    "62109566",
+    "08075352",
+    "82639451",
+    "16779741"
+  ],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "unknown",
+    "received_list": "yes",
+    "payload_deviations": [
+      "Webhook registration body uses webHookUrl (capital H) in PUT /webhook/{chave} and in the GET /webhook list response; the GET /webhook/{chave} example prints webhookUrl lowercase. BCB reference uses webhookUrl.",
+      "Received-Pix list and filters use txId (capital I), while the BCB Pix schema uses txid.",
+      "GET /pix example returns endToEndId as 32 hex chars without a leading E (0CF87FCBA1254EB990A987675176290D); do not require the E prefix from Ailos examples.",
+      "pix.valor is a String and the example is 20,5 (comma decimal), while the BCB schema uses a dot decimal (20.50); normalize both separators.",
+      "parametros.paginacao is typed String in the output table but is an object in examples, and the page count is misspelled quantideDePaginas in some examples.",
+      "pix.devolucoes[].horario is an object with solicitacao and liquidacao, not a single timestamp.",
+      "The callback envelope and path are not documented, so a non-standard callback body cannot be excluded."
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://www.ailos.coop.br/wp-content/uploads/2025/06/Documentacao-API-de-Pix-Cobranca-Desenvolvedor-.pdf"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "yes",
+    "can_list_history": "no",
+    "webhook": "unknown",
+    "who": "unknown",
+    "docs_url": "https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_payment_initiation_-_open_finance_brasil/5.0.0.yaml"
+  },
+  "statement_api": {
+    "offered": "unknown",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "unknown",
+    "who": "both",
+    "docs_url": "https://www.ailos.coop.br/aplicativos"
+  },
+  "receipt": {
+    "share_formats": [
+      "image"
+    ],
+    "e2e_label": "unknown",
+    "emails_receipt": "unknown",
+    "sample_published": "unknown"
+  },
+  "open_finance": {
+    "data_transmitter": "unknown",
+    "aggregators": []
+  },
+  "best_path": {
+    "personal": "No API: use the app share sheet's image receipt and the PDF statement from the app/internet banking; the downloaded receipt's exact MIME is unconfirmed, both sources may lack the endToEndId, and no Open Finance or aggregator path reads Ailos accounts.",
+    "company": "Contract API Pix Cobranca through the cooperative (supplier registration, mTLS certificate, Client_Id/Client_Secret) and poll GET /pix for received Pix; use the webhook as a hint only after its undocumented callback contract is captured; outgoing Pix has no proprietary API and must come from receipts/statement. Open Finance payment initiation is for licensed initiators only and has no history endpoint."
+  },
+  "drex_work": [
+    "Receipt parser/OCR: accept image receipts (PNG/JPEG, filenames 'Ailos Comprovante - <protocol> - <nanoTime>.png'), OCR the key/value rows (protocol, transactionType, transactionDate, description, value, docNumber, pixReceipt/pixReceiptType) from ReceiptDTO.details; add the E2E label only after capturing a real receipt.",
+    "Webhook receiver: serve the path Ailos actually calls (BCB default {webhookUrl}/pix is unconfirmed); tentatively accept {\"pix\":[...]} and keep unknown fields in raw; log one real callback's path, headers and body because authentication and retry are undocumented.",
+    "Poller: GET https://pixcobranca.ailos.coop.br/ailos/pix-cobranca/api/v1/pix?inicio=YYYY-MM-DD&fim=YYYY-MM-DD&paginacao.paginaAtual=0&paginacao.itensPorPagina=100 with mTLS and Bearer; map pix[].endToEndId, valor (comma or dot decimal), horario, txId, chave, infoPagador and devolucoes[] (id, rtrId, valor, horario.solicitacao/liquidacao, status); leave counterparty empty; make window and retention configurable.",
+    "OAuth client: POST /ailos/pix-cobranca/api/v1/client/connect/token with form fields Client_Id, Client_Secret, scope (cob.read/write, pix.read/write, qrcode.read/write); cache for expires_in; present the client certificate, key and root on every request.",
+    "Webhook registration (if DREX configures it): PUT /webhook/{chave} with body key webHookUrl (capital H), GET/DELETE /webhook/{chave}, GET /webhook list; one registration per Pix key.",
+    "Sent Pix: no proprietary adapter; the only outgoing-Pix API is Open Finance payment initiation for licensed initiators (payments-consents/payments-pix v5, carries endToEndId, no list/history, no callbacks). Rely on receipts/statement and mark unconfirmed.",
+    "Statement adapter (reconciliation only): parse Ailos/Viacredi PDF rows DD/MM/AAAA <historico> <documento> <valor> <saldo> and the separate Civia layout; never mint an e2e_id from a row.",
+    "Identity: store the singular cooperative's ISPB (03427097, 10218474, 08850613, 09590601, 09512539, 10143743, 10311218, 02405189, 05979692, 62109566, 08075352, 82639451, 16779741) and keep the central 05463212 separate; do not derive the account ISPB from the receipt header.",
+    "Onboarding runbook: register the software supplier with the cooperative, obtain Client_Id/Client_Secret, issue a certificate from an accepted AC (Certisign, Soluti, Serasa, Valid, Safeweb, CNDL, OAB, Online, Serpro, Fenacon, LINK RFB), send fingerprint and validity dates to homologacaocobranca@ailos.coop.br at least 5 business days before changes, test on pixcobranca-h/qa, then request production; record the cooperative's PJ Pix tariff table."
+  ],
+  "cost_notes": "Pix PF is free. Pix PJ is charged per the cooperative's tariff table (not published on the site), although the page markets 'Pix Ilimitado' unlimited transactions. No API Pix price, setup fee, minimum volume, time-to-production SLA or per-call charge is published; access is a manual cooperative/supplier onboarding with a client certificate from a short AC list, fingerprint registration by e-mail, and 5 business days' notice for certificate changes. Sandbox exists after onboarding (pixcobranca-h.ailos.coop.br/qa).",
+  "confidence": "medium",
+  "unverified": [
+    "Webhook callback body, envelope, path suffix, authentication and retry policy: the v3.6 manual documents only the registration endpoints; BCB standard is POST {webhookUrl}/pix with {\"pix\":[...]} over mTLS, but Ailos does not confirm it.",
+    "Maximum GET /pix window and retention period: not published; the manual only shows examples and pagination.",
+    "Maximum paginacao.itensPorPagina and whether large windows are rejected.",
+    "Whether a personal (CPF) account can contract API Pix Cobranca: the product page is PJ-only; the manual says 'cooperado' without a segment restriction.",
+    "Whether MEI is explicitly eligible for the API (the PJ FAQ includes MEI; the API manual does not repeat it).",
+    "Exact UI label of the endToEndId on the receipt image; the app model uses EndToEnd/EndToEndId, but the rendered label was not recovered.",
+    "Whether Ailos e-mails Pix receipts.",
+    "A public Ailos/Viacredi receipt sample: none found in official pages, blog, press or app screenshots.",
+    "Whether an internal statement API exists: no public API found; only app/internet-banking PDF statements, and the layout evidence comes from a third-party parser.",
+    "Whether the E2E agent segment is the singular cooperative's ISPB or the central's 05463212: no public receipt sample found; BCB allows either direct or indirect participant.",
+    "Official production base URL: v3.6 prints only the homolog host; pixcobranca.ailos.coop.br comes from the Ailos migration e-mail quoted on the ACBr forum and the v3.5 changelog.",
+    "Open Finance data-transmitter status: the directory has CONTA Active but no accounts API family and DADOS Inactive; the practical answer is no account data, but the role semantics are not fully reconcilable from the public entry.",
+    "Aggregator support: none of the eight published lists has Ailos/Viacredi; a private/custom connector cannot be excluded.",
+    "Acredicoop was incorporated into Viacredi in 2026; its former customers' ids/accounts are expected to be Viacredi's, but this was not tested.",
+    "App reverse-engineering evidence is version-specific (v2.68.1); a later build may change labels or share format.",
+    "Whether Open Finance payment initiation covers both personal and company Ailos accounts; the directory lists the payment APIs but the customer segments are not stated in the entry.",
+    "Whether Ailos exposes an Open Finance payment-status webhook; the payment-initiation 5.0.0 spec has no callbacks, but a separate webhook API family was not checked."
+  ]
+}

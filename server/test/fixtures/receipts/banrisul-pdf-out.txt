@@ -1,0 +1,25 @@
+Recibo de Pagamento
+NSU:       53573734333214412233
+Data:      09/04/2024
+Hora:      14:08:27
+
+ID Transação:                  E9270206720240409170833214412233
+Tarifa do Pagador:             R$ 0,00
+Situação da Operação:          EFETIVADA
+Descrição:                     .
+Valor:                         R$ 351,56
+
+Informações do Destinatário
+Nome:                          YVOGIZML WLH HZMGLH
+CPF:                           ***.853.893-**
+Instituição:                   CAIXA ECONOMICA FEDERAL
+
+Informações do Pagador
+Nome:                          KRHL HZOZIRZO VMUVINZTVN
+CNPJ:                          46.048.483/3338-46
+Instituição:                   BANRISUL - BCO DO ESTADO DO RS S.A.
+Agência:                       3402
+Conta:                         3987210333
+
+Em caso de dúvidas, entre em contato com o SAC Banrisul, informando o ID da transação.
+SAC: 3633 9798080   OUVIDORIA: 3633 9775533

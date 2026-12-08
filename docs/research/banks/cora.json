@@ -1,0 +1,86 @@
+{
+  "bank": "Cora",
+  "slug": "cora",
+  "ispb": ["37880206"],
+  "segments": {
+    "personal": false,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "no",
+    "who": "unknown",
+    "webhook": "no",
+    "webhook_auth": "unknown",
+    "received_list": "no",
+    "payload_deviations": [
+      "No BCB API Pix exists: there is no /cob, /cobv, /pix or /webhook/{chave} endpoint; QR Pix is the proprietary invoice API POST /v2/invoices/ with payment_forms=[PIX]",
+      "Cora's own notification is a POST with no body (content-length 0); all data arrives in headers user-agent, webhook-event-id, webhook-event-type and webhook-resource-id",
+      "No {\"pix\":[{endToEndId,valor,horario,txid,chave,infoPagador,devolucoes}]} envelope and no Pix field at all",
+      "webhook-event-type is Resource.TRIGGER with the trigger uppercase (e.g. invoice.PAID) although the trigger is registered lowercase",
+      "The event only carries the resource id (inv_..., trn_...); the receiver must call the API to read the state",
+      "No signature, HMAC, shared secret or IP allowlist is documented for callbacks; the only sender signal is the fixed user-agent Cora-Webhook",
+      "Notifiable resources are invoice, transfer, payment, register and service_receipt; there is no pix resource and no received-Pix event"
+    ],
+    "sandbox": "yes",
+    "docs_url": "https://developers.cora.com.br/reference/lista-de-endpoints"
+  },
+  "sent_pix": {
+    "api": "no",
+    "carries_e2e": "no",
+    "can_list_history": "no",
+    "webhook": "no",
+    "who": "unknown",
+    "docs_url": "https://developers.cora.com.br/reference/qr-code-pix-v2"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "no",
+    "carries_counterparty": "yes",
+    "who": "company",
+    "docs_url": "https://developers.cora.com.br/reference/consulta-de-extrato"
+  },
+  "receipt": {
+    "share_formats": ["pdf_text"],
+    "e2e_label": "ID da transação",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "no",
+    "aggregators": ["Pluggy", "Openi"]
+  },
+  "best_path": {
+    "personal": "Not applicable: Cora only opens accounts for companies (active CNPJ); it has no personal-account product, so there is no personal path.",
+    "company": "Share the Pix receipt PDF from the Cora app/Web and parse its 'ID da transação' as e2e_id; the statement API only enriches (amount, time, counterparty) and cannot create entries because it has no endToEndId."
+  },
+  "drex_work": [
+    "Add a Cora Pix receipt parser: detect 'Comprovante de Pix' and 'Transferência realizada', take e2e_id from 'ID da transação' (32 chars, E.../D...), and explicitly discard 'Autenticação Cora' (a UUID, not a Pix id)",
+    "Parse Cora receipt formats: amount 'R$ 1.234,56', timestamp 'dd/mm/yyyy HH:MM:SS' (Brasília time), De/Para blocks keyed by label (the only public sample is Cora-as-payer, so block position may change on a received Pix), 'Chave:', 'Banco <name>', and the 'Ag 0000 - Cc 0000000-0' line; skip the boleto variant ('Comprovante de pagamento', 'Código do boleto') because it has no e2e",
+    "Optionally write a statement puller for GET {base}/bank-statement/statement (Parceria or Direta base) with OAuth2 + mTLS client certificate in direct mode or 'account' scope in partner mode; map entries[].transaction.id (trx_...) as a bank reference, never as e2e_id",
+    "In the statement puller, filter Pix rows by type=CREDIT|DEBIT and transaction_type=PIX, normalize createdAt like '2023-04-06T09:00:00+00' and centavos, page with perPage<=500, and use rows only to enrich existing entries by amount + timestamp + counterparty; there is no ISPB/bank field",
+    "Optionally accept Cora notification callbacks: empty-body POST with webhook-event-id/webhook-event-type/webhook-resource-id; no signature exists, so treat it as unauthenticated, deduplicate by event id, and dereference the resource through an authenticated API call; invoice.PAID cannot create a Pix entry because the invoice has no e2e",
+    "Do not build connectors that have no Cora counterpart: BCB API Pix webhook, GET /pix, GET /pix/{e2eid}, sent-Pix API/webhook, Open Finance accounts connector",
+    "Store Cora's client certificate/private key (direct mode, 1-year validity) or partner client-secret + consent tokens in the puller, never in DREX; rotate before certificate expiry",
+    "Revisit when Cora ships the Pix transfer API its QR page says is under study; check whether it returns endToEndId and add a sent-Pix adapter if it does"
+  ],
+  "cost_notes": "Account opening and maintenance are R$ 0.00 (R$ 12.99/month only after 360 days with no transactions). Pix transfers/receipts are R$ 0.00 and app/Web TED is R$ 0.00, but API prices apply: R$ 1.70 per boleto issued via API, 1% of a QR Pix charge capped at R$ 0.50, R$ 0.30 per cancelled boleto/QR, R$ 2.00 per TED via API. Cora Pro is R$ 44.90/month and the integrations page says direct integration requires it, while a help-center FAQ says API use is included in the account; the API Terms list only per-use fees. Partner approval is published as up to 3 business days and is discretionary, valid 12 months; direct credentials are self-service in Cora Web and valid 1 year.",
+  "confidence": "medium",
+  "unverified": [
+    "The who fields (api_pix.who, sent_pix.who) and api_pix.webhook_auth are 'unknown' because Cora has no API Pix and no Pix send API at all, so there is no audience or callback-authentication scheme to describe; no source states them",
+    "Whether the Pix receipt PDF has a text layer: the public sample was read through Scribd text extraction, not pdftotext on the original file (the boleto PDF is confirmed text-layer)",
+    "The layout of a received-Pix receipt: only a Cora-as-payer sample was available, so whether the De/Para blocks swap or gain a different bank line was not verified",
+    "Whether Cora e-mails Pix receipts automatically; only statement exports by e-mail are documented",
+    "Maximum start/end window and retention of the statement API (the app/Web keeps 5 years)",
+    "Whether invoice payments[] items ever carry an undocumented Pix id; the documented fields are id, status, created_at, finalized_at, total_paid, method, order, interest and fine",
+    "Whether Cora's notification callback has any authentication not in the docs (signature, HMAC or IP allowlist); none is documented",
+    "Whether the Cora Pro plan (R$ 44.90/month) is really required for direct integration, given the conflicting help-center FAQ",
+    "Whether Belvo or Celcoin support Cora; their institution lists require authentication or are dynamic",
+    "Whether the self-service Openi4Devs API exposes Cora, as opposed to Openi's integration catalog",
+    "Exact approval time for direct-integration credentials; only the partner modality publishes 3 business days",
+    "Whether Klavi supports Cora; its participant table is lazily loaded and no Cora row was visible",
+    "Whether the Open Finance directory entry is current; it lists payment APIs only and no accounts family",
+    "Whether Cora's Open Finance payment initiation is live: the directory publishes payments-pix 5.0.0 on Cora's authorisation server, but its PAGTO role claim is Inactive",
+    "Whether any other Cora group entity is a Pix participant; only CORA SCFI (37880206) appears in participants.json and the Open Finance directory",
+    "The MIME type the Cora app emits when sharing a receipt"
+  ]
+}

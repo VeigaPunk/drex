@@ -1,0 +1,50 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-received-gnextras.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E090893562026120718564e991d24ccb",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E090893562026120718564e991d24ccb",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 1,
+        "occurred_at": "2026-12-07T18:56:36Z",
+        "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+        "refund_of": null,
+        "counterparty": {
+          "name": "EFI SA - INSTITUICAO DE PAGAMENTO",
+          "document": "22333444000181",
+          "ispb": null,
+          "bank_name": null
+        }
+      }
+    ]
+  },
+  "notes": "Standard pix[] body plus Efí's gnExtras. Correct: amount is `valor` (1 cent); `tarifa` is a fee and must never be added or subtracted. Under the CONTRACT counterparty is null for this endpoint; gnExtras.pagador carries a usable name/document/codigoBanco as an optional future enrichment. gnExtras.pagador supplies the incoming payer identity. Expectation corrected: codigoBanco and contaBanco.codigoBanco differ, so the bank is ambiguous and ispb stays null."
+}

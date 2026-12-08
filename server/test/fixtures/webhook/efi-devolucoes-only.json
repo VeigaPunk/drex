@@ -1,0 +1,15 @@
+{
+  "devolucoes": [
+    {
+      "id": "123ABC",
+      "rtrId": "D09089356202612071815r9Xk2LmQ7pZ",
+      "valor": "110.00",
+      "natureza": "MED_FRAUDE",
+      "horario": {
+        "solicitacao": "2026-12-07T18:15:00.358Z",
+        "liquidacao": "2026-12-07T18:16:09.000Z"
+      },
+      "status": "DEVOLVIDO"
+    }
+  ]
+}

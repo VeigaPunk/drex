@@ -1,0 +1,80 @@
+{
+  "bank": "Banco do Brasil S.A.",
+  "slug": "banco-do-brasil",
+  "ispb": ["00000000"],
+  "segments": {
+    "personal": true,
+    "company": true
+  },
+  "api_pix": {
+    "offered": "yes",
+    "who": "company",
+    "webhook": "yes",
+    "webhook_auth": "mtls",
+    "received_list": "yes",
+    "payload_deviations": ["unknown"],
+    "sandbox": "yes",
+    "docs_url": "https://www.bb.com.br/site/developers/api-pix/"
+  },
+  "sent_pix": {
+    "api": "yes",
+    "carries_e2e": "unknown",
+    "can_list_history": "unknown",
+    "webhook": "yes",
+    "who": "company",
+    "docs_url": "https://www.bb.com.br/site/developers/api-pagamentos-em-lote/"
+  },
+  "statement_api": {
+    "offered": "yes",
+    "carries_e2e": "unknown",
+    "carries_counterparty": "yes",
+    "who": "company",
+    "docs_url": "https://www.bb.com.br/site/developers/api-extratos/"
+  },
+  "receipt": {
+    "share_formats": ["pdf_text"],
+    "e2e_label": "ID:",
+    "emails_receipt": "unknown",
+    "sample_published": "yes"
+  },
+  "open_finance": {
+    "data_transmitter": "yes",
+    "aggregators": ["Pluggy", "Belvo", "Klavi", "Openi"]
+  },
+  "best_path": {
+    "personal": "No BB API Pix for individuals. Use an Open Finance aggregator that covers PF (Pluggy, Openi or Klavi) for statement/balance data and shared BB receipts for the endToEndId, because the Open Finance Accounts API does not expose e2e. Belvo lists BB for PJ only.",
+    "company": "Use BB's own APIs: API Pix v2 webhook plus GET /pix poller for received Pix, API Extratos v2 for statement rows and counterparty document/bank, and API Pagamentos em Lote (modality 45) for outgoing Pix status; use SISBB receipts as the e2e fallback."
+  },
+  "drex_work": [
+    "Add a BB webhook profile that accepts the standard BCB {\"pix\":[...]} envelope and maps endToEndId, valor, horario, txid, infoPagador and devolucoes to the canonical ingest item.",
+    "Terminate BB webhook mTLS at the reverse proxy: trust BB's rotating client certificate (PKI BB), serve an A1 server certificate whose CN equals the public hostname, and optionally allowlist 170.66.0.0/16.",
+    "Implement webhook registration via PUT /webhook/{chave} with scope webhook.write and gw-dev-app-key, or document the Portal Developers event registration (only after the application is in Produção).",
+    "Write a GET /pix poller with inicio/fim (RFC 3339), paginacao.paginaAtual/itensPorPagina and scope pix.read; use overlapping windows because BB publishes no retention.",
+    "Write an API Extratos v2 puller against https://extratos.mtls.api.bb.com.br/v2/conta-corrente/agencia/{ag}/conta/{cc} with DDMMYYYY dates, 31-day windows, numeroPaginaSolicitacao and quantidadeRegistroPaginaSolicitacao=120.",
+    "Map Extratos listaLancamento fields (dataLancamento, valorLancamento, indicadorSinalLancamento, codigoHistorico, textoIdentificadorUnicoTransacao, counterparty document/bank/branch/account); treat textoIdentificadorUnicoTransacao as a bank transaction id, not an e2e id.",
+    "Add a Pagamentos em Lote status poller for modality 45 Pix transfers, storing codigoIdentificadorPagamento/identificadorPagamento/identificadorTransferencia/codigoPagamento; do not assume an e2e is returned.",
+    "Extend the receipt parser with BB labels ID: (SISBB) and ID (app), an isolated 32-character E... fallback, and exclude DOCUMENTO: and AUTENTICACAO SISBB: from the e2e match.",
+    "For personal accounts, ingest Open Finance transactions from an aggregator and link them to BB receipts by amount, date and counterparty; never treat transactionId as the Pix e2e.",
+    "Add OAuth client_credentials support for https://oauth.bb.com.br/oauth/token with Basic auth, per-API scopes and gw-dev-app-key on every business URL, plus A1 certificate loading and rotation.",
+    "Add fixtures: a text-layer SISBB PDF and an app-receipt OCR fixture, asserting the parser finds ID:/ID and ignores DOCUMENTO/AUTENTICACAO SISBB."
+  ],
+  "cost_notes": "Portal access is free (BB: 'Você não paga nada para acessar a nossa Plataforma'). API Pix and Extratos publish no API fee; they require a PJ account, a signed adhesion term and an ICP-Brasil A1 certificate (external cost). Pagamentos em Lote requires a PAG agreement contracted at the branch with negotiated tariffs, float and limits. Sandbox is free but the OAuth homologation environment is limited to 10 token calls per 10 minutes. Aggregator prices are separate (Pluggy lists Pro at R$ 2,500/month; Openi/Belvo/Klavi are quote-based).",
+  "confidence": "medium",
+  "unverified": [
+    "BB's exact Webhook Pix callback body: the official page returned 'Não foi possível carregar este conteúdo no momento'; the standard BCB {\"pix\":[...]} envelope is expected but BB-specific extra or renamed fields are not confirmed.",
+    "GET /pix maximum window and retention at BB: not published in the reachable docs; the BCB spec sets no maximum.",
+    "Whether Extratos v2 textoIdentificadorUnicoTransacao equals the Pix endToEndId: kmee says it exists from D-1, Nekt says it is filled from the next day, BB calls it only a unique transaction identifier.",
+    "Whether Pagamentos em Lote or PagBB returns an endToEndId for Pix transfers, and the field name if it does.",
+    "Exact API Pix endpoint paths and scope spelling in BB's own OpenAPI: the official OpenAPI host requires an app key and the docs tabs did not render.",
+    "Production app-key parameter name: official page says gw-dev-app-key; DBSeller and Vintem report gw-app-key in production for some BB API families.",
+    "MEI eligibility for API Pix: BB says pessoa jurídica but does not explicitly mention MEI.",
+    "Whether BB e-mails Pix receipts: the SISBB receipt has 'Notificacao enviada em' but no e-mail body was obtained.",
+    "BB app receipt PDF text layer: prior repository research says yes; the sample independently extracted here is an Itaú app receipt, not BB's.",
+    "Counterparty name in Extratos v2: the OpenAPI 2.0.1 fields read by kmee include document, bank, branch and account, but no name.",
+    "Celcoin lists Banco do Brasil: no BB-specific Celcoin coverage page was found.",
+    "Time to production: no published SLA; certificate validation is up to 30 minutes (third-party), term signature and manual contracting add unknown time.",
+    "Whether BB exposes an account-wide list of sent Pix: the documented Pagamentos em Lote queries are by lot/request number and payment type, not an enumeration of every Pix sent from the account.",
+    "Whether the OAuth token endpoint https://oauth.bb.com.br/oauth/token itself requires the client certificate in production, in addition to the API host.",
+    "BB's official OpenAPI files could not be downloaded: 403 without an app key, 403 with the only public sandbox key."
+  ]
+}

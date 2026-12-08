@@ -1,0 +1,11 @@
+{
+  "pix": [
+    {
+      "endToEndId": "E60701190202612071430itau0001xxx",
+      "valor": "42.50",
+      "chave": "pessoa@example.com",
+      "horario": "2026-12-07T14:30:00.000Z",
+      "infoPagador": "Pix recebido"
+    }
+  ]
+}

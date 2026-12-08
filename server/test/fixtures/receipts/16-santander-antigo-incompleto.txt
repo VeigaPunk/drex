@@ -1,0 +1,12 @@
+Comprovante do Pagamento
+5783885Z57 - 10:02:10
+Valor pago R$ 19.500,00
+Forma de pagamento
+Ag 8143 Cc 1044920-7
+Dados do recebedor
+Para
+Municipio De ...
+CNPJ 29.***.***/3338-3*
+Chave
+29.***.***/3338-3*
+Instituição ...

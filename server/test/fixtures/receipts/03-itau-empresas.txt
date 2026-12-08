@@ -1,0 +1,42 @@
+Comprovante de transferência
+
+Dados de quem está pagando
+
+Nome                                          FULANO DE TAL
+CPF ou CNPJ                                   85.170.926/3338-43
+Agência e conta                               7055/89807-6
+Tipo de conta                                 CONTA_CORRENTE
+
+
+Dados de quem está recebendo
+
+Nome                                          CICLANO DE TAL
+CPF ou CNPJ                                   46.290.715/3338-83
+Instituição                                   BCO DO BRASIL S.A.
+Agência e conta                               1183/33709168
+Tipo de conta                                 CONTA_CORRENTE
+
+
+Dados da transação
+
+Valor                                         R$ 15,00
+Data da transferência                         04/07/2025
+Tipo de Pagamento                             PIX - pagamento instantâneo
+Identificação no comprovante                  Reembolso do frete de junho
+
+
+Autenticação no comprovante
+
+136Z2744U4VY10X458Y168XU8717275WV3W8Z27Z
+
+
+ID da transação
+
+E60701190202507041512WB0JVZQ3V3S
+
+
+Controle
+
+333658867131396
+
+Efetuada em 04/07/2025 às 12:12:31 no Itaú Empresas na Internet

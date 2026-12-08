@@ -1,0 +1,19 @@
+{
+  "pix": [
+    {
+      "endToendId": "E60746948202309131127a1b2c3d4e5f",
+      "txid": "A1B2C3D4E5ad486bb4052867b70d2fc0",
+      "valor": "20.00",
+      "componentesValor": {
+        "original": {
+          "valor": "20.00"
+        }
+      },
+      "horario": "2023-09-13T11:27:37.293Z",
+      "pagador": {
+        "cpf": "11144477735",
+        "nome": "Luís José"
+      }
+    }
+  ]
+}

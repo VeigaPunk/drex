@@ -1,0 +1,34 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "edge-item-not-object.json",
+        "suffix": "/pix",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "status": "rejected",
+              "reason": "invalid_item"
+            }
+          ],
+          "created": 0,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 1
+        }
+      }
+    ],
+    "items": []
+  },
+  "notes": "One malformed item never fails the batch: 200 + that item rejected invalid_item."
+}

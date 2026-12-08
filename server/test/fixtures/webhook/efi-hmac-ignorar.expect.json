@@ -1,0 +1,49 @@
+{
+  "post": {
+    "steps": [
+      {
+        "body": "efi-hmac-ignorar.json",
+        "suffix": "/pix?hmac=abc123&ignorar=",
+        "content_type": "application/json",
+        "headers": {}
+      }
+    ]
+  },
+  "expect": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "e2e_id": "E090893562026120718120a1B2c3D4eF",
+              "status": "created"
+            }
+          ],
+          "created": 1,
+          "duplicate": 0,
+          "merged": 0,
+          "unconfirmed": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "e2e_id": "E090893562026120718120a1B2c3D4eF",
+        "direction": "in",
+        "kind": "pix",
+        "amount_cents": 1000,
+        "occurred_at": "2026-12-07T18:12:00.358Z",
+        "txid": "c547f5f498c0420a9d1db5970a0d34c3",
+        "refund_of": null,
+        "counterparty": {
+          "name": null,
+          "document": null,
+          "ispb": null
+        }
+      }
+    ]
+  },
+  "notes": "Documented practice: a static secret in the URL plus ?ignorar= to stop the /pix suffix, so callbacks reach the exact registered URL including the query string. DREX cannot verify the HMAC at the app layer (the proxy/deployer does); it must at least tolerate the parameters instead of 400ing every callback. Registering the public webhook_url as <url>/pix?hmac=...&ignorar= hits this exact shape."
+}
