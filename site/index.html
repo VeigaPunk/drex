@@ -71,7 +71,7 @@
 
   <section id="connectors" class="node" aria-labelledby="connectors-title">
     <h2 id="connectors-title"><span class="tag">ingest</span>How data gets in</h2>
-    <p class="intro">Nothing here calls a bank. Something outside pushes into one of four endpoints, each authorized by a per-account ingest token. Ingest tokens are write-only, and a leaked one can only write into its own account.</p>
+    <p class="intro">The server never calls a bank. Something outside pushes into one of four endpoints, each authorized by a per-account ingest token. Ingest tokens are write-only, and a leaked one can only write into its own account.</p>
     <ul class="cards connectors">
       <li class="card">
         <h3>Shared receipt</h3>
@@ -84,12 +84,12 @@
       </li>
       <li class="card">
         <h3>Banco Central API Pix webhook</h3>
-        <p class="ep"><code>POST /v1/hooks/{ingest_token}/pix</code></p>
+        <p class="ep"><code>POST /v1/hooks/{ingest_token}</code></p>
         <dl>
           <dt>Covers</dt><dd>Received Pix tied to a <code>txid</code>, company accounts</dd>
           <dt>Pix id</dt><dd><span class="yes">Yes</span></dd>
         </dl>
-        <p>Sent by the owner's PSP. Automatic, best effort, with no payer identity. It needs API Pix contracted at the PSP, a client certificate and a reverse proxy for mutual TLS; DREX does not include a poller.</p>
+        <p>Sent by the owner's PSP, which may append <code>/pix</code>. Automatic, best effort; the payer is kept when the bank sends one. It needs API Pix contracted at the PSP, a client certificate and a reverse proxy for mutual TLS. An optional script polls for missed Pix with the holder's own credentials.</p>
       </li>
       <li class="card">
         <h3>Open Finance transactions</h3>
