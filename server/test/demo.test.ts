@@ -1,18 +1,25 @@
 import { describe, expect, test } from "bun:test";
+import { resolve } from "node:path";
 import { documentsContradict } from "../src/documents.ts";
 import type { Account, PixRow, UnconfirmedRow } from "../src/types.ts";
 import { startServer } from "./helpers.ts";
+import { onCleanup } from "./temp.ts";
+
+async function runDemo(base: string, ...args: string[]): Promise<{ exitCode: number; stdout: string; stderr: string }> {
+  const child = Bun.spawn({
+    cmd: [process.execPath, "scripts/demo.ts", "--url", base, ...args],
+    cwd: resolve(import.meta.dir, ".."),
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  const [exitCode, stdout, stderr] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
+  return { exitCode, stdout, stderr };
+}
 
 describe("demo data invariants", () => {
   test("demo runs through real HTTP with admin token and every entry is internally consistent", async () => {
     const context = startServer({ adminToken: "demo-admin-secret" });
-    const child = Bun.spawn({
-      cmd: ["bun", "scripts/demo.ts", "--url", context.base, "--admin-token", "demo-admin-secret"],
-      cwd: ".",
-      stdout: "pipe",
-      stderr: "pipe",
-    });
-    const [exitCode, stdout, stderr] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
+    const { exitCode, stdout, stderr } = await runDemo(context.base, "--admin-token", "demo-admin-secret");
     expect(stderr).toBe("");
     expect(exitCode).toBe(0);
     expect(stdout).toContain("Owner token:");
@@ -53,5 +60,43 @@ describe("demo data invariants", () => {
     expect(documentsContradict(confirmed.counterparty_document, confirming.counterparty_document)).toBe(false);
     expect(confirmed.counterparty_document).toBe("52998224725");
     console.log(`DEMO_INVARIANT_ENTRIES=${rows.length}; DEMO_UNCONFIRMED=${pending.length}`);
+  }, 20000);
+
+  test("a second run succeeds and changes nothing", async () => {
+    const context = startServer();
+    const snapshot = () => ["owners", "accounts", "tokens", "pix", "unconfirmed"].map((table) => context.app.store.db.query(`SELECT * FROM ${table}`).all());
+    const first = await runDemo(context.base, "--json");
+    expect(first.exitCode).toBe(0);
+    const created = JSON.parse(first.stdout);
+    expect(created).toMatchObject({ created: true, owner_document: "12345678909", accounts: 3 });
+    const read = await fetch(`${context.base}/v1/owner`, { headers: { Authorization: `Bearer ${created.owner_token}` } });
+    expect(read.status).toBe(200);
+    const before = snapshot();
+    const second = await runDemo(context.base);
+    expect(second.stderr).toBe("");
+    expect(second.exitCode).toBe(0);
+    expect(second.stdout).toContain("already exists; nothing changed");
+    expect(JSON.parse((await runDemo(context.base, "--json")).stdout)).toEqual({ created: false, owner_document: "12345678909" });
+    expect(snapshot()).toEqual(before);
+  }, 20000);
+
+  test("a run that fails part way erases its owner, so the next run starts clean", async () => {
+    const context = startServer();
+    let refuse = true;
+    const proxy = Bun.serve({
+      hostname: "127.0.0.1",
+      port: 0,
+      fetch: (request) => refuse && new URL(request.url).pathname === "/v1/ingest/open-finance"
+        ? Response.json({ error: "injected" }, { status: 500 })
+        : context.app.fetch(request),
+    });
+    onCleanup(() => proxy.stop(true));
+    const base = `http://127.0.0.1:${proxy.port}`;
+    const failed = await runDemo(base);
+    expect(failed.exitCode).toBe(1);
+    expect(failed.stderr).toContain("POST /v1/ingest/open-finance: 500");
+    expect(context.app.store.owner()).toBeNull();
+    refuse = false;
+    expect((await runDemo(base)).stdout).toContain("Owner token:");
   }, 20000);
 });

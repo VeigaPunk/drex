@@ -1,14 +1,10 @@
-import { afterEach } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { get as httpGet } from "node:http";
 import type { IncomingMessage } from "node:http";
 import { createApp } from "../src/server.ts";
 import type { AppOptions } from "../src/server.ts";
 import type { Account, IngestResult, Owner } from "../src/types.ts";
-
-const ROOT = "/fast/scratch/drex/backend";
-mkdirSync(ROOT, { recursive: true });
+import { onCleanup, tempDirectory } from "./temp.ts";
 
 export interface TestContext {
   app: ReturnType<typeof createApp>;
@@ -19,26 +15,18 @@ export interface TestContext {
   adminToken?: string;
 }
 
-const running: TestContext[] = [];
-
 export function startServer(options: AppOptions = {}): TestContext {
-  const directory = mkdtempSync(join(ROOT, "http-"));
+  const directory = tempDirectory("http-");
   const dbPath = join(directory, "drex.db");
   const app = createApp({ ...options, dbPath });
   const server = Bun.serve({ hostname: "127.0.0.1", port: 0, maxRequestBodySize: 2 * 1024 * 1024, fetch: app.fetch });
   const context: TestContext = { app, server, base: `http://127.0.0.1:${server.port}`, directory, dbPath, ...(options.adminToken ? { adminToken: options.adminToken } : {}) };
-  running.push(context);
+  onCleanup(async () => {
+    await server.stop(true);
+    app.store.close();
+  });
   return context;
 }
-
-afterEach(async () => {
-  while (running.length) {
-    const context = running.pop()!;
-    await context.server.stop(true);
-    context.app.store.close();
-    rmSync(context.directory, { recursive: true, force: true });
-  }
-});
 
 export interface RequestOptions {
   method?: string;
