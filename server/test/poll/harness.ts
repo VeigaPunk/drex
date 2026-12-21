@@ -1,15 +1,12 @@
-import { afterEach } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createApp } from "../../src/server.ts";
 import type { Account, Owner, PixRow } from "../../src/types.ts";
+import { onCleanup, tempDirectory } from "../temp.ts";
 
 export const POLL_SECRET = "poll-client-secret-never-print";
 export const POLL_HEADER_SECRET = "poll-header-secret-never-print";
 export const POLL_QUERY_SECRET = "poll-query-secret-never-print";
-const ROOT = "/fast/scratch/drex/poller";
 const SERVER_ROOT = resolve(import.meta.dir, "../..");
-mkdirSync(join(ROOT, "tmp"), { recursive: true });
 
 export interface PixRequest {
   page: number;
@@ -56,11 +53,6 @@ export interface InProcessDrex {
   deliveries: number;
   rows(): PixRow[];
 }
-
-const cleanups: (() => Promise<void> | void)[] = [];
-afterEach(async () => {
-  while (cleanups.length) await cleanups.pop()!();
-});
 
 function utcIdStamp(value: string): string {
   return value.slice(0, 16).replace(/[-:T]/g, "");
@@ -170,12 +162,12 @@ export function startBank(initialItems: Record<string, unknown>[] = [], options:
   });
   bank.baseUrl = `http://127.0.0.1:${server.port}/v2`;
   bank.tokenUrl = `http://127.0.0.1:${server.port}/oauth/token`;
-  cleanups.push(() => server.stop(true));
+  onCleanup(() => server.stop(true));
   return bank;
 }
 
 export async function startDrex(options: DrexOptions = {}): Promise<InProcessDrex> {
-  const directory = mkdtempSync(join(ROOT, "drex-"));
+  const directory = tempDirectory("drex-");
   const app = createApp({ dbPath: join(directory, "drex.db") });
   let deliveries = 0;
   const server = Bun.serve({
@@ -220,10 +212,9 @@ export async function startDrex(options: DrexOptions = {}): Promise<InProcessDre
     rows: () => app.store.db.query("SELECT * FROM pix ORDER BY occurred_at, e2e_id").all() as PixRow[],
   };
   Object.defineProperty(result, "deliveries", { get: () => deliveries });
-  cleanups.push(async () => {
+  onCleanup(async () => {
     await server.stop(true);
     app.store.close();
-    rmSync(directory, { recursive: true, force: true });
   });
   return result;
 }
@@ -246,7 +237,6 @@ export async function runPoller(bank: StandInBank, drex: InProcessDrex, args: st
   Object.assign(env, {
     DREX_POLL_CLIENT_SECRET: POLL_SECRET,
     DREX_POLL_WEBHOOK_URL: endpoints.webhookUrl ?? `${drex.webhookBase}${webhookSuffix ? "/pix" : ""}`,
-    TMPDIR: join(ROOT, "tmp"),
     ...environment,
   });
   const child = Bun.spawn({

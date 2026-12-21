@@ -277,7 +277,9 @@ default `8080`, `DREX_ADMIN_TOKEN`, `DREX_PUBLIC_URL` used to build
 `webhook_url`). It listens on loopback by default because it is meant to sit
 behind a reverse proxy that terminates TLS and, for the webhook path, the
 PSP's mutual TLS. `drex log [--oneline] [--owner <document>] [filters…]`
-prints the same text as `GET /v1/log` straight from the database file.
+prints the same text as `GET /v1/log` straight from the database file, and
+`drex log --json` the same document as `GET /v1/pix`. An invalid command line
+exits with 2, any other failure with 1.
 
 `DREX_ADMIN_TOKEN` is mandatory, and the server refuses to start without
 it, whenever `DREX_HOST` is not a loopback address or `DREX_PUBLIC_URL`

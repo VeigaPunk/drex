@@ -206,7 +206,7 @@
 **流水**
 
 - **Balance and statement** 是 Open Finance 口径：Santander 账户 + 其他共享机构；只对 CNPJ；页面描述只有金额、描述、日期，**没有 `endToEndId`**，也没有结构化对手方字段。([Santander Balance](https://developer.santander.com.br/api/overview/balance-and-statement))
-- Open Finance Brasil 的 Accounts API 本身没有 E2E 字段，只有机构定义的 `transactionId`；这与其他 lane 的结论一致。([Open Finance Accounts API 调研](https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_accounts_-_open_finance_brasil/2.5.1.yaml), [pixhist 内部调研](/fast/scratch/pixhist/research/open-finance-accounts-api.md))
+- Open Finance Brasil 的 Accounts API 本身没有 E2E 字段，只有机构定义的 `transactionId`；这与其他 lane 的结论一致。([Open Finance Accounts API 调研](https://raw.githubusercontent.com/OpenBanking-Brasil/all-services-repo/main/api_accounts_-_open_finance_brasil/2.5.1.yaml), [pixhist 内部调研](open-finance-accounts-api.md))
 - 因此 Santander 的 “Balance and statement” **不能**作为 E2E 来源；最多做金额/日期/描述对账。
 
 **认证**
@@ -381,7 +381,7 @@ Bradesco 的流水手册是这五家里唯一给出完整字段表的；它的 `
 
 - Bradesco 流水明确没有 `endToEndId`；对手方只有 32 字符自由文本。BB V2 的“唯一标识”没有被命名为 E2E；Santander 的 Open Finance 流水没有 E2E；Itaú 未确认。([Bradesco 流水手册](https://assets.bradesco/content/dam/portal-bradesco/gestao-api-payments/Manual_API_Saldos_Extratos_Portal_Ingles_V2.2.2.pdf), [BB ACBr](https://www.projetoacbr.com.br/forum/topic/92562-banco-do-brasil-disponibiliza-nova-api-extratos-v2/), [Santander Balance](https://developer.santander.com.br/api/overview/balance-and-statement))
 - **不能**把流水行硬塞进 `pix` 表并伪造 E2E；这违反合约的“identity is the real endToEndId, never minted by pixhist”。如果要做对账，应放在独立的 reconciliation 表/接口，不进入 `/v1/pix`、`/v1/log`、`/v1/export` 的 Pix 历史。
-- 这也和 `statement-files.md` 的结论一致：OFX/CNAB/CSV 都没有 E2E，不能作为 `pix` 的 fallback。([pixhist statement-files 调研](/fast/scratch/pixhist/research/statement-files.md))
+- 这也和 `statement-files.md` 的结论一致：OFX/CNAB/CSV 都没有 E2E，不能作为 `pix` 的 fallback。([pixhist statement-files 调研](statement-files.md))
 
 ### 8.4 发送侧：Bradesco 是唯一可按 E2E 查的，但不能回填历史
 
@@ -407,7 +407,7 @@ Bradesco 的流水手册是这五家里唯一给出完整字段表的；它的 `
 
 1. `Account.connector` 的 `api`/`bcb_pix_webhook` 需要额外的 **connector_config**（银行、环境、client_id、证书引用、Pix key(s)、webhook 注册状态）。合约目前没有这个字段；建议在 `Account` 加可选 `connector_config`（JSON，不含 secret），或在 server 侧单独表。**这是合约变更，需 Main 决定。**
 2. `source` 枚举目前是 `api | bcb_pix_webhook | open_finance | receipt`。如果要区分“webhook 实时”和“GET /pix 轮询”，需要新增 `bcb_pix_poll`，或复用 `bcb_pix_webhook` 并在 raw 里标注 `ingest_mode`。**合约变更，需 Main 决定。**
-3. `/v1/agent` 的 manifest 应明确告诉 agent：银行 API 只覆盖 PJ/接收侧；PF 用户的历史主要来自 receipt；不要把 statement API 当 E2E 来源。([pixhist contract](/home/vgpnk/Projects/pixhist/docs/CONTRACT.md))
+3. `/v1/agent` 的 manifest 应明确告诉 agent：银行 API 只覆盖 PJ/接收侧；PF 用户的历史主要来自 receipt；不要把 statement API 当 E2E 来源。([pixhist contract](../CONTRACT.md))
 
 ---
 
