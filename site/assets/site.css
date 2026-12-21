@@ -1,12 +1,14 @@
 /* JetBrainsMonoNL Nerd Font Mono, subset to the Latin, punctuation and
-   box-drawing ranges this site uses. SIL OFL 1.1: fonts/OFL.txt. */
+   box-drawing ranges this site uses. SIL OFL 1.1: fonts/OFL.txt.
+   Font file names carry the first 8 hex digits of the file's sha256 because
+   they are cached as immutable; rename the file when its content changes. */
 @font-face {
   font-family: "JetBrainsMonoNL Nerd Font Mono";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: local("JetBrainsMonoNL NFM Regular"), local("JetBrainsMonoNLNFM-Regular"),
-       url("fonts/jetbrains-mono-nl-nfm-400.woff2") format("woff2");
+       url("fonts/jetbrains-mono-nl-nfm-400.2143fec9.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrainsMonoNL Nerd Font Mono";
@@ -14,7 +16,7 @@
   font-weight: 400;
   font-display: swap;
   src: local("JetBrainsMonoNL NFM Italic"), local("JetBrainsMonoNLNFM-Italic"),
-       url("fonts/jetbrains-mono-nl-nfm-400i.woff2") format("woff2");
+       url("fonts/jetbrains-mono-nl-nfm-400i.e6b593ce.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrainsMonoNL Nerd Font Mono";
@@ -22,7 +24,7 @@
   font-weight: 500;
   font-display: swap;
   src: local("JetBrainsMonoNL NFM Medium"), local("JetBrainsMonoNLNFM-Medium"),
-       url("fonts/jetbrains-mono-nl-nfm-500.woff2") format("woff2");
+       url("fonts/jetbrains-mono-nl-nfm-500.195faabc.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrainsMonoNL Nerd Font Mono";
@@ -30,7 +32,7 @@
   font-weight: 600;
   font-display: swap;
   src: local("JetBrainsMonoNL NFM SemiBold"), local("JetBrainsMonoNLNFM-SemiBold"),
-       url("fonts/jetbrains-mono-nl-nfm-600.woff2") format("woff2");
+       url("fonts/jetbrains-mono-nl-nfm-600.516a60a2.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrainsMonoNL Nerd Font Mono";
@@ -38,7 +40,7 @@
   font-weight: 700;
   font-display: swap;
   src: local("JetBrainsMonoNL NFM Bold"), local("JetBrainsMonoNLNFM-Bold"),
-       url("fonts/jetbrains-mono-nl-nfm-700.woff2") format("woff2");
+       url("fonts/jetbrains-mono-nl-nfm-700.0782fa9f.woff2") format("woff2");
 }
 
 :root {
