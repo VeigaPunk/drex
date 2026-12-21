@@ -2,7 +2,7 @@
 
 Research date: **2026-12-07**. Read-only on the repository; no Maree credentials were used and no
 account was opened. Every claim below carries the URL it came from; anything not confirmed is in
-[Unverified](#unverified). Raw evidence (BCB participant list CSV/PDF, Open Finance directory
+[Unverified](#9-unverified). Raw evidence (BCB participant list CSV/PDF, Open Finance directory
 organisation JSON, OIDC discovery, account terms PDF, help-center HTML, Open Finance Accounts
 2.5.1 spec) is in `banks/maree/raw/`.
 

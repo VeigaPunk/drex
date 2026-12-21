@@ -22,7 +22,7 @@
 | 回调路径 | `POST {webhookUrl}/pix`（OAS callback key 原样拼接） | [OAS L2057–L2059](https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml#L2057-L2059) |
 | 回调 body | `{"pix":[Pix,…]}`；`WebhookPixBody` 在 schema 上甚至没声明 `pix` 必填 | [OAS L4791–L4806](https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml#L4791-L4806) |
 | 回调认证 | `security: []`；正文说 mTLS；无 HMAC、无签名头、无事件 id | [OAS L2057–L2068](https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml#L2057-L2068) |
-| 重试 | **不规定**；SLA 由每个 PSP 自定 | [OAS L2066–L2073](https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml#L2066-L2073)，[bcb-pix-api.md 第 6 节](../docs/research/bcb-pix-api.md) |
+| 重试 | **不规定**；SLA 由每个 PSP 自定 | [OAS L2066–L2073](https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml#L2066-L2073)，[bcb-pix-api.md 第 6 节](../bcb-pix-api.md) |
 | 触发 | 仅“有 txid 且该 chave 注册了 webhook”的已收 Pix；退款到 `DEVOLVIDO`/`NAO_REALIZADO` 再触发一次 | [OAS L2059–L2066](https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml#L2059-L2066) |
 | `Pix` 字段 | `endToEndId`、`txid?`、`valor`、`horario`、`infoPagador?`、`chave?`、`componentesValor?`、`devolucoes?`；**没有 `pagador`** | [OAS L8153–L8359](https://github.com/bacen/pix-api/blob/2.10.0/openapi.yaml#L8153-L8359) |
 
