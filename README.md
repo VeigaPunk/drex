@@ -54,6 +54,7 @@ cd server
 bun install
 bun run start                                   # http://127.0.0.1:8080, ./drex.db
 bun run demo -- --url http://127.0.0.1:8080     # sample owner, accounts and entries; prints the owner token
+                                                # (a second run finds the owner and changes nothing)
 bun src/cli.ts log --oneline                    # the history, straight from the file
 sqlite3 drex.db 'select e2e_id, direction, amount_cents, counterparty_name from pix'
 ```
@@ -63,7 +64,12 @@ Environment: `DREX_DB`, `DREX_HOST` (default `127.0.0.1`), `PORT`,
 reachable from outside). It is meant to sit behind a reverse proxy that
 terminates TLS and the bank's mutual TLS for webhooks.
 
-Checks: `bun test` and `bun run check`.
+`drex log` takes the filters of `GET /v1/pix` (`drex log --help`); `--json`
+prints the same document. Exit codes: 0 done, 1 configuration or data error,
+2 invalid command line.
+
+Checks: `bun test` and `bun run check`. The tests also cover the links in the
+Markdown files and in `site/`, and write only to `server/.tmp/`.
 
 ## Hand the history to an agent
 
@@ -83,3 +89,10 @@ ANDROID_HOME=~/Android/Sdk ./gradlew :app:assembleDebug :app:testDebugUnitTest
 The app can connect to a server, create an owner, or open with bundled sample
 data. From the emulator, a server on the host is `http://10.0.2.2:<port>`
 (cleartext is allowed in debug builds only).
+
+## The site
+
+`site/` is static and has no build step. GitHub Pages serves it at
+<https://veigapunk.github.io/drex/>, the address its canonical link, sitemap and
+`robots.txt` name; `vercel.json` can serve the same files elsewhere, and that
+copy still points search engines at the Pages address.
