@@ -12,14 +12,17 @@
 <meta property="og:site_name" content="DREX">
 <meta property="og:title" content="DREX: Pix history across every bank account, in one SQLite file">
 <meta property="og:description" content="Each entry keyed by the endToEndId the Pix arrangement assigned, the way a commit is keyed by its sha. Independent software; not Banco Central do Brasil's Drex.">
-<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://veigapunk.github.io/drex/">
+<meta property="og:image" content="https://veigapunk.github.io/drex/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DREX: a terminal showing drex log --oneline, three Pix entries with short ids, amounts and accounts">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://veigapunk.github.io/drex/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/jetbrains-mono-nl-nfm-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -242,6 +245,10 @@ ANDROID_HOME=~/Android/Sdk ./gradlew :app:assembleDebug :app:testDebugUnitTest
 </footer>
 
 <script>
+const status = document.createElement("p");
+status.className = "sr-only";
+status.setAttribute("role", "status");
+document.body.append(status);
 for (const box of document.querySelectorAll(".copyable")) {
   const button = document.createElement("button");
   button.type = "button";
@@ -249,9 +256,17 @@ for (const box of document.querySelectorAll(".copyable")) {
   button.textContent = "Copy";
   button.setAttribute("aria-label", `Copy ${box.dataset.copy}`);
   button.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(box.querySelector("code").innerText);
-    button.textContent = "Copied";
-    setTimeout(() => { button.textContent = "Copy"; }, 1600);
+    const code = box.querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.innerText);
+      button.textContent = "Copied";
+      status.textContent = `Copied ${box.dataset.copy}`;
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = "Selected";
+      status.textContent = "Could not copy. The text is selected instead.";
+    }
+    setTimeout(() => { button.textContent = "Copy"; status.textContent = ""; }, 1600);
   });
   box.append(button);
 }
