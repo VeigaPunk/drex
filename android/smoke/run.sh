@@ -53,8 +53,11 @@ for _ in $(seq 20); do
   sleep 1
 done
 [ -n "$id" ] || fail "the receipt image is not in the media store"
-adb shell am start -W -n dev.drex.app/.share.ShareActivity -a android.intent.action.SEND -t image/png \
-  --eu android.intent.extra.STREAM "content://media/external/images/media/$id" --grant-read-uri-permission
+uri="content://media/external/images/media/$id"
+# An app that shares gets EXTRA_STREAM copied into the clip, which carries the read grant; am does not
+# do that, so the grant travels on the data URI instead.
+adb shell am start -W -n dev.drex.app/.share.ShareActivity -a android.intent.action.SEND -d "$uri" -t image/png \
+  --eu android.intent.extra.STREAM "$uri" --grant-read-uri-permission
 wait_for "Into which account?"
 shot share
 tap "Nubank pessoal"
