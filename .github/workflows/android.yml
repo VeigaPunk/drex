@@ -37,6 +37,9 @@ jobs:
       - name: Start an emulator
         run: |
           sudo chmod 666 /dev/kvm
+          # One explicit folder, so that avdmanager and the emulator agree on it.
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           image="system-images;android-34;default;x86_64"
           { yes || true; } | "$sdk/sdkmanager" emulator platform-tools "$image" > /dev/null
@@ -45,7 +48,7 @@ jobs:
           nohup "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
           timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell \
-            'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+            'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { cat "$RUNNER_TEMP/emulator.log"; exit 1; }
       - name: Smoke test
         run: smoke/run.sh app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/smoke"
       - if: always()
