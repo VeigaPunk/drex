@@ -21,7 +21,7 @@ import type {
   TokenScope,
 } from "./types.ts";
 import { documentsContradict, holderContradicts } from "./documents.ts";
-import { civilKey } from "./time.ts";
+import { dayAround } from "./time.ts";
 import { fold, HttpError, id, now, token, tokenHash } from "./util.ts";
 
 const PIX_COLUMNS = `
@@ -316,46 +316,18 @@ export class Store {
   }
 
   private closestHistory(unconfirmed: UnconfirmedRow): string | null {
-    const rows = this.db.query(`SELECT p.* FROM pix p WHERE p.account_id=? AND p.direction=? AND p.amount_cents=?
+    const day = dayAround(unconfirmed.occurred_ms);
+    return closest(unconfirmed, this.db.query(`SELECT p.e2e_id AS ref,p.occurred_ms,p.counterparty_document FROM pix p
+      WHERE p.account_id=? AND p.direction=? AND p.amount_cents=? AND p.occurred_ms>=? AND p.occurred_ms<?
       AND NOT EXISTS (SELECT 1 FROM unconfirmed linked WHERE linked.account_id=p.account_id AND linked.confirmed_by=p.e2e_id)`)
-      .all(unconfirmed.account_id, unconfirmed.direction, unconfirmed.amount_cents) as PixRow[];
-    let best: string | null = null;
-    let bestDistance = Number.POSITIVE_INFINITY;
-    let tied = false;
-    const day = civilKey(unconfirmed.occurred_ms, "day");
-    for (const row of rows) {
-      if (civilKey(row.occurred_ms, "day") !== day || documentsContradict(unconfirmed.counterparty_document, row.counterparty_document)) continue;
-      const distance = Math.abs(row.occurred_ms - unconfirmed.occurred_ms);
-      if (distance < bestDistance) {
-        best = row.e2e_id;
-        bestDistance = distance;
-        tied = false;
-      } else if (distance === bestDistance) {
-        tied = true;
-      }
-    }
-    return tied ? null : best;
+      .all(unconfirmed.account_id, unconfirmed.direction, unconfirmed.amount_cents, day.start, day.end) as MatchRow[]);
   }
 
   private closestUnconfirmed(pix: PixRow): string | null {
-    const rows = this.db.query(`SELECT * FROM unconfirmed WHERE account_id=? AND direction=? AND amount_cents=? AND confirmed_by IS NULL`)
-      .all(pix.account_id, pix.direction, pix.amount_cents) as UnconfirmedRow[];
-    let best: string | null = null;
-    let bestDistance = Number.POSITIVE_INFINITY;
-    let tied = false;
-    const day = civilKey(pix.occurred_ms, "day");
-    for (const row of rows) {
-      if (civilKey(row.occurred_ms, "day") !== day || documentsContradict(pix.counterparty_document, row.counterparty_document)) continue;
-      const distance = Math.abs(row.occurred_ms - pix.occurred_ms);
-      if (distance < bestDistance) {
-        best = row.id;
-        bestDistance = distance;
-        tied = false;
-      } else if (distance === bestDistance) {
-        tied = true;
-      }
-    }
-    return tied ? null : best;
+    const day = dayAround(pix.occurred_ms);
+    return closest(pix, this.db.query(`SELECT id AS ref,occurred_ms,counterparty_document FROM unconfirmed
+      WHERE account_id=? AND direction=? AND amount_cents=? AND occurred_ms>=? AND occurred_ms<? AND confirmed_by IS NULL`)
+      .all(pix.account_id, pix.direction, pix.amount_cents, day.start, day.end) as MatchRow[]);
   }
 
   private linkPair(unconfirmed: UnconfirmedRow, e2eId: string, dryRun = false): void {
@@ -448,10 +420,6 @@ export class Store {
       const last = batch[batch.length - 1]!;
       cursor = { occurred_ms: last.occurred_ms, id: last.id };
     }
-  }
-
-  unconfirmedForExport(ownerId: string, filters: ReadFilters): UnconfirmedEntry[] {
-    return [...this.iterateUnconfirmedForExport(ownerId, filters)];
   }
 
   allUnconfirmedForSqlite(ownerId: string): UnconfirmedRow[] {
@@ -750,6 +718,25 @@ export class Store {
     output.close();
     return bytes;
   }
+}
+
+interface MatchRow {
+  ref: string;
+  occurred_ms: number;
+  counterparty_document: string | null;
+}
+
+/** The candidate nearest in time whose document does not contradict; null when none or when two are equally near. */
+function closest(target: Omit<MatchRow, "ref">, candidates: MatchRow[]): string | null {
+  let best: string | null = null;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const row of candidates) {
+    const distance = Math.abs(row.occurred_ms - target.occurred_ms);
+    if (distance > bestDistance || documentsContradict(target.counterparty_document, row.counterparty_document)) continue;
+    best = distance === bestDistance ? null : row.ref;
+    bestDistance = distance;
+  }
+  return best;
 }
 
 export function unconfirmedRowToEntry(row: UnconfirmedRow): UnconfirmedEntry {
