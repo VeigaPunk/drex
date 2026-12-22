@@ -1,0 +1,59 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - android/**
+      - .github/workflows/android.yml
+  pull_request:
+    paths:
+      - android/**
+      - .github/workflows/android.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the release APK with a throwaway key
+        run: |
+          export DREX_KEYSTORE="$RUNNER_TEMP/throwaway.keystore" DREX_KEYSTORE_PASSWORD=throwaway
+          keytool -genkeypair -keystore "$DREX_KEYSTORE" -storetype PKCS12 -alias drex -keyalg RSA \
+            -dname CN=throwaway -storepass "$DREX_KEYSTORE_PASSWORD"
+          ./gradlew --console=plain :app:assembleRelease :app:testDebugUnitTest
+          unzip -p app/build/outputs/apk/release/app-release.apk classes.dex | sha256sum
+      - name: Start an emulator
+        run: |
+          sudo chmod 666 /dev/kvm
+          # One explicit folder, so that avdmanager and the emulator agree on it.
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-34;default;x86_64"
+          { yes || true; } | "$sdk/sdkmanager" emulator platform-tools "$image" > /dev/null
+          echo no | "$sdk/avdmanager" create avd -n smoke -k "$image" -d pixel_4
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell \
+            'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { cat "$RUNNER_TEMP/emulator.log"; exit 1; }
+      - name: Smoke test
+        run: smoke/run.sh app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/smoke"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-screenshots
+          path: ${{ runner.temp }}/smoke
+          if-no-files-found: ignore

@@ -78,6 +78,18 @@ give the agent the base URL and that token. `GET /v1/agent` describes the
 schema and the read endpoints; `GET /v1/export?format=jsonl|csv|json|sqlite`
 returns the whole filtered history.
 
+## Get the app
+
+[Download drex.apk](https://github.com/VeigaPunk/drex/releases/latest/download/drex.apk) on an Android 8.0 or newer phone and
+open it. The link always serves the newest
+[release](https://github.com/VeigaPunk/drex/releases). Every release is signed
+with the same key; `apksigner verify --print-certs drex.apk` must print this
+SHA-256:
+
+```
+0554ed4f50e563dae69d57ad97aaeab77d15e894c132a4afd6d4208018cc7bd4
+```
+
 ## Build the app
 
 ```sh
@@ -89,6 +101,20 @@ ANDROID_HOME=~/Android/Sdk ./gradlew :app:assembleDebug :app:testDebugUnitTest
 The app can connect to a server, create an owner, or open with bundled sample
 data. From the emulator, a server on the host is `http://10.0.2.2:<port>`
 (cleartext is allowed in debug builds only).
+
+To publish a release, raise `versionCode` and `versionName` in
+`android/app/build.gradle.kts`, build with the release key, and attach the
+result to a GitHub release under the name `drex.apk`, which the download link
+depends on:
+
+```sh
+DREX_KEYSTORE=/path/to/drex-release.keystore DREX_KEYSTORE_PASSWORD=... \
+  ./gradlew :app:assembleRelease :app:testDebugUnitTest
+cp app/build/outputs/apk/release/app-release.apk drex.apk
+```
+
+The key is not in the repository. Android refuses an update signed with another
+key, so losing it means every user has to uninstall and start over.
 
 ## The site
 
