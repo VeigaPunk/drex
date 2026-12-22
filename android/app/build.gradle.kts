@@ -16,8 +16,22 @@ android {
         versionName = "0.1.0"
     }
 
+    // The release key stays outside the repository; without it the release APK comes out unsigned.
+    val releaseKeystore = providers.environmentVariable("DREX_KEYSTORE").orNull
+    if (releaseKeystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = providers.environmentVariable("DREX_KEYSTORE_PASSWORD").get()
+            keyAlias = "drex"
+            keyPassword = storePassword
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
+            // No phone runs 32-bit x86; x86_64 stays for emulators and Chromebooks.
+            ndk.abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -44,6 +58,8 @@ android {
     }
 
     packaging {
+        // The APK is downloaded directly, so the OCR libraries travel compressed.
+        jniLibs.useLegacyPackaging = true
         resources {
             excludes += setOf(
                 "/META-INF/{AL2.0,LGPL2.1}",

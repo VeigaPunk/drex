@@ -57,7 +57,8 @@
       <p class="lead">One person's or one company's Pix history, across every bank account they hold, in a single SQLite file.</p>
       <p>Each entry is keyed by the <code>endToEndId</code> the Pix arrangement itself assigned to the transaction, the way a commit is keyed by its sha. A self-hostable API service and an Android app; the history is append-only.</p>
       <p class="cta">
-        <a class="btn primary" href="https://github.com/VeigaPunk/drex">Source on GitHub</a>
+        <a class="btn primary" href="https://github.com/VeigaPunk/drex/releases/latest/download/drex.apk">Download the Android app</a>
+        <a class="btn" href="https://github.com/VeigaPunk/drex">Source on GitHub</a>
         <a class="btn" href="https://github.com/VeigaPunk/drex/blob/main/docs/CONTRACT.md">Read the contract</a>
       </p>
       <p class="hero-note">Not Banco Central do Brasil's Drex or the digital real, and no affiliation with Banco Central do Brasil or any bank. <a href="#notice">Read the notice</a>.</p>
@@ -121,6 +122,8 @@
   <section id="app" class="node" aria-labelledby="app-title">
     <h2 id="app-title"><span class="tag">android</span>The Android app</h2>
     <p class="intro">Kotlin and Jetpack Compose. Timeline, entry detail, accounts, receipt sharing with on-device OCR, export and agent access. It can connect to a server, create an owner, or open with bundled sample data.</p>
+    <p class="cta"><a class="btn primary" href="https://github.com/VeigaPunk/drex/releases/latest/download/drex.apk">Download the APK</a> <a class="btn" href="https://github.com/VeigaPunk/drex/releases">All releases</a></p>
+    <p class="fine">Android 8.0 or newer, about 16 MB, straight from GitHub Releases. Android asks once to allow installs from your browser. The release app talks to servers over <code>https://</code> only.</p>
     <section class="shots" aria-label="App screenshots" tabindex="0">
       <figure class="shot">
         <picture>
@@ -208,7 +211,7 @@ ANDROID_HOME=~/Android/Sdk ./gradlew :app:assembleDebug :app:testDebugUnitTest
       <li><strong>It cannot prove an id is authentic.</strong> There is no public lookup for a Pix id and the id has no check digit, so a well-formed id proves nothing. DREX checks the shape, the prefix, that the timestamp is a real date and time, and whether another channel already delivered the same id. Trust comes from the channel: a receipt is text the owner supplied.</li>
       <li><strong>Most personal accounts are fed by shared receipts,</strong> by hand, one Pix at a time. The webhook and the banks' own APIs rarely reach personal accounts; Open Finance adds rows without the id.</li>
       <li><strong>The webhook is a hint, not the record.</strong> It covers only received Pix tied to a <code>txid</code>, and the refunds the owner sends back on them.</li>
-      <li><strong>Only a debug APK.</strong> The app is built from source as a debug build; there is no store release.</li>
+      <li><strong>Not on Google Play.</strong> The app is a signed APK on GitHub Releases. It does not update itself: a new version is a new download, installed over the old one.</li>
       <li><strong>Not legal advice.</strong> <a href="https://github.com/VeigaPunk/drex/blob/main/docs/CONNECTORS.md">CONNECTORS.md</a> and <a href="https://github.com/VeigaPunk/drex/blob/main/docs/COMPLIANCE.md">COMPLIANCE.md</a> are engineering summaries of research done on 2026-12-07. A Brazilian lawyer should confirm the conclusions before anyone sells, hosts or advertises this service.</li>
     </ul>
   </section>
