@@ -77,13 +77,20 @@ export function parseTimestamp(input: unknown): ParsedTimestamp {
 export function dayBounds(day: string): { start: number; end: number } {
   const match = DATE.exec(day);
   if (!match) throw new HttpError(400, "invalid_request", "Expected a date in YYYY-MM-DD form");
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const dayNumber = Number(match[3]);
-  const start = civilToUtc(year, month, dayNumber);
-  const next = new Date(Date.UTC(year, month - 1, dayNumber + 1));
+  return civilDay(Number(match[1]), Number(match[2]), Number(match[3]));
+}
+
+function civilDay(year: number, month: number, day: number): { start: number; end: number } {
+  const start = civilToUtc(year, month, day);
+  const next = new Date(Date.UTC(year, month - 1, day + 1));
   const end = civilToUtc(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate());
   return { start, end };
+}
+
+/** Bounds of the civil day an instant falls on. */
+export function dayAround(ms: number): { start: number; end: number } {
+  const { year, month, day } = civilParts(ms);
+  return civilDay(year, month, day);
 }
 
 export function filterInstant(value: string, end: boolean): { start: number; end: number } {

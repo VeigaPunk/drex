@@ -2,16 +2,16 @@ import participants from "../data/participants.json";
 import { adaptBcbWebhook, adaptCanonical, adaptOpenFinance, validE2e } from "./adapters.ts";
 import { agentManifest } from "./agent.ts";
 import { isLoopbackHost, validateServerSecurity } from "./config.ts";
-import { Store, decodeCursor, decodeUnconfirmedCursor, rowToEntry } from "./db.ts";
+import { Store, decodeCursor, decodeUnconfirmedCursor } from "./db.ts";
 import { holderMatches, validateOwnerDocument } from "./documents.ts";
 import { renderLog } from "./format.ts";
-import { decimalReais } from "./money.ts";
+import { csvExport, jsonExport, jsonlExport, textStream } from "./export.ts";
 import { openApiDocument } from "./openapi.ts";
 import { parseReceipt } from "./receipt.ts";
 import { civilKey, filterInstant } from "./time.ts";
-import type { Account, AuthContext, Connector, Direction, Owner, PixRow, ReadFilters } from "./types.ts";
+import type { Account, AuthContext, Connector, Direction, Owner, ReadFilters } from "./types.ts";
 import {
-  HttpError, bearer, errorResponse, fold, jsonBody, knownFields, noContent, now,
+  HttpError, bearer, errorResponse, fold, jsonBody, knownFields, noContent,
   object, optionalString, parsePositiveInt, publicBase, readBodyLimited, requiredString, tokenHash,
 } from "./util.ts";
 
@@ -358,7 +358,7 @@ export function createApp(options: AppOptions = {}) {
       if (!["month", "day", "account", "counterparty", "direction"].includes(groupBy)) throw new HttpError(400, "invalid_request", "Invalid group_by");
       const groups = new Map<string, { key: string; in_cents: number; out_cents: number; count: number }>();
       const total = { in_cents: 0, out_cents: 0, count: 0 };
-      for (const row of store.rows(context.owner_id, filters)) {
+      for (const row of store.iterateRows(context.owner_id, filters)) {
         const key = groupBy === "month" || groupBy === "day" ? civilKey(row.occurred_ms, groupBy)
           : groupBy === "account" ? row.account_id
             : groupBy === "direction" ? row.direction
@@ -421,120 +421,16 @@ export function createApp(options: AppOptions = {}) {
         const bytes = store.exportDatabase(context.owner_id, filters, includeRaw);
         return new Response(bytes as unknown as BodyInit, { headers: { ...headers, "Content-Type": "application/vnd.sqlite3" } });
       }
-      if (format === "jsonl") {
-        const accounts = new Map(store.accounts(context.owner_id).map((account) => [account.id, account]));
-        const encoder = new TextEncoder();
-        let rows: IterableIterator<PixRow>;
-        const stream = new ReadableStream<Uint8Array>({
-          start() {
-            rows = store.iterateExportRows(context.owner_id, filters);
-          },
-          pull(controller) {
-            const next = rows.next();
-            if (next.done) {
-              controller.close();
-              return;
-            }
-            const row = next.value;
-            const account = accounts.get(row.account_id)!;
-            const output: Record<string, unknown> = {
-              ...rowToEntry(row),
-              account: { id: account.id, ispb: account.ispb, bank_name: account.bank_name, branch: account.branch, number: account.number, label: account.label },
-            };
-            if (includeRaw) output.raw = row.raw ? JSON.parse(row.raw) : null;
-            controller.enqueue(encoder.encode(`${JSON.stringify(output)}\n`));
-          },
-          cancel() {
-            rows.return?.();
-          },
-        });
-        return new Response(stream, { headers: { ...headers, "Content-Type": "application/x-ndjson; charset=utf-8" } });
-      }
+      const accounts = store.accounts(context.owner_id);
+      const rows = store.iterateExportRows(context.owner_id, filters);
       if (format === "json") {
-        const owner = store.ownerById(context.owner_id);
-        const accounts = store.accounts(context.owner_id);
-        const encoder = new TextEncoder();
-        let rows: IterableIterator<PixRow>;
-        let unconfirmed: ReturnType<Store["iterateUnconfirmedForExport"]>;
-        let stage = 0;
-        let count = 0;
-        const stream = new ReadableStream<Uint8Array>({
-          start() {
-            rows = store.iterateExportRows(context.owner_id, filters);
-            unconfirmed = store.iterateUnconfirmedForExport(context.owner_id, filters);
-          },
-          pull(controller) {
-            if (stage === 0) {
-              controller.enqueue(encoder.encode(`{"owner":${JSON.stringify(owner)},"accounts":${JSON.stringify(accounts)},"pix":[`));
-              stage = 1;
-              return;
-            }
-            if (stage === 1) {
-              const next = rows.next();
-              if (!next.done) {
-                const entry: Record<string, unknown> = { ...rowToEntry(next.value) };
-                if (includeRaw) entry.raw = next.value.raw ? JSON.parse(next.value.raw) : null;
-                controller.enqueue(encoder.encode(`${count++ ? "," : ""}${JSON.stringify(entry)}`));
-                return;
-              }
-              controller.enqueue(encoder.encode(`],"unconfirmed":[`));
-              stage = 2;
-              count = 0;
-              return;
-            }
-            if (stage === 2) {
-              const next = unconfirmed.next();
-              if (!next.done) {
-                controller.enqueue(encoder.encode(`${count++ ? "," : ""}${JSON.stringify(next.value)}`));
-                return;
-              }
-              controller.enqueue(encoder.encode(`],"exported_at":${JSON.stringify(now())}}`));
-              controller.close();
-              stage = 3;
-            }
-          },
-          cancel() {
-            rows.return?.();
-            unconfirmed.return?.();
-          },
-        });
-        return new Response(stream, { headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
+        const parts = jsonExport(store.ownerById(context.owner_id), accounts, rows, store.iterateUnconfirmedForExport(context.owner_id, filters), includeRaw);
+        return new Response(textStream(parts), { headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
       }
-      const columns = ["e2e_id", "short_id", "occurred_at", "direction", "kind", "amount_cents", "amount", "account_id", "account_label", "account_ispb", "account_bank_name", "counterparty_name", "counterparty_document", "counterparty_ispb", "counterparty_bank_name", "counterparty_key", "txid", "description", "refund_of", "source"] as const;
-      const accounts = new Map(store.accounts(context.owner_id).map((account) => [account.id, account]));
-      const escape = (value: unknown): string => {
-        let text = value === null || value === undefined ? "" : String(value);
-        if (typeof value === "string" && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
-        return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
-      };
-      const encoder = new TextEncoder();
-      let rows: IterableIterator<PixRow>;
-      let headerPending = true;
-      const stream = new ReadableStream<Uint8Array>({
-        start() {
-          rows = store.iterateExportRows(context.owner_id, filters);
-        },
-        pull(controller) {
-          if (headerPending) {
-            headerPending = false;
-            controller.enqueue(encoder.encode(`${columns.join(",")}\r\n`));
-            return;
-          }
-          const next = rows.next();
-          if (next.done) {
-            controller.close();
-            return;
-          }
-          const row = next.value;
-          const account = accounts.get(row.account_id)!;
-          const values = [row.e2e_id, row.short_id, row.occurred_at, row.direction, row.kind, row.amount_cents, decimalReais(row.amount_cents), row.account_id, account.label, account.ispb, account.bank_name, row.counterparty_name, row.counterparty_document, row.counterparty_ispb, row.counterparty_bank_name, row.counterparty_key, row.txid, row.description, row.refund_of, row.source];
-          controller.enqueue(encoder.encode(`${values.map(escape).join(",")}\r\n`));
-        },
-        cancel() {
-          rows.return?.();
-        },
-      });
-      return new Response(stream, { headers: { ...headers, "Content-Type": "text/csv; charset=utf-8" } });
+      const accountMap = new Map(accounts.map((account) => [account.id, account]));
+      return format === "jsonl"
+        ? new Response(textStream(jsonlExport(accountMap, rows, includeRaw)), { headers: { ...headers, "Content-Type": "application/x-ndjson; charset=utf-8" } })
+        : new Response(textStream(csvExport(accountMap, rows)), { headers: { ...headers, "Content-Type": "text/csv; charset=utf-8" } });
     }
 
     throw new HttpError(404, "not_found", "Route not found");
