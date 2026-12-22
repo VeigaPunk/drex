@@ -78,6 +78,13 @@ give the agent the base URL and that token. `GET /v1/agent` describes the
 schema and the read endpoints; `GET /v1/export?format=jsonl|csv|json|sqlite`
 returns the whole filtered history.
 
+## Install the app
+
+**[Download drex.apk](https://github.com/VeigaPunk/drex/raw/downloads/drex.apk)**
+(Android 8.0 or newer). Open it on the phone and allow the install. The
+[`downloads` branch](https://github.com/VeigaPunk/drex/tree/downloads) has the
+checksum and signing certificate.
+
 ## Build the app
 
 ```sh
