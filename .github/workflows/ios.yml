@@ -44,7 +44,7 @@ jobs:
           DREX_DB="$RUNNER_TEMP/drex.db" PORT=8099 nohup bun run start > "$RUNNER_TEMP/server.log" 2>&1 &
           for _ in $(seq 30); do curl -fs -o /dev/null http://localhost:8099/healthz && break; sleep 1; done
           bun run demo -- --url http://localhost:8099 --json > "$RUNNER_TEMP/demo.json"
-          python3 -c 'import json, os; print("TEST_RUNNER_DREX_TOKEN=" + json.load(open(os.environ["RUNNER_TEMP"] + "/demo.json"))["token"])' >> "$GITHUB_ENV"
+          python3 -c 'import json, os; print("TEST_RUNNER_DREX_TOKEN=" + json.load(open(os.environ["RUNNER_TEMP"] + "/demo.json"))["owner_token"])' >> "$GITHUB_ENV"
 
       - name: Test the rules, also against the server
         env:
