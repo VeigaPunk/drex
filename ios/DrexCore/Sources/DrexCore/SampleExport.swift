@@ -90,13 +90,13 @@ struct SampleExport {
             try insert("accounts", [a.id, owner.id, a.ispb, a.bankName, a.branch, a.number, a.label, a.holderDocument, a.connector.rawValue,
                                     Dates.iso(a.createdAt), a.disconnectedAt.map(Dates.iso)])
         }
-        func party(_ c: Counterparty?) -> [Any?] { [c?.name, c?.document, c?.ispb, c?.bankName, c?.key] }
+        func partyValues(_ c: Counterparty?) -> [Any?] { [c?.name, c?.document, c?.ispb, c?.bankName, c?.key] }
         for e in entries {
-            try insert("pix", [e.e2eId, e.accountId, e.shortId, e.direction.rawValue, e.kind.rawValue, e.amountCents, Dates.iso(e.occurredAt)] + party(e.counterparty)
+            try insert("pix", [e.e2eId, e.accountId, e.shortId, e.direction.rawValue, e.kind.rawValue, e.amountCents, Dates.iso(e.occurredAt)] + partyValues(e.counterparty)
                 + [e.txid, e.description, e.refundOf, e.source.rawValue, e.ingestedAt.map(Dates.iso), raw?[e.id]?.compact])
         }
         for u in allUnconfirmed {
-            try insert("unconfirmed", [u.id, u.accountId, u.externalId, u.direction.rawValue, u.amountCents, Dates.iso(u.occurredAt)] + party(u.counterparty)
+            try insert("unconfirmed", [u.id, u.accountId, u.externalId, u.direction.rawValue, u.amountCents, Dates.iso(u.occurredAt)] + partyValues(u.counterparty)
                 + [u.description, u.source.rawValue, u.ingestedAt.map(Dates.iso), u.confirmedBy, u.confirmedAt.map(Dates.iso)])
         }
         try check(sqlite3_exec(db, "COMMIT", nil, nil, nil))
