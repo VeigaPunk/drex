@@ -181,12 +181,9 @@ final class DrexUITests: XCTestCase {
 
         UIPasteboard.general.string = receipt
         let plus = app.buttons["Add receipt"].firstMatch
-        for _ in 0..<20 where !plus.isHittable { Thread.sleep(forTimeInterval: 1) }
-        if !plus.isHittable {
-            // Something lies over the app: say what.
-            let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-            try? (app.debugDescription + "\n----\n" + board.debugDescription).write(toFile: (env["SHOTS_DIR"] ?? "/tmp") + "/covered.txt", atomically: true, encoding: .utf8)
-        }
+        // iOS sees a filled-in secret field and offers to save a password, some seconds later.
+        let later = app.buttons["Not Now"].firstMatch
+        if later.waitForExistence(timeout: 15) { later.tap() }
         plus.tap()
         shot("32-add")
         button("Paste").tap()

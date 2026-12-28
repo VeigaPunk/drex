@@ -167,7 +167,7 @@ struct Flow: Layout {
         var at: [CGPoint] = [], x: CGFloat = 0, y: CGFloat = 0, line: CGFloat = 0, widest: CGFloat = 0
         for v in views {
             let s = v.sizeThatFits(ProposedViewSize(width: width, height: nil))
-            if x > 0, x + s.width > width { x = 0; y += line + gap; line = 0 }
+            if x > 0, x + s.width > width + 0.5 { x = 0; y += line + gap; line = 0 }
             at.append(CGPoint(x: x, y: y))
             x += s.width + gap; line = max(line, s.height); widest = max(widest, x - gap)
         }
@@ -179,8 +179,8 @@ struct Flow: Layout {
     }
 }
 
-/// A labelled text field with a line of help or an error under it. A secret one calls itself a one-time code, so that
-/// iOS doesn't offer to keep the token as a password: the app keeps it in the Keychain.
+/// A labelled text field with a line of help or an error under it. A secret one calls itself a one-time code, because
+/// it is no password: the app keeps the token in the Keychain. iOS may offer to save it all the same.
 struct Entry: View {
     let label: String
     @Binding var text: String
