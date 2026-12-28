@@ -11,8 +11,10 @@ final class TimelineModel: ObservableObject {
     @Published var accounts: [String: Account] = [:]
     @Published var open = 0
     @Published var cursor: String?
-    @Published var loading = true, more = false
-    @Published var error: Error?, moreError: Error?
+    @Published var loading = true
+    @Published var more = false
+    @Published var error: Error?
+    @Published var moreError: Error?
     private var round = 0
     private var shown: String?
 
@@ -59,7 +61,9 @@ final class TimelineModel: ObservableObject {
 struct Timeline: View {
     @EnvironmentObject private var app: AppModel
     @StateObject private var model = TimelineModel()
-    @State private var filtering = false, searching = false, query = ""
+    @State private var filtering = false
+    @State private var searching = false
+    @State private var query = ""
 
     var body: some View {
         Group {
@@ -79,7 +83,7 @@ struct Timeline: View {
                     .accessibilityLabel(S("action_filter"))
             }
         }
-        .sheet(isPresented: $filtering) { FilterSheet(accounts: model.accounts.values.sorted { $0.createdAt < $1.createdAt || ($0.createdAt == $1.createdAt && $0.name < $1.name) }).environmentObject(app).tint(Look.primary) }
+        .sheet(isPresented: $filtering) { FilterSheet(accounts: oldestFirst).environmentObject(app).tint(Look.primary) }
         .task(id: query) {
             let q = query.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
             guard q != app.filter.q else { return }
@@ -88,6 +92,12 @@ struct Timeline: View {
         }
         .onChange(of: app.filter.q) { if app.filter.q == nil { query = "" } }
         .task(id: "\(app.filter)\(app.version)") { await load() }
+    }
+
+    private var oldestFirst: [Account] {
+        model.accounts.values.sorted { (a: Account, b: Account) -> Bool in
+            a.createdAt == b.createdAt ? a.name < b.name : a.createdAt < b.createdAt
+        }
     }
 
     private func load(again: Bool = false) async { if let r = app.repo { await model.load(r, app.filter, version: app.version, again: again) } }
@@ -238,7 +248,8 @@ struct FilterSheet: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var draft = PixFilter()
-    @State private var min = "", max = ""
+    @State private var min = ""
+    @State private var max = ""
 
     var body: some View {
         NavigationStack {

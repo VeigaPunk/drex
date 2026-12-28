@@ -7,7 +7,8 @@ struct Detail: View {
     @Environment(\.dismiss) private var dismiss
     @State private var details: [PixDetail]?
     @State private var candidates: [String]?
-    @State private var error: Error?, actionError: Error?
+    @State private var error: Error?
+    @State private var actionError: Error?
     @State private var bank: Bank?
     @State private var removing: PixEntry?
     @State private var shared: Shared?
@@ -209,7 +210,8 @@ struct Unconfirmed: View {
     @State private var state = UnconfirmedState.open
     @State private var items: [UnconfirmedEntry]?
     @State private var accounts: [String: Account] = [:]
-    @State private var error: Error?, unlinkError: Error?
+    @State private var error: Error?
+    @State private var unlinkError: Error?
     @State private var linking: UnconfirmedEntry?
     @State private var attempt = 0
 

@@ -205,7 +205,8 @@ struct ReceiptSheet: View {
     @ObservedObject var flow: ReceiptFlow
     @EnvironmentObject private var app: AppModel
     @State private var photo: PhotosPickerItem?
-    @State private var files = false, zoomed = false
+    @State private var files = false
+    @State private var zoomed = false
 
     var body: some View {
         NavigationStack {

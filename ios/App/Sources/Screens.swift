@@ -16,7 +16,8 @@ struct Export: View {
 struct FileExport: View {
     @EnvironmentObject private var app: AppModel
     @State private var format = ExportFormat.jsonl
-    @State private var raw = false, busy = false
+    @State private var raw = false
+    @State private var busy = false
     @State private var error: Error?
     @State private var last: URL?
     @State private var shared: Shared?
@@ -157,7 +158,8 @@ struct Settings: View {
     @EnvironmentObject private var app: AppModel
     @State private var owner: Owner?
     @State private var error: Error?
-    @State private var leaving = false, erasing = false
+    @State private var leaving = false
+    @State private var erasing = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -203,7 +205,8 @@ struct EraseSheet: View {
     let owner: Owner
     @EnvironmentObject private var app: AppModel
     @Environment(\.dismiss) private var dismiss
-    @State private var typed = "", busy = false
+    @State private var typed = ""
+    @State private var busy = false
     @State private var error: Error?
     var body: some View {
         NavigationStack {
@@ -227,7 +230,11 @@ struct Onboarding: View {
     @EnvironmentObject private var app: AppModel
     private enum Step { case choose, connect, create }
     @State private var step = Step.choose
-    @State private var server = "", token = "", document = "", name = "", admin = ""
+    @State private var server = ""
+    @State private var token = ""
+    @State private var document = ""
+    @State private var name = ""
+    @State private var admin = ""
     @State private var tokenTrouble: String?
     @State private var error: Error?
     @State private var busy = false

@@ -9,9 +9,12 @@ extension Connector {
 struct Accounts: View {
     @EnvironmentObject private var app: AppModel
     @State private var accounts: [Account]?
-    @State private var error: Error?, actionError: Error?
+    @State private var error: Error?
+    @State private var actionError: Error?
     @State private var attempt = 0
-    @State private var rotating: Account?, leaving: Account?, purging: Account?
+    @State private var rotating: Account?
+    @State private var leaving: Account?
+    @State private var purging: Account?
 
     var body: some View {
         Group {
@@ -93,8 +96,12 @@ struct Connect: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var bank: Bank?
-    @State private var picking = false, busy = false
-    @State private var branch = "", number = "", label = "", holder = ""
+    @State private var picking = false
+    @State private var busy = false
+    @State private var branch = ""
+    @State private var number = ""
+    @State private var label = ""
+    @State private var holder = ""
     @State private var connector = Connector.receipt
     @State private var error: Error?
 
