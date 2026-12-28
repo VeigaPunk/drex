@@ -179,7 +179,8 @@ struct Flow: Layout {
     }
 }
 
-/// A labelled text field with a line of help or an error under it.
+/// A labelled text field with a line of help or an error under it. A secret one calls itself a one-time code, so that
+/// iOS doesn't offer to keep the token as a password: the app keeps it in the Keychain.
 struct Entry: View {
     let label: String
     @Binding var text: String
@@ -192,7 +193,7 @@ struct Entry: View {
             Text(label).font(.plex(12, .medium, .caption)).foregroundStyle(bad ? Look.error : focused ? Look.primary : Look.muted)
             HStack(spacing: 0) {
                 Group {
-                    if secret, !shown { SecureField(hint, text: $text) } else { TextField(hint, text: $text) }
+                    if secret, !shown { SecureField(hint, text: $text).textContentType(.oneTimeCode) } else { TextField(hint, text: $text) }
                 }.font(mono ? .mono(16) : .plex(16)).focused($focused).frame(minHeight: 44).accessibilityLabel(label)
                 if secret {
                     Button { shown.toggle() } label: { Image(systemName: shown ? "eye.slash" : "eye").foregroundStyle(Look.muted).frame(width: 40, height: 44) }

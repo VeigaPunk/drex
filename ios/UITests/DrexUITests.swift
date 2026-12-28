@@ -180,7 +180,14 @@ final class DrexUITests: XCTestCase {
         shot("31-connected")
 
         UIPasteboard.general.string = receipt
-        button("Add receipt").tap()
+        let plus = app.buttons["Add receipt"].firstMatch
+        for _ in 0..<20 where !plus.isHittable { Thread.sleep(forTimeInterval: 1) }
+        if !plus.isHittable {
+            // Something lies over the app: say what.
+            let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            try? (app.debugDescription + "\n----\n" + board.debugDescription).write(toFile: (env["SHOTS_DIR"] ?? "/tmp") + "/covered.txt", atomically: true, encoding: .utf8)
+        }
+        plus.tap()
         shot("32-add")
         button("Paste").tap()
         see("Into which account?")
