@@ -157,6 +157,15 @@ final class DrexUITests: XCTestCase {
     ID da transação: E60701190202612061634A2C4E6G8J2K
     """
 
+    /// Scrolls down the history to an entry: the receipt is from weeks before the newest ones.
+    @discardableResult
+    private func older(_ part: String, line: UInt = #line) -> XCUIElement {
+        let entry = some(part)
+        for _ in 0 ..< 12 where !(entry.exists && entry.frame.maxY < app.frame.height - 110) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(entry.exists, "no “\(part)” in the history", line: line)
+        return entry
+    }
+
     /// The first of a receipt's two ways in: copied text. Then the same one as a picture, which is already there.
     func test3RealServer() throws {
         guard let server = env["DREX_URL"], let token = env["DREX_TOKEN"] else { throw XCTSkip("no server") }
@@ -199,7 +208,8 @@ final class DrexUITests: XCTestCase {
         button("Save to history").tap()
         see("Added to history")
         button("Open history").tap()
-        see("RAFAEL OLIVEIRA")
+        see("All time")
+        older("RAFAEL OLIVEIRA")
 
         UIPasteboard.general.image = picture(of: receipt)
         button("Add receipt").tap()
@@ -215,11 +225,11 @@ final class DrexUITests: XCTestCase {
         // The token is still there after the app was closed.
         app.terminate()
         launch(fresh: false)
-        see("RAFAEL OLIVEIRA", 60)
-        some("RAFAEL OLIVEIRA").tap()
+        see("All time", 60)
+        older("RAFAEL OLIVEIRA").tap()
         see("Pix id (endToEndId)")
         app.navigationBars.buttons.firstMatch.tap()
-        app.swipeDown()
+        for _ in 0 ..< 4 { app.swipeDown(velocity: .fast) }
         let search = app.searchFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 20))
         search.tap()
