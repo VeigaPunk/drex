@@ -185,6 +185,8 @@ final class DrexUITests: XCTestCase {
         let later = app.buttons["Not Now"].firstMatch
         if later.waitForExistence(timeout: 15) { later.tap() }
         plus.tap()
+        // A tap is lost while that question is still sliding away.
+        if !some("Paste").waitForExistence(timeout: 5) { plus.tap() }
         shot("32-add")
         button("Paste").tap()
         see("Into which account?")
