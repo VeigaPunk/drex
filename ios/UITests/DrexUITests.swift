@@ -42,6 +42,13 @@ final class DrexUITests: XCTestCase {
         if app.keyboards.firstMatch.waitForExistence(timeout: 5), lesson.exists, some("sliding your finger").exists { lesson.tap() }
         f.typeText(text)
     }
+    /// The page moves while the keyboard leaves, and a tap can land beside the button then.
+    private func connect() {
+        if app.keyboards.buttons["Return"].exists { app.keyboards.buttons["Return"].tap() }
+        _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 5)
+        Thread.sleep(forTimeInterval: 1)
+        button("Connect").tap()
+    }
     private func shot(_ name: String) {
         guard let dir = env["SHOTS_DIR"] else { return }
         Thread.sleep(forTimeInterval: 1)
@@ -173,8 +180,7 @@ final class DrexUITests: XCTestCase {
         button("Connect to a server").tap()
         type(server, into: "Server address")
         type("drx_owner_wrong", into: "Owner token")
-        if app.keyboards.buttons["Return"].exists { app.keyboards.buttons["Return"].tap() }
-        button("Connect").tap()
+        connect()
         see("The server does not accept this token")
         shot("30-refused")
         app.terminate()
@@ -182,8 +188,7 @@ final class DrexUITests: XCTestCase {
         button("Connect to a server").tap()
         type(server, into: "Server address")
         type(token, into: "Owner token")
-        if app.keyboards.buttons["Return"].exists { app.keyboards.buttons["Return"].tap() }
-        button("Connect").tap()
+        connect()
         see("All time", 60)
         XCTAssertFalse(some("SAMPLE").exists)
         shot("31-connected")
