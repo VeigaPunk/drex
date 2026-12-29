@@ -28,10 +28,32 @@ i501Cl4V 2026-12-02 15:10 - R$ 25,00 - [Banco do Brasil]
 | [`docs/CONTRACT.md`](docs/CONTRACT.md) | The API and data model. Server and app both follow it. |
 | `server/` | The API service: Bun, TypeScript, `bun:sqlite`, no runtime dependencies. |
 | `android/` | The Android app: Kotlin, Jetpack Compose. Timeline, entry detail, accounts, receipt sharing with on-device OCR, export and agent access. |
+| `ios/` | The iPhone and iPad app: Swift, SwiftUI, the same screens and texts. |
 | [`docs/CONNECTORS.md`](docs/CONNECTORS.md) | How data gets in, per connector and per bank, and what each one cannot do. |
 | [`docs/BANKS.md`](docs/BANKS.md) | Compatibility matrix for 43 institutions and the build plan it implies. |
 | [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md) | Regulatory position, LGPD, Open Finance, brand, Google Play, security baseline. Not legal advice. |
 | [`docs/research/`](docs/research/README.md) | The research notes behind both documents, with sources. |
+
+## iPhone and iPad
+
+`ios/` is the same app for iOS 17 and later: history, filters and search, entry detail, unconfirmed movements,
+accounts, exports, agent tokens, and receipts read on the phone (text, PDF, or a picture through Apple's Vision).
+Its texts come from the Android resources (`ios/tools/strings.py`), its look and typefaces too.
+
+What differs, and why: an app that is sideloaded with a free Apple ID cannot put itself in the share sheet, so a
+receipt comes in through **Add receipt** (paste, choose a picture, choose a file) or a PDF's **Open in**. iOS offers
+no way to forbid screenshots; the app covers itself in the app switcher instead.
+
+The [iOS workflow](.github/workflows/ios.yml) builds `drex.ipa` on a GitHub Mac, unsigned by any Apple account, and
+uses the app in a simulated iPhone, against the sample data and against this repository's server. Install the IPA
+with [SideStore](https://sidestore.io), [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) and
+your own Apple ID; a free one has to renew the app every 7 days.
+
+```sh
+cd ios
+swift test --package-path DrexCore   # the rules, on a Mac or on Linux
+xcodegen generate                    # Drex.xcodeproj, on a Mac with Xcode 26
+```
 
 ## How data gets in
 
