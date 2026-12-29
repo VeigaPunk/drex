@@ -1,0 +1,9 @@
+{
+  "tag": "v0.1.0",
+  "title": "DREX 0.1.0",
+  "file": "drex-0.1.0.ipa",
+  "run": 52424091638,
+  "artifact": "drex-ipa",
+  "sha256": "baa1a05a84fe1b63c176ddab21068dd5df3549f34df2fd1f09211a5279402f19",
+  "notes": "## iPhone\n\n`drex-0.1.0.ipa` is the iPhone and iPad version, for iOS 17.0 or later. Install it with SideStore, AltStore or Sideloadly, which sign it with your own Apple ID; with a free Apple ID it has to be refreshed every 7 days. It was tested on the iPhone simulator, not yet on a real iPhone.\n\nSHA-256: `baa1a05a84fe1b63c176ddab21068dd5df3549f34df2fd1f09211a5279402f19`\n"
+}
