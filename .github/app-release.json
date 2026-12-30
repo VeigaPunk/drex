@@ -1,0 +1,21 @@
+{
+  "tag": "v0.1.1",
+  "title": "DREX 0.1.1",
+  "notes": "The Android app installs over 0.1.0 and keeps your settings.\n\n## What is new\n\n- A disconnected bank account can be connected again without losing its history.\n- Search closes with Back, and a failed refresh of the history says so and offers **Retry**.\n- Changing filters while the history loads no longer mixes old rows into the new list.\n- Filters check amounts and dates before you apply them, and very large amounts no longer close the app.\n- If saving a receipt fails, the review stays open and **Save** tries again only what is missing.\n- Photos of receipts taken sideways are turned upright before they are read.\n- The banner's count of unconfirmed movements matches the list it opens.\n- CSV exports say that original payloads are only in JSON, JSONL and SQLite.\n- Large balances and large text no longer cut off amounts; touch areas of chips and links are larger.\n\n## iPhone\n\n- A receipt opened from Files or Mail before you sign in waits for you.\n- The app hides its content in the app switcher, also inside open sheets.\n- Copies of receipts that iOS leaves in the app's inbox are deleted once they are read.\n- Amounts and labels adapt to larger text.\n\n`drex-0.1.1.ipa` is the iPhone and iPad version, for iOS 17.0 or later. Install it with SideStore, AltStore or Sideloadly, which sign it with your own Apple ID; with a free Apple ID it has to be refreshed every 7 days. It was tested on the iPhone simulator, not yet on a real iPhone.\n\nSHA-256:\n- `drex.apk`: `07f7233e61017615faa5d7f38d48de9ab75f59073ec1e6015280aaac5892770c`\n- `drex-0.1.1.ipa`: `7b9f97a68636bbdc32145c957cccc719be9401e91da63579fd73cef8c4428559`\n",
+  "files": [
+    {
+      "name": "drex.apk",
+      "branch": "downloads",
+      "path": "drex.apk",
+      "sha256": "07f7233e61017615faa5d7f38d48de9ab75f59073ec1e6015280aaac5892770c"
+    }
+  ],
+  "ipas": [
+    {
+      "run": 52824175037,
+      "artifact": "drex-ipa",
+      "name": "drex-0.1.1.ipa",
+      "sha256": "7b9f97a68636bbdc32145c957cccc719be9401e91da63579fd73cef8c4428559"
+    }
+  ]
+}
