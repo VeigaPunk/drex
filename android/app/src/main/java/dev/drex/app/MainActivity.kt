@@ -1,5 +1,6 @@
 package dev.drex.app
 
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,6 +34,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import dev.drex.app.model.Direction
 import dev.drex.app.ui.accounts.AccountsScreen
 import dev.drex.app.ui.accounts.ConnectAccountScreen
 import dev.drex.app.ui.detail.DetailScreen
@@ -61,9 +63,11 @@ private object Routes {
     const val DETAIL = "detail/{id}"
     const val CONNECT = "connect"
     const val REVEAL = "reveal"
-    const val UNCONFIRMED = "unconfirmed"
+    const val UNCONFIRMED = "unconfirmed?accountId={accountId}&direction={direction}"
 
     fun detail(id: String) = "detail/$id"
+    fun unconfirmed(accountId: String?, direction: Direction?) =
+        "unconfirmed?accountId=${Uri.encode(accountId.orEmpty())}&direction=${Uri.encode(direction?.wire.orEmpty())}"
 }
 
 private data class Tab(val route: String, val label: Int, val icon: ImageVector)
@@ -126,18 +130,24 @@ private fun DrexNav() {
                 composable(Routes.HISTORY) {
                     TimelineScreen(
                         onOpenEntry = { nav.navigate(Routes.detail(it)) },
-                        onOpenUnconfirmed = { nav.navigate(Routes.UNCONFIRMED) },
+                        onOpenUnconfirmed = { accountId, direction -> nav.navigate(Routes.unconfirmed(accountId, direction)) },
                     )
                 }
                 composable(Routes.ACCOUNTS) {
                     AccountsScreen(
                         onConnect = { nav.navigate(Routes.CONNECT) },
                         onReveal = { nav.navigate(Routes.REVEAL) },
-                        onOpenUnconfirmed = { nav.navigate(Routes.UNCONFIRMED) },
+                        onOpenUnconfirmed = { nav.navigate(Routes.unconfirmed(null, null)) },
                     )
                 }
                 composable(Routes.EXPORT) {
-                    ExportScreen(onReveal = { nav.navigate(Routes.REVEAL) }, onEditFilters = { nav.goTab(Routes.HISTORY) })
+                    ExportScreen(
+                        onReveal = { nav.navigate(Routes.REVEAL) },
+                        onEditFilters = {
+                            container.openFilters.value = true
+                            nav.goTab(Routes.HISTORY)
+                        },
+                    )
                 }
                 composable(Routes.SETTINGS) {
                     SettingsScreen(onSignedOut = { nav.navigate(Routes.ONBOARDING) { popUpTo(0) { inclusive = true } } })
@@ -161,8 +171,15 @@ private fun DrexNav() {
                         else nav.navigate(Routes.HISTORY) { popUpTo(0) { inclusive = true } }
                     })
                 }
-                composable(Routes.UNCONFIRMED) {
-                    UnconfirmedScreen(onBack = { nav.popBackStack() }, onOpenEntry = { nav.navigate(Routes.detail(it)) })
+                composable(Routes.UNCONFIRMED) { backStack ->
+                    val accountId = backStack.arguments?.getString("accountId")?.takeIf { it.isNotEmpty() }
+                    val direction = backStack.arguments?.getString("direction")?.let { wire -> Direction.entries.firstOrNull { it.wire == wire } }
+                    UnconfirmedScreen(
+                        onBack = { nav.popBackStack() },
+                        onOpenEntry = { nav.navigate(Routes.detail(it)) },
+                        initialAccountId = accountId,
+                        initialDirection = direction,
+                    )
                 }
             }
         }

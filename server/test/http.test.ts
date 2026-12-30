@@ -105,6 +105,48 @@ describe("HTTP ingest and reads", () => {
     expect(history.body.items).toHaveLength(1);
   });
 
+  test("re-posting a disconnected account reconnects it with history and a fresh token", async () => {
+    const context = await setup();
+    expect((await ingest(context)).response.status).toBe(200);
+    const oldToken = context.ingestToken;
+    const body = { ispb: "18236120", branch: "0001", number: "1234567-8", holder_document: "12345678909" };
+
+    // Still connected: the duplicate is refused.
+    expect((await json(context, "/v1/accounts", { token: context.ownerToken, body })).response.status).toBe(409);
+    expect((await request(context, `/v1/accounts/${context.account.id}`, { token: context.ownerToken, method: "DELETE" })).status).toBe(204);
+    expect((await ingest(context)).response.status).toBe(401);
+
+    const { response, body: reconnected } = await json<AccountWithToken>(context, "/v1/accounts", {
+      token: context.ownerToken,
+      body: { ...body, label: "Reconnected", connector: "receipt" },
+    });
+    expect(response.status).toBe(201);
+    expect(reconnected.account.id).toBe(context.account.id);
+    expect(reconnected.account.disconnected_at).toBeNull();
+    expect(reconnected.account.label).toBe("Reconnected");
+    expect(reconnected.account.connector).toBe("receipt");
+    expect(reconnected.ingest_token).not.toBe(oldToken);
+    expect(reconnected.webhook_url).toContain(reconnected.ingest_token);
+
+    expect((await ingest(context)).response.status).toBe(401);
+    context.ingestToken = reconnected.ingest_token;
+    expect((await ingest(context, { e2e_id: e2e("z1b2c3d4e5f") })).response.status).toBe(200);
+    const history = await json<PixPage>(context, "/v1/pix", { token: context.ownerToken });
+    expect(history.body.items).toHaveLength(2);
+    const accounts = await json<{ items: Account[] }>(context, "/v1/accounts", { token: context.ownerToken });
+    expect(accounts.body.items).toHaveLength(1);
+
+    expect((await json(context, "/v1/accounts", { token: context.ownerToken, body })).response.status).toBe(409);
+
+    // After an erasing disconnect, the identity attaches as a new account with no old history.
+    expect((await request(context, `/v1/accounts/${context.account.id}?purge=1`, { token: context.ownerToken, method: "DELETE" })).status).toBe(204);
+    const fresh = await json<AccountWithToken>(context, "/v1/accounts", { token: context.ownerToken, body });
+    expect(fresh.response.status).toBe(201);
+    expect(fresh.body.account.id).not.toBe(context.account.id);
+    const empty = await json<PixPage>(context, "/v1/pix", { token: context.ownerToken });
+    expect(empty.body.items).toHaveLength(0);
+  });
+
   test("suffix lookup reports ambiguity and cursor pages every equal-time row once", async () => {
     const context = await setup();
     const one = e2e("abcdeXYZ123");

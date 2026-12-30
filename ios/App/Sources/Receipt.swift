@@ -112,6 +112,7 @@ final class ReceiptFlow: ObservableObject, Identifiable {
     @Published var answered: Direction?
     @Published private(set) var result: IngestItemResult?
     @Published private(set) var error: Error?
+    @Published private(set) var saveError: Error?
     @Published private(set) var saved = false
     @Published private(set) var ocr = false
     private var payload: Receipt?
@@ -124,8 +125,17 @@ final class ReceiptFlow: ObservableObject, Identifiable {
     func take(file url: URL) {
         phase = .reading; trouble = nil
         Task {
+            defer { Self.discardInboxCopy(url) }
             do { take(try await Task.detached { try Reader.open(url) }.value) } catch { phase = .pick; trouble = error }
         }
+    }
+    /// iOS copies files that are not opened in place into our Documents/Inbox. Only those copies are ours to remove.
+    static func discardInboxCopy(_ url: URL) {
+        guard url.isFileURL, let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let inbox = docs.appendingPathComponent("Inbox", isDirectory: true).standardizedFileURL.resolvingSymlinksInPath()
+        let file = url.standardizedFileURL.resolvingSymlinksInPath()
+        guard file.deletingLastPathComponent().path == inbox.path else { return }
+        try? FileManager.default.removeItem(at: file)
     }
     func take(picture data: Data?) {
         guard let data else { trouble = ApiError(0, "read_failed"); return }
@@ -152,6 +162,9 @@ final class ReceiptFlow: ObservableObject, Identifiable {
     }
     struct Nothing: LocalizedError { var errorDescription: String? { S("share_nothing") } }
 
+    /// Starts from a file already read, for example one that arrived before sign-in.
+    func open(_ i: Reader.Input) { take(i) }
+
     private func take(_ i: Reader.Input) {
         input = i; preview = nil
         if case .picture(let data, _) = i { preview = Reader.picture(data) }
@@ -173,7 +186,7 @@ final class ReceiptFlow: ObservableObject, Identifiable {
     func check() {
         guard let app, let repo = app.repo, let id = accountId, let input else { return }
         app.sessions.lastAccount = id
-        phase = .checking; result = nil; error = nil
+        phase = .checking; result = nil; error = nil; saveError = nil
         Task {
             do {
                 if payload == nil {
@@ -190,12 +203,12 @@ final class ReceiptFlow: ObservableObject, Identifiable {
     func back() { phase = .choose; answered = nil; result = nil; error = nil }
     func save() {
         guard let app, let repo = app.repo, let id = accountId, let payload, savable else { return }
-        phase = .saving
+        phase = .saving; saveError = nil
         Task {
             do {
                 if let r = try await repo.ingestReceipt(id, payload, direction: answered ?? direction, dryRun: false).results.first { result = r; saved = true }
                 app.changed()
-            } catch { self.error = error }
+            } catch { self.saveError = error }
             phase = .done
         }
     }
@@ -217,7 +230,8 @@ struct ReceiptSheet: View {
                 case .choose: choose
                 case .checking: busy("share_checking")
                 case .saving: busy("share_saving")
-                case .review, .done: review
+                case .review: review
+                case .done: done
                 }
             }
             .screen(S(flow.phase == .review || flow.phase == .saving ? "share_review_title" : flow.phase == .done && flow.saved ? "share_done_title" : "share_title"))
@@ -226,6 +240,7 @@ struct ReceiptSheet: View {
         }
         .interactiveDismissDisabled(flow.phase == .saving)
         .fullScreenCover(isPresented: $zoomed) { if let image = flow.preview { Zoomed(image: image) } }
+        .privacyCurtain()
     }
 
     private func busy(_ key: String) -> some View {
@@ -322,14 +337,28 @@ struct ReceiptSheet: View {
             else if let e = flow.error {
                 // A refusal that the server explains with a reason this app does not know yet is shown in the server's words.
                 let own = (e as? ApiError).flatMap { $0.code == "unparseable_receipt" && $0.reason != nil ? $0.message.nonEmpty : nil }
+                let network = (e as? ApiError)?.code == "network_error"
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "exclamationmark.circle").foregroundStyle(Look.error)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(own ?? S("share_unreadable")).font(.plex(15, .medium))
-                        if own == nil { Text(say(e)).font(.small).foregroundStyle(Look.muted) }
+                        Text(own ?? S(network ? "error_network" : "share_unreadable")).font(.plex(15, .medium))
+                        if own == nil, !network { Text(say(e)).font(.small).foregroundStyle(Look.muted) }
                     }
                 }.padding(.vertical, 8)
             } else if let r = flow.result { found(r) }
+        }.padding(.top, 12).page()
+    }
+
+    private var done: some View {
+        Card {
+            if flow.saved {
+                if let r = flow.result { found(r) }
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    if let e = flow.saveError { ErrorText(e) }
+                    if let r = flow.result { found(r) }
+                }.padding(.vertical, 4)
+            }
         }.padding(.top, 12).page()
     }
     private var question: some View {
@@ -409,9 +438,16 @@ struct ReceiptSheet: View {
                     Button(S("share_save_action")) { flow.save() }.buttonStyle(Wide()).disabled(!flow.savable)
                 }
             case .done:
-                HStack(spacing: 8) {
-                    Button(S("share_open_history")) { app.receipt = nil; app.historyPath = []; app.tab = .history }.buttonStyle(Wide(filled: false))
-                    Button(S("reveal_done")) { app.receipt = nil }.buttonStyle(Wide())
+                if flow.saved {
+                    HStack(spacing: 8) {
+                        Button(S("share_open_history")) { app.receipt = nil; app.historyPath = []; app.tab = .history }.buttonStyle(Wide(filled: false))
+                        Button(S("reveal_done")) { app.receipt = nil }.buttonStyle(Wide())
+                    }
+                } else {
+                    HStack(spacing: 8) {
+                        Button(S("action_back")) { flow.phase = .review }.buttonStyle(Wide(filled: false))
+                        Button(S("share_save_action")) { flow.save() }.buttonStyle(Wide()).disabled(!flow.savable)
+                    }
                 }
             default: EmptyView()
             }
@@ -434,5 +470,6 @@ struct Zoomed: View {
         .overlay(alignment: .topTrailing) {
             Button { dismiss() } label: { Image(systemName: "xmark").font(.body.bold()).foregroundStyle(.white).frame(width: 44, height: 44).background(.black.opacity(0.5), in: Circle()) }.padding(12).accessibilityLabel(S("action_close"))
         }
+        .privacyCurtain()
     }
 }

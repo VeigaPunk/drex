@@ -29,6 +29,7 @@
 "action_more" = "More";
 "action_ok" = "OK";
 "action_purge" = "Erase this account's entries";
+"action_reconnect" = "Reconnect";
 "action_remove" = "Remove";
 "action_remove_entry" = "Remove this entry";
 "action_remove_filter" = "Remove filter";
@@ -93,7 +94,7 @@
 "detail_side_out" = "Sent from %1$@";
 "direction_in" = "In";
 "direction_out" = "Out";
-"disconnect_body" = "Its ingest token stops working. Choose what happens to the entries already recorded.";
+"disconnect_body" = "Its ingest token stops working. Choose what happens to the entries already recorded. If you keep them, you can reconnect the account later.";
 "disconnect_keep" = "Disconnect (keep history)";
 "disconnect_purge" = "Disconnect and erase this account's entries";
 "disconnect_title" = "Disconnect %1$@?";
@@ -115,6 +116,7 @@
 "export_filters" = "Filters";
 "export_format" = "Format";
 "export_include_raw" = "Include original payloads";
+"export_include_raw_csv" = "Receipt text and source messages are included in JSON, JSONL and SQLite files only";
 "export_include_raw_help" = "Receipt text and source messages, as received";
 "export_one_account" = "one account";
 "export_tab_agent" = "Agent access";
@@ -122,7 +124,8 @@
 "export_whole_history" = "The whole history";
 "field_account" = "Account";
 "field_amount" = "Amount";
-"field_amount_cents" = "%1$lld centavos";
+"field_amount_cents_one" = "%1$lld cent";
+"field_amount_cents_other" = "%1$lld cents";
 "field_bank" = "Bank";
 "field_branch_number" = "Branch / number";
 "field_counterparty" = "Counterparty";
@@ -139,7 +142,9 @@
 "filter_account" = "Account";
 "filter_all_accounts" = "All accounts";
 "filter_amount" = "Amount";
+"filter_amount_range_error" = "Minimum amount cannot be higher than maximum amount";
 "filter_any" = "Any";
+"filter_date_range_error" = "From date cannot be after To date";
 "filter_direction" = "Direction";
 "filter_from" = "From";
 "filter_kind" = "Kind";
@@ -189,6 +194,9 @@
 "onboarding_owner_token_wrong" = "This is not an owner token (drx_owner_…)";
 "onboarding_sample" = "Explore sample data";
 "onboarding_sample_body" = "Look around with made-up entries kept on this phone.";
+"onboarding_sample_condo" = "condo fee";
+"onboarding_sample_lunch" = "lunch";
+"onboarding_sample_salary" = "salary";
 "onboarding_server" = "Server address";
 "onboarding_server_help" = "HTTPS address of your server";
 "onboarding_server_https_only" = "Use an https:// address";
@@ -267,7 +275,7 @@
 "share_no_accounts" = "No connected account. Connect one in the app first.";
 "share_no_text" = "No text was found in the image.";
 "share_not_one_receipt" = "This file does not look like a single receipt: a receipt has at most 5 pages and 64 KB of text.";
-"share_not_signed_in" = "Connect to a server or open the sample data first, then add the receipt again.";
+"share_not_signed_in" = "The receipt is ready. Connect to a server or open the sample data to add it.";
 "share_nothing" = "There is no text, picture or PDF to read. Copy the receipt in your bank app first.";
 "share_ocr_warning" = "The id was read from an image. Compare it with the receipt before saving: one misread character makes it a different Pix.";
 "share_open_history" = "Open history";
@@ -282,6 +290,7 @@
 "share_review_note" = "Nothing is saved until you check what was read on the next screen.";
 "share_review_title" = "Check before saving";
 "share_save_action" = "Save to history";
+"share_save_failed" = "Could not save: %1$@";
 "share_saving" = "Saving…";
 "share_source_image" = "Shared image";
 "share_title" = "Add receipt";

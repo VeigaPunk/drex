@@ -179,7 +179,7 @@ private fun BottomActions(state: ShareState, vm: ShareViewModel, onClose: () -> 
         ) { Text(stringResource(R.string.share_read_action)) }
         SharePhase.Review -> Row(pad, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = vm::backToChoose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_back)) }
-            val count = state.items.count { it.savable }
+            val count = state.items.count { it.savable && it.saved == null }
             Button(onClick = vm::save, enabled = count > 0, modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.share_save_action))
             }
@@ -330,7 +330,9 @@ private fun Review(state: ShareState, saved: Boolean, onDirection: ((Int, Direct
     Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
         state.items.forEachIndexed { i, item ->
             Spacer(Modifier.height(12.dp))
-            ReviewCard(item, account, saved, onDirection?.let { f -> { d: Direction -> f(i, d) } })
+            // After a failed save, what did get saved is shown as saved and stays as it is.
+            val done = item.saved != null
+            ReviewCard(item, account, saved || done, onDirection?.takeIf { !done }?.let { f -> { d: Direction -> f(i, d) } })
         }
     }
 }
@@ -386,6 +388,9 @@ private fun ReviewCard(item: ShareItem, account: Account?, saved: Boolean, onDir
                     Text(stringResource(if (other == Direction.IN) R.string.share_direction_choose_in else R.string.share_direction_choose_out))
                 }
             }
+        }
+        item.saveError?.let {
+            Notice(Icons.Outlined.ErrorOutline, stringResource(R.string.share_save_failed, errorMessage(it)), warn = true)
         }
         if (item.ocr) Notice(Icons.Outlined.WarningAmber, stringResource(R.string.share_ocr_warning), warn = true)
         if (r.repaired) Notice(Icons.Outlined.WarningAmber, stringResource(R.string.share_repaired_warning), warn = true)

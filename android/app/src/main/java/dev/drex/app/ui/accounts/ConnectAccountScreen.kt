@@ -87,15 +87,20 @@ fun ConnectAccountScreen(onBack: () -> Unit, onCreated: () -> Unit) {
     val repo = rememberRepository() ?: return
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var bank by remember { mutableStateOf<Bank?>(null) }
+    val prefill = remember { context.container.reconnectAccount }
+    var bank by remember {
+        mutableStateOf(prefill?.let { Bank(it.ispb, it.bankName ?: it.ispb, null) })
+    }
     var picking by rememberSaveable { mutableStateOf(false) }
-    var branch by rememberSaveable { mutableStateOf("") }
-    var number by rememberSaveable { mutableStateOf("") }
-    var label by rememberSaveable { mutableStateOf("") }
-    var holder by rememberSaveable { mutableStateOf("") }
-    var connector by rememberSaveable { mutableStateOf(Connector.RECEIPT) }
+    var branch by rememberSaveable { mutableStateOf(prefill?.branch.orEmpty()) }
+    var number by rememberSaveable { mutableStateOf(prefill?.number.orEmpty()) }
+    var label by rememberSaveable { mutableStateOf(prefill?.label.orEmpty()) }
+    var holder by rememberSaveable { mutableStateOf(prefill?.holderDocument.orEmpty()) }
+    var connector by rememberSaveable { mutableStateOf(prefill?.connector ?: Connector.RECEIPT) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Throwable?>(null) }
+
+    LaunchedEffect(Unit) { context.container.reconnectAccount = null }
 
     LaunchedEffect(repo) {
         if (holder.isEmpty()) runCatching { repo.owner() }.onSuccess { holder = it.document }

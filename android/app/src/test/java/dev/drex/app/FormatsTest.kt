@@ -77,6 +77,8 @@ class FormatsTest {
         assertEquals(123456L, Money.parseReais("R$ 1234.56"))
         assertNull(Money.parseReais("abc"))
         assertNull(Money.parseReais("1,234"))
+        assertNull(Money.parseReais("99999999999999999999"))
+        assertNull(Money.parseReais("99999999999999999,99"))
     }
 
     @Test

@@ -47,6 +47,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import java.io.File
 import java.io.IOException
+import java.time.DateTimeException
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -85,8 +86,22 @@ class NetworkRepository(
         return get(url("v1/pix", params), PixPage.serializer())
     }
 
-    override suspend fun pixDetail(id: String): List<PixDetail> =
-        get(url("v1/pix/$id"), PixDetailEnvelope.serializer()).details()
+    override suspend fun pixDetail(id: String): List<PixDetail> {
+        // `.details()` runs after `get()` decoded the envelope, so it needs its own invalid_response mapping.
+        val details = try {
+            get(url("v1/pix/$id"), PixDetailEnvelope.serializer()).details()
+        } catch (e: SerializationException) {
+            throw invalidResponse(200)
+        } catch (e: IllegalArgumentException) {
+            throw invalidResponse(200)
+        } catch (e: IllegalStateException) {
+            throw invalidResponse(200)
+        } catch (e: DateTimeException) {
+            throw invalidResponse(200)
+        }
+        if (details.isEmpty()) throw invalidResponse(200)
+        return details
+    }
 
     override suspend fun summary(filter: PixFilter, groupBy: GroupBy): Summary =
         get(url("v1/summary", filter.toQuery() + ("group_by" to groupBy.wire)), Summary.serializer())
@@ -217,15 +232,20 @@ class NetworkRepository(
         private fun <T> json(serializer: KSerializer<T>, value: T): RequestBody =
             DrexJson.encodeToString(serializer, value).toRequestBody(JSON)
 
+        private fun invalidResponse(status: Int): ApiException =
+            ApiException(status, "invalid_response", "Unexpected response from the server", null)
+
         private suspend fun <T> decode(request: Request, serializer: KSerializer<T>, client: OkHttpClient): T =
             execute(client, request).use { response ->
                 val text = withContext(Dispatchers.IO) { response.body.string() }
                 try {
                     DrexJson.decodeFromString(serializer, text)
                 } catch (e: SerializationException) {
-                    throw ApiException(response.code, "invalid_response", "Unexpected response from the server", null)
+                    throw invalidResponse(response.code)
                 } catch (e: IllegalArgumentException) {
-                    throw ApiException(response.code, "invalid_response", "Unexpected response from the server", null)
+                    throw invalidResponse(response.code)
+                } catch (e: DateTimeException) {
+                    throw invalidResponse(response.code)
                 }
             }
 

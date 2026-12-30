@@ -29,6 +29,7 @@
 "action_more" = "Mais";
 "action_ok" = "OK";
 "action_purge" = "Apagar os lançamentos desta conta";
+"action_reconnect" = "Reconectar";
 "action_remove" = "Remover";
 "action_remove_entry" = "Remover este lançamento";
 "action_remove_filter" = "Remover filtro";
@@ -93,7 +94,7 @@
 "detail_side_out" = "Enviado de %1$@";
 "direction_in" = "Entrada";
 "direction_out" = "Saída";
-"disconnect_body" = "O token de ingestão deixa de funcionar. Escolha o que acontece com os lançamentos já registrados.";
+"disconnect_body" = "O token de ingestão deixa de funcionar. Escolha o que acontece com os lançamentos já registrados. Se mantê-los, você poderá reconectar a conta depois.";
 "disconnect_keep" = "Desconectar (manter histórico)";
 "disconnect_purge" = "Desconectar e apagar os lançamentos desta conta";
 "disconnect_title" = "Desconectar %1$@?";
@@ -115,6 +116,7 @@
 "export_filters" = "Filtros";
 "export_format" = "Formato";
 "export_include_raw" = "Incluir conteúdos originais";
+"export_include_raw_csv" = "Textos de comprovantes e mensagens de origem são incluídos só em arquivos JSON, JSONL e SQLite";
 "export_include_raw_help" = "Texto dos comprovantes e mensagens de origem, como recebidos";
 "export_one_account" = "uma conta";
 "export_tab_agent" = "Acesso de agente";
@@ -122,7 +124,9 @@
 "export_whole_history" = "Todo o histórico";
 "field_account" = "Conta";
 "field_amount" = "Valor";
-"field_amount_cents" = "%1$lld centavos";
+"field_amount_cents_many" = "%1$lld centavos";
+"field_amount_cents_one" = "%1$lld centavo";
+"field_amount_cents_other" = "%1$lld centavos";
 "field_bank" = "Instituição";
 "field_branch_number" = "Agência / conta";
 "field_counterparty" = "Contraparte";
@@ -139,7 +143,9 @@
 "filter_account" = "Conta";
 "filter_all_accounts" = "Todas as contas";
 "filter_amount" = "Valor";
+"filter_amount_range_error" = "O valor mínimo não pode ser maior que o valor máximo";
 "filter_any" = "Todos";
+"filter_date_range_error" = "A data inicial não pode ser depois da data final";
 "filter_direction" = "Sentido";
 "filter_from" = "De";
 "filter_kind" = "Tipo";
@@ -189,6 +195,9 @@
 "onboarding_owner_token_wrong" = "Isto não é um token de titular (drx_owner_…)";
 "onboarding_sample" = "Ver dados de exemplo";
 "onboarding_sample_body" = "Explore com lançamentos fictícios guardados neste celular.";
+"onboarding_sample_condo" = "condomínio";
+"onboarding_sample_lunch" = "almoço";
+"onboarding_sample_salary" = "salário";
 "onboarding_server" = "Endereço do servidor";
 "onboarding_server_help" = "Endereço HTTPS do seu servidor";
 "onboarding_server_https_only" = "Use um endereço https://";
@@ -268,7 +277,7 @@
 "share_no_accounts" = "Nenhuma conta conectada. Conecte uma no app primeiro.";
 "share_no_text" = "Nenhum texto encontrado na imagem.";
 "share_not_one_receipt" = "Este arquivo não parece ser um único comprovante: um comprovante tem no máximo 5 páginas e 64 KB de texto.";
-"share_not_signed_in" = "Conecte a um servidor ou abra os dados de exemplo primeiro, depois adicione o comprovante de novo.";
+"share_not_signed_in" = "O comprovante está pronto. Conecte a um servidor ou abra os dados de exemplo para adicioná-lo.";
 "share_nothing" = "Não há texto, imagem ou PDF para ler. Copie antes o comprovante no app do banco.";
 "share_ocr_warning" = "O id foi lido de uma imagem. Compare com o comprovante antes de salvar: um caractere lido errado vira outro Pix.";
 "share_open_history" = "Abrir histórico";
@@ -283,6 +292,7 @@
 "share_review_note" = "Nada é salvo antes de você conferir o que foi lido na próxima tela.";
 "share_review_title" = "Confira antes de salvar";
 "share_save_action" = "Salvar no histórico";
+"share_save_failed" = "Não foi possível salvar: %1$@";
 "share_saving" = "Salvando…";
 "share_source_image" = "Imagem compartilhada";
 "share_title" = "Adicionar comprovante";

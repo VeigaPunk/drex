@@ -40,7 +40,7 @@ extension Font {
 }
 
 func amountText(_ cents: Int, _ d: Direction, _ size: CGFloat = 15) -> some View {
-    Text(Money.signed(cents, d)).font(.plex(size, .medium)).monospacedDigit().foregroundStyle(Look.money(d)).lineLimit(1).fixedSize(horizontal: size < 20, vertical: false)
+    Text(Money.signed(cents, d)).font(.plex(size, .medium)).monospacedDigit().foregroundStyle(Look.money(d)).lineLimit(1).minimumScaleFactor(0.75)
 }
 
 /// A Pix id with its four parts tinted: kind, agent, UTC date, free part.
@@ -90,17 +90,25 @@ struct Card<Content: View>: View {
 struct Field<Value: View>: View {
     let label: String
     @ViewBuilder var value: Value
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(label).font(.small).foregroundStyle(Look.muted).frame(width: 112, alignment: .leading)
-            value.frame(maxWidth: .infinity, alignment: .leading)
-        }.padding(.vertical, 7)
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label).font(.small).foregroundStyle(Look.muted)
+                value.frame(maxWidth: .infinity, alignment: .leading)
+            }.padding(.vertical, 7)
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Text(label).font(.small).foregroundStyle(Look.muted).frame(minWidth: 96, idealWidth: 112, maxWidth: 168, alignment: .leading)
+                value.frame(maxWidth: .infinity, alignment: .leading)
+            }.padding(.vertical, 7)
+        }
     }
 }
 extension Field where Value == AnyView {
     init(_ label: String, _ text: String?, mono: Bool = false) {
         self.label = label
-        value = AnyView(Text(text ?? "—").font(mono && text != nil ? .mono() : .body15).foregroundStyle(text == nil ? Look.faint : Look.ink).textSelection(.enabled))
+        value = AnyView(Text(text ?? "—").font(mono && text != nil ? .mono() : .body15).foregroundStyle(text == nil ? Look.muted : Look.ink).textSelection(.enabled))
     }
 }
 
@@ -155,7 +163,8 @@ struct Chip: View {
         Button(action: tap) {
             Text(text).font(.plex(13, .medium, .footnote)).lineLimit(1).padding(.horizontal, 12).frame(minHeight: 34)
                 .foregroundStyle(on ? Look.onPrimarySoft : Look.muted).background(on ? Look.primarySoft : .clear, in: RoundedRectangle(cornerRadius: 8))
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(on ? .clear : Look.outline)).contentShape(Rectangle())
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(on ? .clear : Look.outline))
+                .frame(minHeight: 44).contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
 }
@@ -266,12 +275,24 @@ struct Screen: ViewModifier {
             }
     }
 }
+/// Money and tokens stay out of the picture that iOS keeps for the app switcher, inside sheets too.
+struct PrivacyCurtain: ViewModifier {
+    @Environment(\.scenePhase) private var phase
+    func body(content: Content) -> some View {
+        content.overlay {
+            if phase != .active {
+                Look.ground.ignoresSafeArea().overlay(Text(S("app_name")).font(.mono(34, .medium)).foregroundStyle(Look.ink))
+            }
+        }.animation(nil, value: phase)
+    }
+}
 extension View {
     func screen(_ title: String, mono: Bool = false) -> some View { modifier(Screen(title: title, mono: mono)) }
+    func privacyCurtain() -> some View { modifier(PrivacyCurtain()) }
     /// A page of cards that scrolls, no wider than is easy to read.
     func page() -> some View { ScrollView { self.padding(.horizontal, 16).padding(.bottom, 32).frame(maxWidth: 640).frame(maxWidth: .infinity) }.scrollDismissesKeyboard(.interactively) }
     /// The system's share sheet for a file or text.
-    func sharing(_ item: Binding<Shared?>) -> some View { sheet(item: item) { ShareSheet(item: $0.value).presentationDetents([.medium, .large]) } }
+    func sharing(_ item: Binding<Shared?>) -> some View { sheet(item: item) { ShareSheet(item: $0.value).presentationDetents([.medium, .large]).privacyCurtain() } }
 }
 
 struct Shared: Identifiable { let id = UUID(); let value: Any }

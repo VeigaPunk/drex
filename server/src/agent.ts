@@ -35,6 +35,10 @@ export const agentManifest = {
     dry_run: "Owner token only: use ?dry_run=1 to parse and validate without storing; the result entry has no ingested_at. Ingest tokens receive 403. Confirm OCR ids with the user before the real call.",
     ocr: "Clients convert PDF text layers or images to text themselves and send JSON {text, ocr:true, direction?}; the server reads no PDF and never OCRs images",
   },
+  accounts: {
+    attach: "POST /v1/accounts with ispb, branch?, number?, label?, holder_document, connector?; 409 conflict if that identity is already connected",
+    reconnect: "Re-posting the identity of an account disconnected without purge reconnects it with its history kept, updates label (when given), holder_document and connector, and returns a fresh ingest_token; DELETE /v1/accounts/{id} disconnects (with purge=1 erases history)",
+  },
   filters: ["direction", "kind", "account_id", "from", "to", "min_cents", "max_cents", "counterparty_document", "q"],
   unconfirmed_entries: {
     description: "Open Finance rows without an endToEndId are stored separately as to-do items; DREX never mints an E2E-shaped id and these rows never appear in history, log or summary",

@@ -78,7 +78,12 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 @Composable
-fun UnconfirmedScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit) {
+fun UnconfirmedScreen(
+    onBack: () -> Unit,
+    onOpenEntry: (String) -> Unit,
+    initialAccountId: String? = null,
+    initialDirection: Direction? = null,
+) {
     val repo = rememberRepository() ?: return
     var state by rememberSaveable { mutableStateOf(UnconfirmedState.OPEN) }
     var items by remember { mutableStateOf<List<UnconfirmedEntry>?>(null) }
@@ -90,7 +95,7 @@ fun UnconfirmedScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    LaunchedEffect(repo, state, attempt) {
+    LaunchedEffect(repo, state, attempt, initialAccountId, initialDirection) {
         error = null
         items = null
         try {
@@ -99,8 +104,8 @@ fun UnconfirmedScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit) {
             val all = ArrayList<UnconfirmedEntry>()
             var cursor: String? = null
             do {
-                val page = repo.unconfirmed(state, null, cursor, 200)
-                all += page.items
+                val page = repo.unconfirmed(state, initialAccountId, cursor, 200)
+                all += page.items.filter { initialDirection == null || it.direction == initialDirection }
                 cursor = page.nextCursor
             } while (cursor != null)
             items = all
@@ -280,8 +285,10 @@ private fun LinkSheet(u: UnconfirmedEntry, onDone: (linked: Boolean) -> Unit) {
     var candidates by remember { mutableStateOf<List<PixEntry>?>(null) }
     var error by remember { mutableStateOf<Throwable?>(null) }
     var busy by remember { mutableStateOf<String?>(null) }
+    var attempt by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(u.id) {
+    LaunchedEffect(u.id, attempt) {
+        error = null
         try {
             val filter = PixFilter(accountId = u.accountId, direction = u.direction, minCents = u.amountCents, maxCents = u.amountCents)
             candidates = repo.pix(filter, null, 100).items.sortedBy { abs(it.occurredAt.epochSecond - u.occurredAt.epochSecond) }
@@ -306,7 +313,8 @@ private fun LinkSheet(u: UnconfirmedEntry, onDone: (linked: Boolean) -> Unit) {
                 list == null && error == null -> Box(Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
                 }
-                list.isNullOrEmpty() -> Text(
+                list == null -> TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.action_retry)) }
+                list.isEmpty() -> Text(
                     stringResource(R.string.link_none),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(vertical = 16.dp),

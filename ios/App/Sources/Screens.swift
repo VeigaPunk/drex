@@ -21,6 +21,7 @@ struct FileExport: View {
     @State private var error: Error?
     @State private var last: URL?
     @State private var shared: Shared?
+    @State private var accounts: [Account] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -28,7 +29,7 @@ struct FileExport: View {
             Card {
                 ForEach(ExportFormat.allCases, id: \.self) { f in
                     if f != .jsonl { Hairline() }
-                    Button { format = f } label: {
+                    Button { format = f; if f == .csv { raw = false } } label: {
                         HStack(spacing: 12) {
                             Radio(on: format == f)
                             VStack(alignment: .leading, spacing: 1) {
@@ -42,14 +43,14 @@ struct FileExport: View {
             Card {
                 Toggle(isOn: $raw) {
                     Text(S("export_include_raw")).font(.body15)
-                    Text(S("export_include_raw_help")).font(.small).foregroundStyle(Look.muted)
-                }.padding(.vertical, 4)
+                    Text(S(format == .csv ? "export_include_raw_csv" : "export_include_raw_help")).font(.small).foregroundStyle(Look.muted)
+                }.disabled(format == .csv).padding(.vertical, 4)
             }.padding(.top, 12)
             SectionLabel(S("export_filters"))
             Card {
                 HStack {
                     Text(filters).font(.body15).frame(maxWidth: .infinity, alignment: .leading)
-                    Button(S("action_edit")) { app.historyPath = []; app.tab = .history }.font(.plex(15, .medium)).frame(minHeight: 44)
+                    Button(S("action_edit")) { app.openFilters = true; app.historyPath = []; app.tab = .history }.font(.plex(15, .medium)).frame(minHeight: 44)
                 }
             }
             if let error { ErrorText(error).padding(.top, 12) }
@@ -65,12 +66,13 @@ struct FileExport: View {
                 }.padding(.top, 12)
             }
         }.page().sharing($shared)
+            .task { if let repo = app.repo { accounts = (try? await repo.accounts()) ?? [] } }
     }
 
     private func export() {
         guard let repo = app.repo else { return }
         busy = true; error = nil
-        let filter = app.filter, format = format, raw = raw
+        let filter = app.filter, format = format, raw = raw && format != .csv
         Task {
             do {
                 try FileManager.default.createDirectory(at: AppModel.exports, withIntermediateDirectories: true)
@@ -89,7 +91,7 @@ struct FileExport: View {
         if let q = f.q { parts.append("“\(q)”") }
         if let d = f.direction { parts.append(S(d == .in ? "direction_in" : "direction_out")) }
         if let k = f.kind { parts.append(S(k == .pix ? "kind_pix" : "kind_refund")) }
-        if f.accountId != nil { parts.append(S("export_one_account")) }
+        if let id = f.accountId { parts.append(accounts.first { $0.id == id }?.name ?? S("export_one_account")) }
         if f.from != nil || f.to != nil { parts.append([f.from, f.to].compactMap { $0.map(Dates.day) }.joined(separator: " – ")) }
         if let m = f.minCents { parts.append("≥ " + Money.brl(m)) }
         if let m = f.maxCents { parts.append("≤ " + Money.brl(m)) }
@@ -222,7 +224,7 @@ struct EraseSheet: View {
             }
             .padding(.top, 12).page().background(Look.ground).foregroundStyle(Look.ink).navigationTitle(S("erase_title")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(S("action_cancel")) { dismiss() }.disabled(busy) } }
-        }.interactiveDismissDisabled(busy)
+        }.interactiveDismissDisabled(busy).privacyCurtain()
     }
 }
 
@@ -244,6 +246,10 @@ struct Onboarding: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            if let notice = app.notice {
+                Text(notice).font(.body15).foregroundStyle(Look.onPrimarySoft).frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12).background(Look.primarySoft, in: RoundedRectangle(cornerRadius: 10)).padding(.bottom, 12)
+            }
             if step == .choose { Color.clear.frame(height: 40) } else {
                 Button { step = .choose; error = nil } label: { Image(systemName: "chevron.left").font(.body.weight(.medium)).frame(width: 44, height: 44, alignment: .leading).contentShape(Rectangle()) }.accessibilityLabel(S("action_back"))
             }
@@ -258,7 +264,7 @@ struct Onboarding: View {
 
     private var wordmark: some View {
         // A few lines of log, the product's own picture of itself.
-        let lines = [("1b2c3d4e", "\u{2212}R$ 150,00", "almoço"), ("7f3a9c21", "+R$ 7.800,00", "salário"), ("c04e18b6", "\u{2212}R$ 920,00", "condomínio")]
+        let lines = [("1b2c3d4e", "\u{2212}R$ 150,00", S("onboarding_sample_lunch")), ("7f3a9c21", "+R$ 7.800,00", S("onboarding_sample_salary")), ("c04e18b6", "\u{2212}R$ 920,00", S("onboarding_sample_condo"))]
         return VStack(alignment: .leading, spacing: 0) {
             Text(S("app_name")).font(.mono(34, .medium)).accessibilityAddTraits(.isHeader)
             Text(S("onboarding_tagline")).font(.plex(16)).foregroundStyle(Look.muted).padding(.bottom, 20)

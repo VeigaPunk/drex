@@ -1,5 +1,6 @@
 package dev.drex.app.ui.timeline
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -93,12 +94,26 @@ import kotlinx.coroutines.flow.drop
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun TimelineScreen(onOpenEntry: (String) -> Unit, onOpenUnconfirmed: () -> Unit) {
+fun TimelineScreen(onOpenEntry: (String) -> Unit, onOpenUnconfirmed: (String?, Direction?) -> Unit) {
     val context = LocalContext.current
     val vm: TimelineViewModel = viewModel { TimelineViewModel(context.container) }
     val state by vm.state.collectAsStateWithLifecycle()
     var showFilters by rememberSaveable { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(state.filter.q != null) }
+    val closeSearch: () -> Unit = {
+        searching = false
+        if (state.filter.q != null) vm.setFilter(state.filter.copy(q = null))
+    }
+    BackHandler(enabled = searching, onBack = closeSearch)
+
+    LaunchedEffect(Unit) {
+        context.container.openFilters.collect { open ->
+            if (open) {
+                context.container.openFilters.value = false
+                showFilters = true
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -106,10 +121,7 @@ fun TimelineScreen(onOpenEntry: (String) -> Unit, onOpenUnconfirmed: () -> Unit)
                 SearchBar(
                     initial = state.filter.q.orEmpty(),
                     onQuery = { q -> vm.setFilter(state.filter.copy(q = q.ifBlank { null })) },
-                    onClose = {
-                        searching = false
-                        if (state.filter.q != null) vm.setFilter(state.filter.copy(q = null))
-                    },
+                    onClose = closeSearch,
                 )
             } else {
                 PixTopBar(title = stringResource(R.string.tab_history)) {
@@ -131,8 +143,22 @@ fun TimelineScreen(onOpenEntry: (String) -> Unit, onOpenUnconfirmed: () -> Unit)
             when {
                 state.loading -> Loading()
                 state.error != null && state.entries.isEmpty() -> ErrorState(state.error!!, onRetry = vm::retry)
-                else -> PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = vm::refresh) {
-                    TimelineList(state, vm, onOpenEntry, onOpenUnconfirmed, onEditFilters = { showFilters = true })
+                else -> Column(Modifier.fillMaxSize()) {
+                    if (state.error != null && state.entries.isNotEmpty()) {
+                        Row(
+                            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerLow).padding(start = 16.dp, end = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            ErrorText(state.error!!, Modifier.weight(1f))
+                            TextButton(onClick = vm::retry) { Text(stringResource(R.string.action_retry)) }
+                            IconButton(onClick = vm::dismissError) {
+                                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), modifier = Modifier.size(18.dp))
+                            }
+                        }
+                    }
+                    PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.weight(1f)) {
+                        TimelineList(state, vm, onOpenEntry, onOpenUnconfirmed, onEditFilters = { showFilters = true })
+                    }
                 }
             }
         }
@@ -157,7 +183,7 @@ private fun TimelineList(
     state: TimelineState,
     vm: TimelineViewModel,
     onOpenEntry: (String) -> Unit,
-    onOpenUnconfirmed: () -> Unit,
+    onOpenUnconfirmed: (String?, Direction?) -> Unit,
     onEditFilters: () -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -175,7 +201,9 @@ private fun TimelineList(
             item(key = "chips") { ActiveFilters(state.filter, state.accounts, onChange = vm::setFilter, onEdit = onEditFilters) }
         }
         if (state.openUnconfirmed > 0) {
-            item(key = "unconfirmed") { UnconfirmedBanner(state.openUnconfirmed, onOpenUnconfirmed) }
+            item(key = "unconfirmed") {
+                UnconfirmedBanner(state.openUnconfirmed, onClick = { onOpenUnconfirmed(state.filter.accountId, state.filter.direction) })
+            }
         }
         if (state.entries.isEmpty()) {
             item(key = "empty") { EmptyHistory(filtered = !state.filter.isEmpty, onClear = { vm.setFilter(PixFilter()) }) }
@@ -226,16 +254,17 @@ private fun SummaryHeader(summary: Summary?, filter: PixFilter) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(10.dp))
-        Row(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SummaryFigure(stringResource(R.string.summary_in), "+" + Money.brl(total.inCents), Ledger.colors.moneyIn, Modifier.weight(1f))
             SummaryFigure(stringResource(R.string.summary_out), "\u2212" + Money.brl(total.outCents), Ledger.colors.moneyOut, Modifier.weight(1f))
-            SummaryFigure(
-                stringResource(R.string.summary_net),
-                Money.net(total.netCents),
-                if (total.netCents >= 0) Ledger.colors.moneyIn else Ledger.colors.moneyOut,
-                Modifier.weight(1f),
-            )
         }
+        Spacer(Modifier.height(8.dp))
+        SummaryFigure(
+            stringResource(R.string.summary_net),
+            Money.net(total.netCents),
+            if (total.netCents >= 0) Ledger.colors.moneyIn else Ledger.colors.moneyOut,
+            Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -243,7 +272,7 @@ private fun SummaryHeader(summary: Summary?, filter: PixFilter) {
 private fun SummaryFigure(label: String, value: String, color: Color, modifier: Modifier) {
     Column(modifier) {
         Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = Ledger.amount.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize), color = color, maxLines = 1)
+        Text(value, style = Ledger.amount.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize), color = color)
     }
 }
 
@@ -253,6 +282,7 @@ private fun ActiveFilters(filter: PixFilter, accounts: Map<String, Account>, onC
     FlowRow(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         @Composable
         fun chip(text: String, clear: PixFilter) {
@@ -261,11 +291,14 @@ private fun ActiveFilters(filter: PixFilter, accounts: Map<String, Account>, onC
                 onClick = onEdit,
                 label = { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 trailingIcon = {
-                    Icon(
-                        Icons.Outlined.Close,
-                        contentDescription = stringResource(R.string.action_remove_filter),
-                        modifier = Modifier.size(InputChipDefaults.IconSize).clickable { onChange(clear) },
-                    )
+                    // The chip keeps its height; the tap area still reaches 48 dp around the icon.
+                    IconButton(onClick = { onChange(clear) }, modifier = Modifier.size(32.dp)) {
+                        Icon(
+                            Icons.Outlined.Close,
+                            contentDescription = stringResource(R.string.action_remove_filter),
+                            modifier = Modifier.size(InputChipDefaults.IconSize),
+                        )
+                    }
                 },
             )
         }
