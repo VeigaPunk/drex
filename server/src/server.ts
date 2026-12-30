@@ -204,15 +204,24 @@ export function createApp(options: AppOptions = {}) {
         if (!(CONNECTORS as readonly string[]).includes(String(connector))) throw new HttpError(400, "invalid_request", "Invalid connector");
         const branch = optionalString(body.branch, "branch");
         const number = optionalString(body.number, "number");
-        const duplicate = store.db.query("SELECT id FROM accounts WHERE owner_id=? AND ispb=? AND ifnull(branch,'')=ifnull(?,'') AND ifnull(number,'')=ifnull(?,'')").get(context.owner_id, ispb, branch, number);
-        if (duplicate) throw new HttpError(409, "conflict", "This bank account is already attached");
+        const label = optionalString(body.label, "label");
+        const duplicate = store.db.query("SELECT id,disconnected_at FROM accounts WHERE owner_id=? AND ispb=? AND ifnull(branch,'')=ifnull(?,'') AND ifnull(number,'')=ifnull(?,'')").get(context.owner_id, ispb, branch, number) as { id: string; disconnected_at: string | null } | null;
         const bank = participants.find((item) => item.ispb === ispb);
+        if (duplicate) {
+          if (!duplicate.disconnected_at) throw new HttpError(409, "conflict", "This bank account is already attached");
+          const reconnected = store.reconnectAccount(duplicate.id, {
+            label,
+            holder_document: holder.document,
+            connector: connector as Connector,
+          });
+          return Response.json({ ...reconnected, webhook_url: `${publicBase(request, configuredPublicUrl)}/v1/hooks/${reconnected.ingest_token}` }, { status: 201 });
+        }
         const created = store.createAccount(context.owner_id, {
           ispb,
           bank_name: bank?.name || null,
           branch,
           number,
-          label: optionalString(body.label, "label"),
+          label,
           holder_document: holder.document,
           connector: connector as Connector,
         });

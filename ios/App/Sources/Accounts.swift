@@ -83,7 +83,7 @@ struct Accounts: View {
                 Text(a.connector.title).font(.tiny).foregroundStyle(Look.onTag).padding(.horizontal, 6).padding(.vertical, 2).background(Look.tag, in: RoundedRectangle(cornerRadius: 4))
                 Text(N("pix_count", a.pixCount ?? 0)).font(.plex(13, .medium, .footnote)).monospacedDigit()
                 if let n = a.unconfirmedCount, n > 0 {
-                    NavigationLink(value: Route.unconfirmed) { Text(N("unconfirmed_count", n)).font(.plex(13, .medium, .footnote)).foregroundStyle(Look.warning) }.buttonStyle(.plain)
+                    NavigationLink(value: Route.unconfirmed) { Text(N("unconfirmed_count", n)).font(.plex(13, .medium, .footnote)).foregroundStyle(Look.warning).frame(minHeight: 44).contentShape(Rectangle()) }.buttonStyle(.plain)
                 }
             }.padding(.top, 4)
             Text(a.disconnectedAt.map { S("account_disconnected_at", Dates.dateTime($0)) } ?? a.lastIngestAt.map { S("account_last_ingest", Dates.dateTime($0)) } ?? S("account_never_ingested"))

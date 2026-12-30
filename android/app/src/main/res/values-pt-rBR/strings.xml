@@ -72,6 +72,9 @@
     <string name="onboarding_name">Nome</string>
     <string name="onboarding_admin_token">Token de administrador do servidor (opcional)</string>
     <string name="onboarding_admin_token_help">Só é necessário quando o servidor está configurado para exigi-lo.</string>
+    <string name="onboarding_sample_lunch">almoço</string>
+    <string name="onboarding_sample_salary">salário</string>
+    <string name="onboarding_sample_condo">condomínio</string>
 
     <string name="search_hint">Nome, documento, chave, nota ou id</string>
     <string name="period_all_time">Todo o período</string>
@@ -116,6 +119,8 @@
     <string name="filter_min">Mínimo</string>
     <string name="filter_max">Máximo</string>
     <string name="filter_any">Todos</string>
+    <string name="filter_amount_range_error">O valor mínimo não pode ser maior que o valor máximo</string>
+    <string name="filter_date_range_error">A data inicial não pode ser depois da data final</string>
     <string name="direction_in">Entrada</string>
     <string name="direction_out">Saída</string>
     <string name="kind_pix">Pix</string>
@@ -148,7 +153,11 @@
     <string name="field_direction">Sentido</string>
     <string name="field_kind">Tipo</string>
     <string name="field_amount">Valor</string>
-    <string name="field_amount_cents">%1$d centavos</string>
+    <plurals name="field_amount_cents">
+        <item quantity="one">%1$d centavo</item>
+        <item quantity="many">%1$d centavos</item>
+        <item quantity="other">%1$d centavos</item>
+    </plurals>
     <string name="field_occurred_at">Data</string>
     <string name="field_counterparty">Contraparte</string>
     <string name="field_document">Documento</string>
@@ -184,11 +193,12 @@
     <string name="rotate_title">Trocar o token de ingestão?</string>
     <string name="rotate_body">O token e a URL de webhook atuais de %1$s param de funcionar na hora. Tudo que alimenta esta conta precisa dos novos.</string>
     <string name="disconnect_title">Desconectar %1$s?</string>
-    <string name="disconnect_body">O token de ingestão deixa de funcionar. Escolha o que acontece com os lançamentos já registrados.</string>
+    <string name="disconnect_body">O token de ingestão deixa de funcionar. Escolha o que acontece com os lançamentos já registrados. Se mantê-los, você poderá reconectar a conta depois.</string>
     <string name="disconnect_keep">Desconectar (manter histórico)</string>
     <string name="disconnect_purge">Desconectar e apagar os lançamentos desta conta</string>
     <string name="purge_title">Apagar %1$s?</string>
     <string name="purge_body">Isto apaga do servidor a conta com seus %1$s e %2$s. Não é possível desfazer.</string>
+    <string name="action_reconnect">Reconectar</string>
 
     <string name="connect_title">Conectar uma conta</string>
     <string name="connect_bank">Instituição</string>
@@ -237,6 +247,7 @@
     <string name="format_sqlite">Um banco de dados independente para consultar com sqlite3.</string>
     <string name="export_include_raw">Incluir conteúdos originais</string>
     <string name="export_include_raw_help">Texto dos comprovantes e mensagens de origem, como recebidos</string>
+    <string name="export_include_raw_csv">Textos de comprovantes e mensagens de origem são incluídos só em arquivos JSON, JSONL e SQLite</string>
     <string name="export_filters">Filtros</string>
     <string name="export_whole_history">Todo o histórico</string>
     <string name="export_one_account">uma conta</string>
@@ -302,6 +313,7 @@
     <string name="share_review_note">Nada é salvo antes de você conferir o que foi lido na próxima tela.</string>
     <string name="share_read_action">Ler comprovante</string>
     <string name="share_save_action">Salvar no histórico</string>
+    <string name="share_save_failed">Não foi possível salvar: %1$s</string>
     <string name="share_open_history">Abrir histórico</string>
     <string name="share_pdf_note">O texto é lido neste celular; o arquivo não é enviado.</string>
     <string name="share_pdf_locked">Este PDF é protegido por senha. Compartilhe uma cópia sem senha ou uma captura de tela do comprovante.</string>

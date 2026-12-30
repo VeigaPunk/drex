@@ -180,7 +180,7 @@ Same-owner rule ("same attached sender"):
 - `DELETE /v1/tokens/{id}` → `204` *(owner)*; `404` for anything that is not one of the owner's `read` tokens.
 
 ### Accounts
-- `POST /v1/accounts` `{"ispb","branch"?,"number"?,"label"?,"holder_document","connector"?}` → `201 {"account":Account,"ingest_token":"drx_ingest_…","webhook_url":"<public_url>/v1/hooks/<ingest_token>"}` *(owner)*. `ispb` must be 8 digits. `bank_name` is resolved from the participant list (an ISPB not in the list is allowed; `bank_name` is then `null`). `409 conflict` on a repeated `(ispb, branch, number)`.
+- `POST /v1/accounts` `{"ispb","branch"?,"number"?,"label"?,"holder_document","connector"?}` → `201 {"account":Account,"ingest_token":"drx_ingest_…","webhook_url":"<public_url>/v1/hooks/<ingest_token>"}` *(owner)*. `ispb` must be 8 digits. `bank_name` is resolved from the participant list (an ISPB not in the list is allowed; `bank_name` is then `null`). `409 conflict` on a repeated `(ispb, branch, number)` that is still connected. If that account was disconnected with history kept, posting the same identity reconnects it instead: same `id` and entries, `disconnected_at` cleared, `label` (when given), `holder_document` and `connector` updated, and a fresh `ingest_token` (the old ingest token stays invalid).
 - `GET /v1/accounts` → `{"items":[Account]}` *(owner, read)*
 - `POST /v1/accounts/{id}/rotate-token` → `{"ingest_token","webhook_url"}` *(owner)*
 - `DELETE /v1/accounts/{id}` → `204`. Disconnects: revokes the ingest token and sets `disconnected_at`. History stays. With `?purge=1` the account itself, its history entries and its unconfirmed entries are erased instead, physically, as for owner erasure. *(owner)*

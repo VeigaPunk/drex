@@ -53,7 +53,7 @@ object Money {
         }
         val value = normalized.toBigDecimalOrNull() ?: return null
         if (value.signum() < 0 || value.scale() > 2) return null
-        return value.movePointRight(2).longValueExact()
+        return runCatching { value.movePointRight(2).longValueExact() }.getOrNull()
     }
 
     /** Centavos → the editable form `150,00`. */

@@ -124,9 +124,9 @@ private fun Wordmark() {
     Spacer(Modifier.height(20.dp))
     // A few lines of log, the product's own picture of itself.
     val lines = listOf(
-        Triple("1b2c3d4e", "\u2212R$ 150,00", "almoço"),
-        Triple("7f3a9c21", "+R$ 7.800,00", "salário"),
-        Triple("c04e18b6", "\u2212R$ 920,00", "condomínio"),
+        Triple("1b2c3d4e", "\u2212R$ 150,00", stringResource(R.string.onboarding_sample_lunch)),
+        Triple("7f3a9c21", "+R$ 7.800,00", stringResource(R.string.onboarding_sample_salary)),
+        Triple("c04e18b6", "\u2212R$ 920,00", stringResource(R.string.onboarding_sample_condo)),
     )
     Surface(
         shape = MaterialTheme.shapes.medium,

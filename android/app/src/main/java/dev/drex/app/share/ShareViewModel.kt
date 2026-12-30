@@ -14,11 +14,13 @@ import dev.drex.app.model.Direction
 import dev.drex.app.model.IngestItemResult
 import dev.drex.app.model.IngestStatus
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** One shared receipt through the flow: read → (OCR) → dry run → review → save. */
 data class ShareItem(
@@ -91,7 +93,9 @@ class ShareViewModel(app: Application) : AndroidViewModel(app) {
                 _state.update { it.copy(phase = SharePhase.Nothing) }
                 return@launch
             }
-            val previews = items.map { s -> ShareItem(s, preview = (s as? Shared.Image)?.let { ReceiptReader.decode(it.bytes) }) }
+            val previews = withContext(Dispatchers.IO) {
+                items.map { s -> ShareItem(s, preview = (s as? Shared.Image)?.let { ReceiptReader.decode(it.bytes) }) }
+            }
             _state.update { it.copy(phase = SharePhase.Choose, items = previews) }
             loadAccounts()
         }
@@ -176,10 +180,10 @@ class ShareViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun dryRun(repo: PixRepository, accountId: String, direction: Direction?, item: ShareItem): ShareItem =
         try {
             val response = repo.ingestReceipt(accountId, item.payload!!, direction, dryRun = true)
-            item.copy(check = response.results.firstOrNull(), checkError = null)
+            item.copy(check = response.results.firstOrNull(), checkError = null, saveError = null)
         } catch (e: Exception) {
             if (e is CancellationException) throw e
-            item.copy(check = null, checkError = e)
+            item.copy(check = null, checkError = e, saveError = null)
         }
 
     fun save() {
@@ -189,21 +193,22 @@ class ShareViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(phase = SharePhase.Saving) }
         viewModelScope.launch {
             val saved = s.items.map { item ->
-                if (!item.savable) return@map item
+                if (!item.savable || item.saved != null) return@map item
                 try {
                     val r = repo.ingestReceipt(accountId, item.payload!!, item.direction ?: s.direction, dryRun = false)
-                    item.copy(saved = r.results.firstOrNull())
+                    item.copy(saved = r.results.firstOrNull(), saveError = null)
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     item.copy(saveError = e)
                 }
             }
             if (saved.any { it.saved != null }) container.historyVersion.value++
-            _state.update { it.copy(phase = SharePhase.Done, items = saved) }
+            val phase = if (saved.none { it.savable && it.saved == null }) SharePhase.Done else SharePhase.Review
+            _state.update { it.copy(phase = phase, items = saved) }
         }
     }
 
     fun backToChoose() = _state.update {
-        it.copy(phase = SharePhase.Choose, items = it.items.map { i -> i.copy(check = null, checkError = null, payload = null, direction = null) })
+        it.copy(phase = SharePhase.Choose, items = it.items.map { i -> i.copy(check = null, checkError = null, saveError = null, payload = null, direction = null) })
     }
 }

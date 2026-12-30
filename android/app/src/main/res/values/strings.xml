@@ -40,6 +40,7 @@
     <string name="action_revoke">Revoke</string>
     <string name="action_rotate">Rotate</string>
     <string name="action_rotate_token">Rotate ingest token</string>
+    <string name="action_reconnect">Reconnect</string>
     <string name="action_search">Search</string>
     <string name="action_share">Share</string>
     <string name="action_share_text">Share as text</string>
@@ -81,6 +82,9 @@
     <string name="onboarding_name">Name</string>
     <string name="onboarding_admin_token">Server admin token (optional)</string>
     <string name="onboarding_admin_token_help">Needed only when the server is set up to require it.</string>
+    <string name="onboarding_sample_lunch">lunch</string>
+    <string name="onboarding_sample_salary">salary</string>
+    <string name="onboarding_sample_condo">condo fee</string>
 
     <!-- History -->
     <string name="search_hint">Name, document, key, note or id</string>
@@ -124,6 +128,8 @@
     <string name="filter_min">Minimum</string>
     <string name="filter_max">Maximum</string>
     <string name="filter_any">Any</string>
+    <string name="filter_amount_range_error">Minimum amount cannot be higher than maximum amount</string>
+    <string name="filter_date_range_error">From date cannot be after To date</string>
     <string name="direction_in">In</string>
     <string name="direction_out">Out</string>
     <string name="kind_pix">Pix</string>
@@ -157,7 +163,10 @@
     <string name="field_direction">Direction</string>
     <string name="field_kind">Kind</string>
     <string name="field_amount">Amount</string>
-    <string name="field_amount_cents">%1$d centavos</string>
+    <plurals name="field_amount_cents">
+        <item quantity="one">%1$d cent</item>
+        <item quantity="other">%1$d cents</item>
+    </plurals>
     <string name="field_occurred_at">Date</string>
     <string name="field_counterparty">Counterparty</string>
     <string name="field_document">Document</string>
@@ -195,7 +204,7 @@
     <string name="rotate_title">Rotate the ingest token?</string>
     <string name="rotate_body">The current token and webhook URL of %1$s stop working right away. Anything that feeds this account needs the new ones.</string>
     <string name="disconnect_title">Disconnect %1$s?</string>
-    <string name="disconnect_body">Its ingest token stops working. Choose what happens to the entries already recorded.</string>
+    <string name="disconnect_body">Its ingest token stops working. Choose what happens to the entries already recorded. If you keep them, you can reconnect the account later.</string>
     <string name="disconnect_keep">Disconnect (keep history)</string>
     <string name="disconnect_purge">Disconnect and erase this account\'s entries</string>
     <string name="purge_title">Erase %1$s?</string>
@@ -251,6 +260,7 @@
     <string name="format_sqlite">A standalone database file to query with sqlite3.</string>
     <string name="export_include_raw">Include original payloads</string>
     <string name="export_include_raw_help">Receipt text and source messages, as received</string>
+    <string name="export_include_raw_csv">Receipt text and source messages are included in JSON, JSONL and SQLite files only</string>
     <string name="export_filters">Filters</string>
     <string name="export_whole_history">The whole history</string>
     <string name="export_one_account">one account</string>
@@ -318,6 +328,7 @@
     <string name="share_review_note">Nothing is saved until you check what was read on the next screen.</string>
     <string name="share_read_action">Read receipt</string>
     <string name="share_save_action">Save to history</string>
+    <string name="share_save_failed">Could not save: %1$s</string>
     <string name="share_open_history">Open history</string>
     <string name="share_pdf_note">The text is read on this phone; the file is not uploaded.</string>
     <string name="share_pdf_locked">This PDF is password-protected. Share an unprotected copy, or a screenshot of the receipt.</string>

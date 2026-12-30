@@ -56,15 +56,27 @@ final class AppModel: ObservableObject {
     @Published var filter = PixFilter()
     @Published var reveal: Reveal?
     @Published var tab = Tab.history
+    /// One-shot request from Export's Edit button for Timeline to open its filter sheet.
+    @Published var openFilters = false
     @Published var historyPath: [Route] = []
     @Published var accountsPath: [Route] = []
     /// Raised when something other than History changes the history.
     @Published private(set) var version = 0
     @Published var receipt: ReceiptFlow?
+    /// Shown on Onboarding when a receipt arrived before there was somewhere to save it.
+    @Published var notice: String?
+    private var pendingReceipt: Reader.Input?
 
     init() {
         // Exported files do not outlive the session they were shared in.
         try? FileManager.default.removeItem(at: Self.exports)
+        // Receipts that iOS copied into Inbox for us are read once, never kept.
+        if let inbox = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("Inbox", isDirectory: true),
+           let files = try? FileManager.default.contentsOfDirectory(at: inbox, includingPropertiesForKeys: [.isRegularFileKey]) {
+            for file in files where (try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-fresh") { sessions.clear() }
         #endif
@@ -79,16 +91,44 @@ final class AppModel: ObservableObject {
         try sessions.save(base, token)
         enter(NetworkRepository(baseUrl: base, token: token))
     }
-    private func enter(_ r: PixRepository) { reset(); repo = r }
+    private func enter(_ r: PixRepository) {
+        reset()
+        repo = r
+        // Next turn: History's tabs are on screen, and a new owner has had its token screen set.
+        Task { [weak self] in self?.openPendingReceipt() }
+    }
     func signOut() { sessions.clear(); reset(); repo = nil }
-    private func reset() { filter = PixFilter(); reveal = nil; receipt = nil; historyPath = []; accountsPath = []; tab = .history }
+    private func reset() { filter = PixFilter(); reveal = nil; receipt = nil; notice = nil; historyPath = []; accountsPath = []; tab = .history }
 
     /// A file that another app opened here.
     func open(_ url: URL) {
-        guard repo != nil else { return }
+        guard repo != nil else {
+            notice = S("share_not_signed_in")
+            Task { [weak self] in
+                let input = try? await Task.detached { try Reader.open(url) }.value
+                ReceiptFlow.discardInboxCopy(url)
+                guard let self else { return }
+                if let input {
+                    pendingReceipt = input
+                    openPendingReceipt()
+                } else {
+                    notice = S("share_read_failed")
+                }
+            }
+            return
+        }
         let flow = ReceiptFlow(self)
         receipt = flow
         flow.take(file: url)
+    }
+
+    /// Opens a receipt that arrived before sign-in, once there is a history to save it into.
+    func openPendingReceipt() {
+        guard repo != nil, reveal == nil, receipt == nil, let input = pendingReceipt else { return }
+        pendingReceipt = nil
+        let flow = ReceiptFlow(self)
+        receipt = flow
+        flow.open(input)
     }
 }
 
@@ -100,22 +140,15 @@ struct DrexApp: App {
 
 struct Root: View {
     @EnvironmentObject private var app: AppModel
-    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         Group {
             if app.repo == nil { Onboarding() } else { tabs }
         }
-        .fullScreenCover(item: $app.reveal) { RevealScreen(reveal: $0).environmentObject(app).tint(Look.primary).overlay { curtain } }
-        .overlay { curtain }
+        .fullScreenCover(item: $app.reveal) { RevealScreen(reveal: $0).environmentObject(app).tint(Look.primary).privacyCurtain() }
+        .privacyCurtain()
+        .onChange(of: app.reveal != nil) { if app.reveal == nil { app.openPendingReceipt() } }
         .onOpenURL { app.open($0) }
-    }
-
-    /// Money and tokens stay out of the picture that iOS keeps for the app switcher.
-    @ViewBuilder private var curtain: some View {
-        if phase == .background || (phase == .inactive && (app.reveal != nil || app.repo == nil)) {
-            Look.ground.ignoresSafeArea().overlay(Text(S("app_name")).font(.mono(34, .medium)).foregroundStyle(Look.ink))
-        }
     }
 
     private var tabs: some View {

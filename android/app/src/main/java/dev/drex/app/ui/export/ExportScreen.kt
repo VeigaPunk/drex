@@ -57,6 +57,7 @@ import dev.drex.app.Reveal
 import dev.drex.app.container
 import dev.drex.app.format.Dates
 import dev.drex.app.format.Money
+import dev.drex.app.model.Account
 import dev.drex.app.model.Direction
 import dev.drex.app.model.ExportFormat
 import dev.drex.app.model.Kind
@@ -69,6 +70,7 @@ import dev.drex.app.ui.components.PixTopBar
 import dev.drex.app.ui.components.SectionLabel
 import dev.drex.app.ui.components.rememberRepository
 import dev.drex.app.ui.theme.Ledger
+import dev.drex.app.ui.timeline.accountName
 import kotlinx.coroutines.launch
 import java.io.File
 import java.time.LocalDateTime
@@ -102,6 +104,9 @@ private fun FileExport(onEditFilters: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Throwable?>(null) }
     var last by remember { mutableStateOf<File?>(null) }
+    var accounts by remember { mutableStateOf<List<Account>>(emptyList()) }
+
+    LaunchedEffect(repo) { accounts = runCatching { repo.accounts() }.getOrDefault(emptyList()) }
 
     Column(
         Modifier
@@ -115,7 +120,7 @@ private fun FileExport(onEditFilters: () -> Unit) {
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .selectable(selected = format == f, onClick = { format = f }, role = Role.RadioButton)
+                        .selectable(selected = format == f, onClick = { format = f; if (f == ExportFormat.CSV) includeRaw = false }, role = Role.RadioButton)
                         .padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -145,12 +150,12 @@ private fun FileExport(onEditFilters: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.export_include_raw), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        stringResource(R.string.export_include_raw_help),
+                        stringResource(if (format == ExportFormat.CSV) R.string.export_include_raw_csv else R.string.export_include_raw_help),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(checked = includeRaw, onCheckedChange = { includeRaw = it })
+                Switch(checked = includeRaw, onCheckedChange = { includeRaw = it }, enabled = format != ExportFormat.CSV)
             }
         }
 
@@ -158,7 +163,7 @@ private fun FileExport(onEditFilters: () -> Unit) {
         LedgerCard {
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    describeFilter(filter),
+                    describeFilter(filter, accounts),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -176,7 +181,7 @@ private fun FileExport(onEditFilters: () -> Unit) {
                     try {
                         val stamp = LocalDateTime.now(dev.drex.app.format.SAO_PAULO).format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
                         val file = File(exportDir(context), "drex-$stamp.${format.extension}")
-                        repo.export(filter, format, includeRaw, file)
+                        repo.export(filter, format, includeRaw && format != ExportFormat.CSV, file)
                         last = file
                         shareFile(context, file, format.mime)
                     } catch (e: Exception) {
@@ -225,13 +230,16 @@ fun shareFile(context: Context, file: File, mime: String) {
 }
 
 @Composable
-private fun describeFilter(f: PixFilter): String {
+private fun describeFilter(f: PixFilter, accounts: List<Account>): String {
     if (f.isEmpty) return stringResource(R.string.export_whole_history)
     val parts = buildList {
         f.q?.let { add("“$it”") }
         f.direction?.let { add(stringResource(if (it == Direction.IN) R.string.direction_in else R.string.direction_out)) }
         f.kind?.let { add(stringResource(if (it == Kind.PIX) R.string.kind_pix else R.string.kind_refund)) }
-        f.accountId?.let { add(stringResource(R.string.export_one_account)) }
+        f.accountId?.let { id ->
+            val account = accounts.firstOrNull { it.id == id }
+            add(if (account != null) accountName(account) else stringResource(R.string.export_one_account))
+        }
         if (f.from != null || f.to != null) add(listOfNotNull(f.from?.let(Dates::day), f.to?.let(Dates::day)).joinToString(" – "))
         f.minCents?.let { add("≥ " + Money.brl(it)) }
         f.maxCents?.let { add("≤ " + Money.brl(it)) }

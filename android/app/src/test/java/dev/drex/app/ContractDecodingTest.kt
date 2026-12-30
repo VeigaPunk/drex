@@ -27,13 +27,18 @@ import dev.drex.app.model.Summary
 import dev.drex.app.model.TokenList
 import dev.drex.app.model.UnconfirmedEntry
 import dev.drex.app.model.UnconfirmedPage
+import com.sun.net.httpserver.HttpServer
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
+import java.net.InetSocketAddress
 import java.time.Instant
 
 /**
@@ -394,5 +399,66 @@ class ContractDecodingTest {
         }
         val taken = NetworkRepository.errorFrom(409, """{"error":{"code":"conflict","message":"document exists","details":{}}}""")
         assertEquals("conflict", NetworkRepository.ownerCreationError(taken).code)
+    }
+
+    @Test
+    fun malformedTimestampsThrowSerializationException() {
+        val badEntry = pixEntryJson.replace("\"2026-12-07T18:12:03Z\"", "\"not-a-date\"")
+        try {
+            DrexJson.decodeFromString(PixPage.serializer(), """{"items":[$badEntry],"next_cursor":null}""")
+            fail("expected SerializationException for bad page timestamp")
+        } catch (e: SerializationException) {
+            // mapped to invalid_response by NetworkRepository
+        }
+        try {
+            DrexJson.decodeFromString(PixDetailEnvelope.serializer(), """{"entries":[$badEntry]}""").details()
+            fail("expected SerializationException for bad detail timestamp")
+        } catch (e: SerializationException) {
+            // mapped to invalid_response by NetworkRepository.pixDetail
+        }
+    }
+
+    @Test
+    fun detailEmptyOrMalformedEntriesAreInvalidResponses() {
+        assertInvalidResponse("""{"entries":[]}""") { it.pixDetail("1b2c3d") }
+        val missingId = pixEntryJson.replace("\"e2e_id\":\"E18236120202612071812s0a1b2c3d4e\",", "")
+        assertInvalidResponse("""{"entries":[$missingId]}""") { it.pixDetail("1b2c3d") }
+        val badTime = pixEntryJson.replace("\"2026-12-07T18:12:03Z\"", "\"not-a-date\"")
+        assertInvalidResponse("""{"entries":[$badTime]}""") { it.pixDetail("1b2c3d") }
+        assertInvalidResponse("""{"entries":[{"e2e_id":123}]}""") { it.pixDetail("1b2c3d") }
+
+        // Top-level INSTANT fields go through decode() and must map to invalid_response too.
+        assertInvalidResponse("""{"id":"own_1","document":"12345678909","document_type":"cpf","name":"A","created_at":"not-a-date"}""") { it.owner() }
+
+        val one = withNetwork("""{"entries":[${pixEntryJson.trimEnd('}')},"account":{"id":"acc_1"}}]}""") { it.pixDetail("1b2c3d") }
+        assertEquals(1, one.size)
+        assertEquals("acc_1", one[0].account?.id)
+    }
+
+    private fun assertInvalidResponse(body: String, block: suspend (NetworkRepository) -> Unit) {
+        try {
+            withNetwork(body, block)
+            fail("expected invalid_response ApiException")
+        } catch (e: ApiException) {
+            assertEquals("invalid_response", e.code)
+            assertEquals(200, e.status)
+        }
+    }
+
+    private fun <T> withNetwork(body: String, block: suspend (NetworkRepository) -> T): T {
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/") { exchange ->
+            val bytes = body.toByteArray(Charsets.UTF_8)
+            exchange.responseHeaders.add("Content-Type", "application/json")
+            exchange.responseHeaders.add("Connection", "close")
+            exchange.sendResponseHeaders(200, bytes.size.toLong())
+            exchange.responseBody.use { it.write(bytes) }
+        }
+        server.start()
+        try {
+            return runBlocking { block(NetworkRepository("http://127.0.0.1:${server.address.port}", "token")) }
+        } finally {
+            server.stop(0)
+        }
     }
 }

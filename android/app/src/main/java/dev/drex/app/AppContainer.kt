@@ -7,6 +7,7 @@ import dev.drex.app.data.PixRepository
 import dev.drex.app.data.SampleRepository
 import dev.drex.app.data.Session
 import dev.drex.app.data.SessionStore
+import dev.drex.app.model.Account
 import dev.drex.app.model.PixFilter
 import dev.drex.app.model.Connector
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,8 +38,8 @@ sealed interface Reveal {
 class AppContainer(context: Context) {
     val sessions = SessionStore(context)
 
-    /** One sample dataset per process, so the share target and the app see the same entries. */
-    private val sample by lazy { SampleRepository() }
+    /** One sample dataset per session, so the share target and the app see the same entries until sign-out. */
+    private var sample: SampleRepository? = null
 
     private val _repository = MutableStateFlow(sessions.load()?.let(::repositoryFor))
     val repository: StateFlow<PixRepository?> = _repository.asStateFlow()
@@ -52,6 +53,12 @@ class AppContainer(context: Context) {
     /** Bumped when something outside the timeline (a shared receipt, a new account) changes the history. */
     val historyVersion = MutableStateFlow(0)
 
+    /** One-shot prefill for Connect when reconnecting a disconnected account from its card. */
+    var reconnectAccount: Account? = null
+
+    /** One-shot request from Export's Edit button for Timeline to open its filter sheet. */
+    val openFilters = MutableStateFlow(false)
+
     fun signIn(session: Session) {
         sessions.save(session)
         filter.value = PixFilter()
@@ -60,13 +67,15 @@ class AppContainer(context: Context) {
 
     fun signOut() {
         sessions.clear()
+        sample = null
+        reconnectAccount = null
         filter.value = PixFilter()
         reveal.value = null
         _repository.value = null
     }
 
     private fun repositoryFor(session: Session): PixRepository = when (session) {
-        Session.Sample -> sample
+        Session.Sample -> sample ?: SampleRepository().also { sample = it }
         is Session.Remote -> NetworkRepository(session.baseUrl, session.token)
     }
 }

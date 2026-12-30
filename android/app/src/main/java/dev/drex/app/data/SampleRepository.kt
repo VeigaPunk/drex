@@ -84,8 +84,20 @@ class SampleRepository(private val clock: () -> Instant = Instant::now) : PixRep
         if (holder != state.owner.document) {
             throw ApiException(422, "holder_mismatch", "holder_document must be the owner's own CPF")
         }
-        if (state.accounts.any { it.ispb == request.ispb && it.branch == request.branch && it.number == request.number }) {
-            throw ApiException(409, "conflict", "An account with this bank, branch and number already exists")
+        val existing = state.accounts.firstOrNull { it.ispb == request.ispb && it.branch == request.branch && it.number == request.number }
+        if (existing != null) {
+            if (existing.disconnectedAt == null) {
+                throw ApiException(409, "conflict", "An account with this bank, branch and number already exists")
+            }
+            val updated = existing.copy(
+                label = request.label ?: existing.label,
+                holderDocument = holder,
+                connector = request.connector ?: Connector.API,
+                disconnectedAt = null,
+            )
+            state.accounts[state.accounts.indexOf(existing)] = updated
+            val token = "drx_ingest_" + randomId(32)
+            return@io CreatedAccount(withStats(updated), token, "$baseUrl/v1/hooks/$token")
         }
         val account = Account(
             id = "acc_" + randomId(16),

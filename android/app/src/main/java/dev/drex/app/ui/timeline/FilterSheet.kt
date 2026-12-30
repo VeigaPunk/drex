@@ -146,6 +146,22 @@ fun FilterSheet(filter: PixFilter, accounts: List<Account>, onApply: (PixFilter)
                 DateButton(stringResource(R.string.filter_to), draft.to, Modifier.weight(1f)) { picking = "to" }
             }
 
+            val min = Money.parseReais(minText)
+            val max = Money.parseReais(maxText)
+            val amountInvalid = (minText.isNotBlank() && min == null) || (maxText.isNotBlank() && max == null)
+            val amountInverted = min != null && max != null && min > max
+            val from = draft.from
+            val to = draft.to
+            val dateInverted = from != null && to != null && from > to
+            if (dateInverted) {
+                Text(
+                    stringResource(R.string.filter_date_range_error),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+
             SectionLabel(stringResource(R.string.filter_amount))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -154,7 +170,7 @@ fun FilterSheet(filter: PixFilter, accounts: List<Account>, onApply: (PixFilter)
                     label = { Text(stringResource(R.string.filter_min)) },
                     prefix = { Text("R$ ") },
                     singleLine = true,
-                    isError = minText.isNotBlank() && Money.parseReais(minText) == null,
+                    isError = minText.isNotBlank() && min == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f),
                 )
@@ -164,9 +180,17 @@ fun FilterSheet(filter: PixFilter, accounts: List<Account>, onApply: (PixFilter)
                     label = { Text(stringResource(R.string.filter_max)) },
                     prefix = { Text("R$ ") },
                     singleLine = true,
-                    isError = maxText.isNotBlank() && Money.parseReais(maxText) == null,
+                    isError = maxText.isNotBlank() && max == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f),
+                )
+            }
+            if (amountInverted) {
+                Text(
+                    stringResource(R.string.filter_amount_range_error),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
 
@@ -181,8 +205,9 @@ fun FilterSheet(filter: PixFilter, accounts: List<Account>, onApply: (PixFilter)
                     modifier = Modifier.weight(1f),
                 ) { Text(stringResource(R.string.action_clear_filters)) }
                 Button(
+                    enabled = !amountInvalid && !amountInverted && !dateInverted,
                     onClick = {
-                        onApply(draft.copy(minCents = Money.parseReais(minText), maxCents = Money.parseReais(maxText)))
+                        onApply(draft.copy(minCents = min, maxCents = max))
                     },
                     modifier = Modifier.weight(1f),
                 ) { Text(stringResource(R.string.action_apply)) }

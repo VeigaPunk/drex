@@ -315,6 +315,18 @@ export class Store {
     })();
   }
 
+  reconnectAccount(accountId: string, values: {
+    label: string | null; holder_document: string; connector: Connector;
+  }): { account: Account; ingest_token: string } {
+    return this.db.transaction(() => {
+      this.db.run("UPDATE accounts SET disconnected_at=NULL,label=COALESCE(?,label),holder_document=?,connector=? WHERE id=?",
+        [values.label, values.holder_document, values.connector, accountId]);
+      const secret = this.rotateToken(accountId);
+      const { owner_id: _internal, ...account } = this.account(accountId)!;
+      return { account, ingest_token: secret };
+    })();
+  }
+
   private closestHistory(unconfirmed: UnconfirmedRow): string | null {
     const day = dayAround(unconfirmed.occurred_ms);
     return closest(unconfirmed, this.db.query(`SELECT p.e2e_id AS ref,p.occurred_ms,p.counterparty_document FROM pix p

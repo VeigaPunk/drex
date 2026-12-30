@@ -41,8 +41,16 @@ public actor SampleRepository: PixRepository {
     public func createAccount(_ new: NewAccount) async throws -> CreatedAccount {
         try await pause()
         guard new.holderDocument == state.owner.document else { throw ApiError(422, "holder_mismatch", "holder_document must be the owner's own CPF") }
-        guard !state.accounts.contains(where: { $0.ispb == new.ispb && $0.branch == new.branch && $0.number == new.number }) else {
-            throw ApiError(409, "conflict", "An account with this bank, branch and number already exists")
+        if let i = state.accounts.firstIndex(where: { $0.ispb == new.ispb && $0.branch == new.branch && $0.number == new.number }) {
+            guard state.accounts[i].disconnectedAt != nil else {
+                throw ApiError(409, "conflict", "An account with this bank, branch and number already exists")
+            }
+            state.accounts[i].disconnectedAt = nil
+            state.accounts[i].label = new.label ?? state.accounts[i].label
+            state.accounts[i].holderDocument = new.holderDocument
+            state.accounts[i].connector = new.connector ?? .api
+            let c = credentials()
+            return CreatedAccount(account: withStats(state.accounts[i]), ingestToken: c.ingestToken, webhookUrl: c.webhookUrl)
         }
         let a = Account(id: "acc_" + freshId(16), ispb: new.ispb, bankName: Self.banks.first { $0.ispb == new.ispb }?.name, branch: new.branch,
                         number: new.number, label: new.label, holderDocument: new.holderDocument, connector: new.connector ?? .api, createdAt: clock())

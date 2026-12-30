@@ -84,6 +84,8 @@ struct Timeline: View {
             }
         }
         .sheet(isPresented: $filtering) { FilterSheet(accounts: oldestFirst).environmentObject(app).tint(Look.primary) }
+        .onAppear { if app.openFilters { app.openFilters = false; filtering = true } }
+        .onChange(of: app.openFilters) { if app.openFilters { app.openFilters = false; filtering = true } }
         .task(id: query) {
             let q = query.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
             guard q != app.filter.q else { return }
@@ -107,6 +109,14 @@ struct Timeline: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0, pinnedViews: .sectionHeaders) {
                 header
+                if let e = model.error, !model.entries.isEmpty {
+                    HStack(spacing: 8) {
+                        ErrorText(e)
+                        Button(S("action_retry")) { Task { await load(again: true) } }.font(.plex(14, .medium)).fixedSize(horizontal: true, vertical: false).frame(minHeight: 44)
+                        Button { model.error = nil } label: { Image(systemName: "xmark").font(.caption).frame(width: 44, height: 44).contentShape(Rectangle()) }
+                            .accessibilityLabel(S("action_close"))
+                    }.padding(.horizontal, 16)
+                }
                 if !app.filter.isEmpty { chips }
                 if model.open > 0 { banner }
                 if model.entries.isEmpty { empty }
@@ -165,8 +175,8 @@ struct Timeline: View {
         return Flow(gap: 6) {
             ForEach(list, id: \.0) { text, clear in
                 HStack(spacing: 0) {
-                    Button { filtering = true } label: { Text(text).lineLimit(1).padding(.leading, 12).frame(minHeight: 34) }
-                    Button { clear(&app.filter) } label: { Image(systemName: "xmark").font(.caption2.bold()).frame(width: 34, height: 34).contentShape(Rectangle()) }
+                    Button { filtering = true } label: { Text(text).lineLimit(1).padding(.leading, 12).frame(minHeight: 44) }
+                    Button { clear(&app.filter) } label: { Image(systemName: "xmark").font(.caption2.bold()).frame(width: 44, height: 44).contentShape(Rectangle()) }
                         .accessibilityLabel(S("action_remove_filter") + " " + text)
                 }.buttonStyle(.plain).font(.plex(13, .medium, .footnote)).foregroundStyle(Look.onPrimarySoft).background(Look.primarySoft, in: RoundedRectangle(cornerRadius: 8))
             }
@@ -205,7 +215,7 @@ struct Timeline: View {
         Group {
             if model.more { ProgressView() } else if let e = model.moreError {
                 VStack { ErrorText(e); Button(S("action_retry"), action: more) }
-            } else if model.cursor == nil, !model.entries.isEmpty { Text(S("end_of_history")).font(.mono(12)).foregroundStyle(Look.faint) }
+            } else if model.cursor == nil, !model.entries.isEmpty { Text(S("end_of_history")).font(.mono(12)).foregroundStyle(Look.muted) }
         }.frame(maxWidth: .infinity, minHeight: 24).padding(.vertical, 20)
     }
 }
@@ -228,7 +238,7 @@ struct EntryRow: View {
             }.frame(width: 36)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 8) {
-                    Text(entry.shortId).font(.mono()).foregroundStyle(Look.idFree).fixedSize()
+                    Text(entry.shortId).font(.mono()).foregroundStyle(Look.idFree).lineLimit(1)
                     Text(entry.who ?? S("counterparty_unknown")).font(.plex(14)).lineLimit(1)
                     if entry.kind == .refund { Text(S("kind_refund")).font(.tiny).foregroundStyle(Look.refund).fixedSize() }
                 }
@@ -237,7 +247,7 @@ struct EntryRow: View {
                     if entry.source == .receiptOcr { OcrMarker() }
                 }
             }.padding(.vertical, 9).frame(maxWidth: .infinity, alignment: .leading)
-            amountText(entry.amountCents, entry.direction).padding(.leading, 12)
+            amountText(entry.amountCents, entry.direction).layoutPriority(1).padding(.leading, 12)
         }
         .padding(.trailing, 16).frame(minHeight: 58).fixedSize(horizontal: false, vertical: true).contentShape(Rectangle()).accessibilityElement(children: .combine)
     }
@@ -290,6 +300,7 @@ struct FilterSheet: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel(S("action_close")) } }
         }
         .onAppear { draft = app.filter; min = draft.minCents.map(Money.input) ?? ""; max = draft.maxCents.map(Money.input) ?? "" }
+        .privacyCurtain()
     }
 
     private func bad(_ s: String) -> Bool { !s.trimmingCharacters(in: .whitespaces).isEmpty && Money.parse(s) == nil }
@@ -306,7 +317,7 @@ struct FilterSheet: View {
             if let d = day.wrappedValue {
                 DatePicker(label, selection: Binding { d.at(12) } set: { day.wrappedValue = Day($0) }, displayedComponents: .date).labelsHidden()
                     .environment(\.timeZone, saoPaulo).accessibilityLabel(label)
-                Button { day.wrappedValue = nil } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Look.faint).frame(width: 32, height: 44) }
+                Button { day.wrappedValue = nil } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Look.muted).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .buttonStyle(.plain).accessibilityLabel(S("action_clear") + " " + label)
             } else {
                 Button { day.wrappedValue = Day(Date()) } label: { Label(label, systemImage: "calendar") }.buttonStyle(Wide(filled: false))

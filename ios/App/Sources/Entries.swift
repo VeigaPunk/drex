@@ -151,7 +151,7 @@ struct Detail: View {
             Field(S("field_direction"), S(e.direction == .in ? "direction_in" : "direction_out"))
             Field(S("field_kind"), S(e.kind == .pix ? "kind_pix" : "kind_refund"))
             Field(label: S("field_amount")) {
-                VStack(alignment: .leading, spacing: 1) { amountText(e.amountCents, e.direction); Text(S("field_amount_cents", Int64(e.amountCents))).font(.mono(11)).foregroundStyle(Look.muted) }
+                VStack(alignment: .leading, spacing: 1) { amountText(e.amountCents, e.direction); Text(N("field_amount_cents", e.amountCents)).font(.mono(11)).foregroundStyle(Look.muted) }
             }
             Field(label: S("field_occurred_at")) {
                 VStack(alignment: .leading, spacing: 1) { Text(Dates.seconds(e.occurredAt)).font(.body15); Text(Dates.utcText(e.occurredAt)).font(.mono(11)).foregroundStyle(Look.muted) }
@@ -303,6 +303,7 @@ struct LinkSheet: View {
     @State private var found: [PixEntry]?
     @State private var error: Error?
     @State private var busy: String?
+    @State private var attempt = 0
 
     var body: some View {
         NavigationStack {
@@ -323,19 +324,23 @@ struct LinkSheet: View {
                         }.buttonStyle(.plain).disabled(busy != nil)
                         Hairline()
                     }
-                } else if error == nil { ProgressView().frame(maxWidth: .infinity, minHeight: 120) }
+                } else if error != nil {
+                    Button(S("action_retry")) { attempt += 1 }.font(.plex(15, .medium)).frame(minHeight: 44)
+                } else { ProgressView().frame(maxWidth: .infinity, minHeight: 120) }
             }
             .padding(.top, 8).page().background(Look.ground).foregroundStyle(Look.ink).navigationTitle(S("link_title")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(S("action_cancel")) { dismiss() } } }
         }
         .presentationDetents([.medium, .large])
-        .task {
+        .privacyCurtain()
+        .task(id: attempt) {
             guard let repo = app.repo else { return }
+            error = nil
             let f = PixFilter(direction: u.direction, accountId: u.accountId, minCents: u.amountCents, maxCents: u.amountCents)
             do {
                 let all = try await repo.pix(f, cursor: nil, limit: 100).items
                 found = all.sorted { abs($0.occurredAt.timeIntervalSince(u.occurredAt)) < abs($1.occurredAt.timeIntervalSince(u.occurredAt)) }
-            } catch { self.error = error }
+            } catch { if !Task.isCancelled { self.error = error } }
         }
     }
     private func link(_ e: PixEntry) {

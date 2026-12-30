@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -438,7 +439,7 @@ private fun Fields(detail: PixDetail) {
         FieldRow(stringResource(R.string.field_amount), null) {
             Column {
                 AmountText(e.amountCents, e.direction)
-                Text(stringResource(R.string.field_amount_cents, e.amountCents), style = Ledger.monoSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(pluralStringResource(R.plurals.field_amount_cents, e.amountCents.toInt(), e.amountCents), style = Ledger.monoSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         FieldRow(stringResource(R.string.field_occurred_at), null) {

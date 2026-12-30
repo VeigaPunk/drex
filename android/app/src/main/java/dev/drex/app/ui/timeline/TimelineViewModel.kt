@@ -45,6 +45,7 @@ class TimelineViewModel(private val container: AppContainer) : ViewModel() {
     private val _state = MutableStateFlow(TimelineState())
     val state: StateFlow<TimelineState> = _state.asStateFlow()
     private var loadJob: Job? = null
+    private var loadMoreJob: Job? = null
 
     private companion object {
         /** A screen and a half of rows: the cursor is followed as the list scrolls. */
@@ -65,10 +66,15 @@ class TimelineViewModel(private val container: AppContainer) : ViewModel() {
 
     fun retry() = refresh()
 
+    fun dismissError() {
+        _state.update { it.copy(error = null) }
+    }
+
     private fun load(repo: PixRepository, filter: PixFilter, refreshing: Boolean) {
         loadJob?.cancel()
+        loadMoreJob?.cancel()
         _state.update {
-            if (refreshing) it.copy(refreshing = true, error = null)
+            if (refreshing) it.copy(refreshing = true, loadingMore = false, error = null)
             else TimelineState(filter = filter, accounts = it.accounts, openUnconfirmed = it.openUnconfirmed, loading = true)
         }
         loadJob = viewModelScope.launch {
@@ -99,31 +105,45 @@ class TimelineViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    /** Open unconfirmed movements for the banner: the accounts' counts, or one call when filtered by account. */
+    /** Open unconfirmed movements for the banner, matching what the unconfirmed list will show for this filter. */
     private suspend fun countOpen(repo: PixRepository, filter: PixFilter, accounts: List<Account>): Long =
-        if (filter.accountId == null) {
+        if (filter.accountId == null && filter.direction == null) {
             accounts.sumOf { it.unconfirmedCount }
         } else {
-            runCatching { repo.unconfirmed(UnconfirmedState.OPEN, filter.accountId, null, 500).items.size.toLong() }.getOrDefault(0)
+            runCatching {
+                var cursor: String? = null
+                var count = 0L
+                do {
+                    val page = repo.unconfirmed(UnconfirmedState.OPEN, filter.accountId, cursor, 500)
+                    count += page.items.count { filter.direction == null || it.direction == filter.direction }
+                    cursor = page.nextCursor
+                } while (cursor != null)
+                count
+            }.getOrDefault(0)
         }
 
     fun loadMore() {
         val s = _state.value
         val cursor = s.nextCursor ?: return
-        if (s.loadingMore || s.loading) return
+        if (s.loadingMore || s.loading || s.refreshing) return
         val repo = container.repository.value ?: return
         _state.update { it.copy(loadingMore = true, moreError = null) }
-        viewModelScope.launch {
+        loadMoreJob = viewModelScope.launch {
             try {
                 val page = repo.pix(s.filter, cursor, PAGE)
                 _state.update {
+                    // The filter or cursor moved on while this page was loading; its rows no longer belong here.
+                    if (it.filter != s.filter || it.nextCursor != cursor) return@update it
                     val entries = it.entries + page.items
                     it.copy(entries = entries, groups = groupByCivilDay(entries), nextCursor = page.nextCursor, loadingMore = false)
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.update { it.copy(loadingMore = false, moreError = e) }
+                _state.update {
+                    if (it.filter != s.filter || it.nextCursor != cursor) return@update it
+                    it.copy(loadingMore = false, moreError = e)
+                }
             }
         }
     }
